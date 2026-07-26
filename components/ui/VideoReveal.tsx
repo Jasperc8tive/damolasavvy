@@ -1,55 +1,100 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
+import type { ProjectVideo } from "@/content/projects";
 import { cn } from "@/lib/cn";
 
 type Props = {
-  src: string;
+  video: ProjectVideo;
   className?: string;
-  poster?: string;
 };
 
 /**
- * Lazy, performance-first project video. Loads metadata only, then plays when
- * scrolled into view and pauses when out — keeping the ~30MB clips from all
- * loading at once.
+ * Lazy, performance-first project video. Sources are not attached until the
+ * frame nears the viewport, then playback starts only when the frame is visible.
  */
-export function VideoReveal({ src, className, poster }: Props) {
+export function VideoReveal({ video, className }: Props) {
   const ref = useRef<HTMLVideoElement>(null);
+  const shouldPlayRef = useRef(false);
+  const didAttachSourcesRef = useRef(false);
+  const [canLoad, setCanLoad] = useState(false);
 
   useEffect(() => {
-    const video = ref.current;
-    if (!video) return;
+    const element = ref.current;
+    if (!element) return;
 
-    const observer = new IntersectionObserver(
+    const preloadObserver = new IntersectionObserver(
       ([entry]) => {
+        if (!entry.isIntersecting || didAttachSourcesRef.current) return;
+        didAttachSourcesRef.current = true;
+        setCanLoad(true);
+        preloadObserver.disconnect();
+      },
+      { rootMargin: "700px 0px", threshold: 0 }
+    );
+
+    const playbackObserver = new IntersectionObserver(
+      ([entry]) => {
+        shouldPlayRef.current = entry.isIntersecting;
         if (entry.isIntersecting) {
-          // Defer the heavy fetch until first reveal.
-          if (video.preload !== "auto") video.preload = "auto";
-          video.play().catch(() => {});
+          element.play().catch(() => {});
         } else {
-          video.pause();
+          element.pause();
         }
       },
       { threshold: 0.35 }
     );
 
-    observer.observe(video);
-    return () => observer.disconnect();
+    preloadObserver.observe(element);
+    playbackObserver.observe(element);
+
+    return () => {
+      preloadObserver.disconnect();
+      playbackObserver.disconnect();
+    };
   }, []);
+
+  useEffect(() => {
+    const element = ref.current;
+    if (!element || !canLoad) return;
+
+    element.load();
+    if (shouldPlayRef.current) {
+      element.play().catch(() => {});
+    }
+  }, [canLoad]);
 
   return (
     <video
       ref={ref}
       className={cn("h-full w-full object-cover", className)}
-      src={src}
-      poster={poster}
+      poster={canLoad ? video.poster : undefined}
       muted
       loop
       playsInline
-      preload="none"
+      preload={canLoad ? "metadata" : "none"}
       tabIndex={-1}
+      disablePictureInPicture
       aria-hidden
-    />
+    >
+      {canLoad &&
+        video.sources.map((source) => (
+          <source
+            key={`${source.label}-webm`}
+            src={source.webm}
+            type="video/webm"
+            media={source.media}
+          />
+        ))}
+      {canLoad &&
+        video.sources.map((source) => (
+          <source
+            key={`${source.label}-mp4`}
+            src={source.mp4}
+            type="video/mp4"
+            media={source.media}
+          />
+        ))}
+    </video>
   );
 }

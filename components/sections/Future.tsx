@@ -26,9 +26,17 @@ export function Future() {
   return (
     <Panel tone="dark" label="The Future">
       <div ref={ref} className="container">
-        <BlurText as="h2" type="words" className="max-w-4xl font-display text-display-lg">
-          Building for an intelligent, immersive, experience-driven web.
-        </BlurText>
+        <h2 className="max-w-4xl font-display text-display-lg">
+          <BlurText as="span" type="words" className="inline">
+            Building for an
+          </BlurText>{" "}
+          <BlurText as="span" type="words" className="serif-accent inline text-gold">
+            intelligent, immersive, experience-driven
+          </BlurText>{" "}
+          <BlurText as="span" type="words" className="inline">
+            web.
+          </BlurText>
+        </h2>
         <p className="mt-6 max-w-2xl text-body-lg text-muted">
           The ambition extends beyond websites — to digital products, platforms and growth systems
           that help businesses across Africa leverage technology to scale, compete and thrive.
@@ -39,7 +47,7 @@ export function Future() {
             <span
               key={area}
               data-area
-              className="rounded-full border border-line px-5 py-2.5 font-mono text-xs uppercase tracking-wider text-muted transition-colors hover:border-paper/40 hover:text-paper"
+              className="rounded-full border border-line px-5 py-2.5 font-mono text-xs uppercase tracking-wider text-muted transition-colors duration-300 hover:border-line-accent hover:text-accent-bright"
             >
               {area}
             </span>

@@ -15,9 +15,14 @@ export function Stories() {
     <Panel id="stories" tone="light" label="Client Stories">
       <div className="container">
         <div className="mb-16 flex flex-wrap items-end justify-between gap-6">
-          <BlurText as="h2" type="words" className="font-display text-display-lg">
-            Client stories
-          </BlurText>
+          <h2 className="font-display text-display-lg">
+            <BlurText as="span" type="words" className="inline">
+              Client
+            </BlurText>{" "}
+            <BlurText as="span" type="words" className="serif-accent inline text-accent-deep">
+              stories
+            </BlurText>
+          </h2>
           <p className="max-w-xs text-body-lg text-muted-light">
             Great work is built through partnership. Here&apos;s what clients say.
           </p>
@@ -31,11 +36,16 @@ export function Stories() {
                 <button
                   onClick={() => setActive(i)}
                   className={cn(
-                    "flex w-full items-center gap-3 py-3 text-left font-mono text-sm uppercase tracking-wider transition-opacity",
-                    active === i ? "opacity-100" : "opacity-40 hover:opacity-70"
+                    "flex w-full items-center gap-3 py-3 text-left font-mono text-sm uppercase tracking-wider transition-all duration-300",
+                    active === i ? "text-accent-deep opacity-100" : "opacity-40 hover:opacity-70"
                   )}
                 >
-                  <span className={cn("h-px bg-current transition-all", active === i ? "w-8" : "w-3")} />
+                  <span
+                    className={cn(
+                      "h-px transition-all duration-300",
+                      active === i ? "w-8 bg-accent" : "w-3 bg-current"
+                    )}
+                  />
                   {item.name}
                 </button>
               </li>
@@ -52,8 +62,11 @@ export function Stories() {
                 exit={{ opacity: 0, y: -20 }}
                 transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
               >
-                <blockquote className="font-display text-display-sm leading-tight">
-                  &ldquo;{t.quote}&rdquo;
+                <span aria-hidden className="serif-accent block text-7xl leading-none text-accent-deep/70">
+                  &ldquo;
+                </span>
+                <blockquote className="-mt-4 font-display text-display-sm leading-tight">
+                  {t.quote}
                 </blockquote>
                 <figcaption className="mt-8 border-t border-line-dark pt-5">
                   <span className="block font-display text-lg">{t.name}</span>

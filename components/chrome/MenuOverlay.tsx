@@ -56,12 +56,12 @@ export function MenuOverlay({ open, onClose }: { open: boolean; onClose: () => v
                   initial={{ y: 40, opacity: 0 }}
                   animate={{ y: 0, opacity: 1 }}
                   transition={{ delay: 0.2 + i * 0.06, duration: 0.6, ease }}
-                  className="group flex items-baseline gap-4 py-1 text-left font-display text-display-md leading-none text-paper/90 transition-colors hover:text-paper"
+                  className="group flex items-baseline gap-4 py-1 text-left font-display text-display-md leading-none text-paper/90 transition-colors hover:text-accent-bright"
                 >
-                  <span className="font-mono text-label text-muted">0{i + 1}</span>
+                  <span className="font-mono text-label text-accent">0{i + 1}</span>
                   <span className="relative">
                     {link.label}
-                    <span className="absolute -bottom-1 left-0 h-px w-0 bg-paper transition-all duration-500 group-hover:w-full" />
+                    <span className="absolute -bottom-1 left-0 h-px w-0 bg-accent transition-all duration-500 group-hover:w-full" />
                   </span>
                 </motion.button>
               ))}
@@ -69,7 +69,10 @@ export function MenuOverlay({ open, onClose }: { open: boolean; onClose: () => v
 
             <div className="space-y-4">
               <p className="eyebrow">Business enquiry</p>
-              <a href={`mailto:${SITE.email}`} className="block text-body-lg hover:underline">
+              <a
+                href={`mailto:${SITE.email}`}
+                className="block text-body-lg text-paper transition-colors duration-300 hover:text-accent-bright"
+              >
                 {SITE.email}
               </a>
               <div className="flex items-center justify-between border-t border-line pt-4 font-mono text-label uppercase text-muted">

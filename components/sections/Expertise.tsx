@@ -13,15 +13,20 @@ export function Expertise() {
 
       <div className="container relative z-10 text-center">
         <p className="eyebrow mx-auto mb-8 w-fit">What I do best</p>
-        <BlurText as="h2" type="words" className="mx-auto max-w-4xl font-display text-display-xl">
-          Area of expertise
-        </BlurText>
+        <h2 className="mx-auto max-w-4xl font-display text-display-xl">
+          <BlurText as="span" type="words" className="inline">
+            Area of
+          </BlurText>{" "}
+          <BlurText as="span" type="words" className="serif-accent inline text-gold-shimmer">
+            expertise
+          </BlurText>
+        </h2>
 
         <ul className="mx-auto mt-16 flex max-w-4xl flex-wrap items-center justify-center gap-x-6 gap-y-2 font-mono text-xs uppercase tracking-wider text-muted">
           {EXPERTISE.map((item, i) => (
             <li key={item} className="flex items-center gap-6">
-              {i > 0 && <span className="opacity-40">·</span>}
-              <span className="transition-colors hover:text-paper">{item}</span>
+              {i > 0 && <span className="text-accent opacity-50">·</span>}
+              <span className="transition-colors duration-300 hover:text-accent-bright">{item}</span>
             </li>
           ))}
         </ul>

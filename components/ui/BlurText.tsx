@@ -1,9 +1,10 @@
 "use client";
 
-import { createElement, ElementType, useRef } from "react";
+import { createElement, ElementType, useEffect, useRef, useState } from "react";
 import { useGSAP } from "@/hooks/useGSAP";
 import { gsap } from "@/lib/gsap";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
+import { useIsDesktop } from "@/hooks/useMediaQuery";
 import { cn } from "@/lib/cn";
 import SplitType from "split-type";
 
@@ -35,10 +36,30 @@ export function BlurText({
 }: Props) {
   const ref = useRef<HTMLElement | null>(null);
   const reduced = useReducedMotion();
+  const isDesktop = useIsDesktop();
+  const [armed, setArmed] = useState(immediate);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (immediate || reduced || !el) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        setArmed(true);
+        observer.disconnect();
+      },
+      { rootMargin: "420px 0px", threshold: 0 }
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [immediate, reduced]);
 
   useGSAP(() => {
     const el = ref.current;
-    if (!el || reduced) return;
+    if (!el || reduced || !armed) return;
+    if (immediate && !isDesktop) return;
 
     const splitTypes =
       type === "lines" ? "lines" : type === "words" ? "words" : "words,chars";
@@ -75,13 +96,13 @@ export function BlurText({
       tween.kill();
       split.revert();
     };
-  }, [reduced, children]);
+  }, [armed, immediate, isDesktop, reduced, children]);
 
   return createElement(
     as,
     {
       ref,
-      className: cn(reduced ? "" : "pre-reveal", className),
+      className: cn(reduced || immediate ? "" : "pre-reveal", className),
     },
     children
   );

@@ -45,6 +45,26 @@ export function CaseStudy({ project }: { project: Project }) {
         }
       );
     }
+
+    const story = ref.current.querySelectorAll("[data-story-copy]");
+    if (story.length) {
+      gsap.fromTo(
+        story,
+        { y: 18, autoAlpha: 0 },
+        {
+          y: 0,
+          autoAlpha: 1,
+          ease: "none",
+          stagger: 0.06,
+          scrollTrigger: {
+            trigger: ref.current,
+            start: "top 72%",
+            end: "top 32%",
+            scrub: 0.45,
+          },
+        }
+      );
+    }
   }, [reduced]);
 
   return (
@@ -78,7 +98,7 @@ export function CaseStudy({ project }: { project: Project }) {
           className="will-clip relative aspect-video overflow-hidden rounded-2xl border border-line bg-surface-2 transition-colors duration-500 group-hover/case:border-line-accent"
         >
           <div data-media className="absolute inset-0 will-transform">
-            <VideoReveal src={project.video} />
+            <VideoReveal video={project.video} />
           </div>
           <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/40 to-transparent" />
           {/* gold edge-glow on hover */}
@@ -93,10 +113,12 @@ export function CaseStudy({ project }: { project: Project }) {
 
         {/* Tagline + case study */}
         <div className="mt-10 grid gap-10 lg:grid-cols-[1fr_1.2fr]">
-          <p className="max-w-md font-display text-display-sm leading-tight">{project.tagline}</p>
+          <p data-story-copy className="max-w-md font-display text-display-sm leading-tight">
+            {project.tagline}
+          </p>
           <dl className="grid gap-x-10 gap-y-7 sm:grid-cols-2">
             {STEPS.map((s) => (
-              <div key={s.key}>
+              <div key={s.key} data-story-copy>
                 <dt className="eyebrow mb-2">{s.label}</dt>
                 <dd className="text-body-lg leading-snug text-paper/80">{project[s.key]}</dd>
               </div>
