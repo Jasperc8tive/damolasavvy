@@ -9,6 +9,7 @@ import { BlurText } from "@/components/ui/BlurText";
 import { useGSAP } from "@/hooks/useGSAP";
 import { gsap } from "@/lib/gsap";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
+import { cn } from "@/lib/cn";
 
 const STEPS = [
   { key: "problem", label: "Problem" },
@@ -72,7 +73,7 @@ export function CaseStudy({ project }: { project: Project }) {
       <div className="container">
         {/* Header row */}
         <div className="mb-8 flex flex-wrap items-end justify-between gap-6">
-          <div className="flex items-center gap-5">
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
             <span className="font-mono text-label text-accent">({project.index})</span>
             <span className="relative h-11 w-11 overflow-hidden rounded-lg bg-white ring-1 ring-line-accent">
               <Image src={project.logo} alt={`${project.name} logo`} fill className="object-cover" sizes="44px" />
@@ -80,16 +81,37 @@ export function CaseStudy({ project }: { project: Project }) {
             <BlurText as="h3" type="chars" stagger={0.03} className="font-display text-display-md">
               {project.name}
             </BlurText>
+            <span
+              className={cn(
+                "inline-flex items-center gap-2 rounded-full border px-3 py-1 font-mono text-[10px] uppercase tracking-wider",
+                project.stage === "live"
+                  ? "border-accent/40 text-accent-bright"
+                  : "border-white/20 text-muted"
+              )}
+            >
+              <span
+                aria-hidden
+                className={cn(
+                  "h-1.5 w-1.5 rounded-full",
+                  project.stage === "live" ? "bg-accent-bright" : "bg-white/40"
+                )}
+              />
+              {project.statusLabel}
+            </span>
           </div>
-          <a
-            href={project.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="group/link inline-flex items-center gap-2 font-mono text-label uppercase transition-colors duration-300 hover:text-accent-bright"
-          >
-            Explore project
-            <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover/link:rotate-45" />
-          </a>
+          {project.url ? (
+            <a
+              href={project.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group/link inline-flex items-center gap-2 font-mono text-label uppercase transition-colors duration-300 hover:text-accent-bright"
+            >
+              {project.stage === "live" ? "Explore project" : "Preview in progress"}
+              <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover/link:rotate-45" />
+            </a>
+          ) : (
+            <span className="font-mono text-label uppercase text-muted">Link coming soon</span>
+          )}
         </div>
 
         {/* Video frame */}
@@ -107,7 +129,7 @@ export function CaseStudy({ project }: { project: Project }) {
             className="pointer-events-none absolute inset-0 rounded-2xl opacity-0 ring-1 ring-inset ring-accent/30 transition-opacity duration-500 group-hover/case:opacity-100"
           />
           <p className="absolute bottom-5 left-6 max-w-md font-mono text-xs uppercase tracking-wider text-white/70">
-            <span className="text-accent-bright">{project.industry}</span> · {project.status}
+            <span className="text-accent-bright">{project.industry}</span>
           </p>
         </div>
 
@@ -125,6 +147,43 @@ export function CaseStudy({ project }: { project: Project }) {
             ))}
           </dl>
         </div>
+
+        {/* Indicative post-launch results, where the client has shared them.
+            Framed as directional — see the disclaimer under the work section. */}
+        {project.results && project.results.length > 0 && (
+          <div className="mt-12 border-t border-line-accent pt-8">
+            <div className="flex flex-wrap items-baseline justify-between gap-x-8 gap-y-3">
+              <h4 className="eyebrow">Indicative results</h4>
+              {project.resultsIntro && (
+                <p className="max-w-2xl text-sm leading-relaxed text-muted">
+                  {project.resultsIntro}
+                </p>
+              )}
+            </div>
+            <dl className="mt-8 grid gap-x-8 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
+              {project.results.map((r) => (
+                <div key={r.label}>
+                  <dd className="font-display text-display-md font-semibold tabular-nums text-gold">
+                    {r.value}
+                  </dd>
+                  <dt className="mt-2 text-sm leading-snug text-muted">{r.label}</dt>
+                </div>
+              ))}
+            </dl>
+          </div>
+        )}
+
+        {/* What I was responsible for on this project. */}
+        <ul className="mt-8 flex flex-wrap gap-x-3 gap-y-2">
+          {project.contributions.map((c) => (
+            <li
+              key={c}
+              className="rounded-full border border-line px-3.5 py-1.5 font-mono text-[10px] uppercase tracking-wider text-muted"
+            >
+              {c}
+            </li>
+          ))}
+        </ul>
       </div>
     </article>
   );

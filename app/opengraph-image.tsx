@@ -1,7 +1,8 @@
 import { ImageResponse } from "next/og";
 
 export const runtime = "edge";
-export const alt = "Damola Doyin — Website Developer, Digital Experience Designer & Growth Strategist";
+export const alt =
+  "Damola Doyin — Website Developer & Digital Experience Designer. Designed to perform.";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -36,7 +37,7 @@ export default function OG() {
         </div>
 
         <div style={{ fontSize: 30, color: "#A1A1AA", maxWidth: 900 }}>
-          I don&apos;t build websites. I build digital experiences that drive business growth.
+          I build strategic digital experiences for ambitious brands ready to grow.
         </div>
       </div>
     ),

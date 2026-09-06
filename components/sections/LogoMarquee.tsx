@@ -2,9 +2,8 @@
 
 import Image from "next/image";
 import { PROJECTS } from "@/content/projects";
-import { cn } from "@/lib/cn";
 
-/** Monochrome client-logo marquee (Trionn trust strip). */
+/** Monochrome client-logo marquee (trust strip). */
 export function LogoMarquee() {
   const track = (
     <div className="flex shrink-0 animate-marquee items-center gap-16 pr-16" aria-hidden>
@@ -23,10 +22,21 @@ export function LogoMarquee() {
   );
 
   return (
-    <section className={cn("border-y border-line bg-ink py-8")}>
-      <div className="mb-6 container flex items-center gap-4">
-        <span className="eyebrow">Trusted by ambitious brands</span>
+    <section aria-label="Clients and brands" className="border-y border-line bg-ink py-8">
+      <div className="container mb-6">
+        <span className="eyebrow">Trusted by ambitious brands and businesses</span>
       </div>
+
+      {/* The visual marquee is decorative and duplicated for the loop, so it is
+          hidden from assistive tech — this list carries the same information. */}
+      <ul className="sr-only">
+        {PROJECTS.map((p) => (
+          <li key={p.id}>
+            {p.name} — {p.industry}
+          </li>
+        ))}
+      </ul>
+
       <div className="flex w-full overflow-hidden">
         {track}
         {track}

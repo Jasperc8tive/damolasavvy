@@ -2,7 +2,7 @@
 
 import { useRef } from "react";
 import { motion } from "framer-motion";
-import { ArrowDownRight } from "lucide-react";
+import { ArrowDownRight, ArrowUpRight } from "lucide-react";
 import { Lazy3D } from "@/components/three/Lazy3D";
 import { BlurText } from "@/components/ui/BlurText";
 import { useGSAP } from "@/hooks/useGSAP";
@@ -68,38 +68,68 @@ export function Hero() {
           </BlurText>
         </h1>
 
-        <div className="mt-10 flex flex-wrap items-end justify-between gap-8">
-          <a
-            href={`mailto:${SITE.email}`}
-            className="group inline-flex items-center gap-3 font-mono text-label uppercase transition-colors duration-300 hover:text-accent-bright"
-          >
-            <span className="relative">
-              Start a project
-              <span className="absolute -bottom-1 left-0 h-px w-full origin-left scale-x-100 bg-accent transition-transform duration-500 group-hover:scale-x-0" />
-            </span>
-            <ArrowDownRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1 group-hover:translate-y-1" />
-          </a>
+        {/* Positioning: who this is for, and what they get. */}
+        <motion.div
+          initial={reduced ? false : { opacity: 0, y: 14 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: reduced ? 0 : 0.95, duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
+          className="mt-9 grid gap-8 lg:grid-cols-[1.05fr_0.95fr] lg:items-end"
+        >
+          <div>
+            <p className="max-w-xl font-display text-display-sm leading-tight text-paper">
+              I build strategic digital experiences for{" "}
+              <span className="serif-accent text-gold">ambitious brands ready to grow.</span>
+            </p>
+            <p className="mt-5 max-w-xl text-body-lg leading-snug text-muted">{SITE.intro}</p>
+          </div>
 
-          <motion.p
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: reduced ? 0 : 1.2, duration: 1 }}
-            className="max-w-sm text-right text-body-lg leading-snug text-muted"
-          >
+          {/* Hidden on small screens: the positioning statement above already
+              makes this point, and stacking both pushes the CTA below the fold. */}
+          <p className="hidden max-w-sm text-body-lg leading-snug text-muted lg:block lg:text-right">
             Websites that don&rsquo;t just exist&nbsp;&mdash;{" "}
             <span className="serif-accent text-paper">they grow businesses.</span>
-          </motion.p>
-        </div>
+          </p>
+        </motion.div>
+
+        {/* Primary + secondary CTA */}
+        <motion.div
+          initial={reduced ? false : { opacity: 0, y: 14 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: reduced ? 0 : 1.15, duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
+          className="mt-10"
+        >
+          <div className="flex flex-wrap items-center gap-3">
+            <a
+              href="#enquiry"
+              className="pill border-accent bg-accent px-7 py-3.5 font-medium text-ink transition-colors duration-300 hover:bg-transparent hover:text-accent-bright"
+            >
+              Start a Project <ArrowUpRight className="ml-2 h-4 w-4" />
+            </a>
+            <a
+              href="#work"
+              className="group pill gap-2 border-white/25 px-7 py-3.5 text-paper transition-colors duration-300 hover:border-line-accent hover:text-accent-bright"
+            >
+              View My Work
+              <ArrowDownRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-y-0.5" />
+            </a>
+          </div>
+
+          <p className="mt-6 max-w-lg font-mono text-label uppercase leading-relaxed text-muted">
+            {SITE.credibility}
+          </p>
+        </motion.div>
       </div>
 
       {/* bottom meta row */}
       <div className="container relative z-10 mt-10">
         <div className="rule-gold mb-5" />
-        <div className="flex items-end justify-between">
+        <div className="flex items-end justify-between gap-6">
           <div className="font-mono text-label uppercase text-muted">
             <span className="text-paper">EST. {SITE.est}</span> — {SITE.location}
           </div>
-          <p className="hidden max-w-sm text-sm text-muted sm:block">{SITE.intro}</p>
+          <p className="hidden max-w-sm text-right text-sm text-muted sm:block">
+            Strategy · Experience · Development · Growth
+          </p>
         </div>
       </div>
     </section>

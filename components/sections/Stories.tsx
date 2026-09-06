@@ -24,7 +24,7 @@ export function Stories() {
             </BlurText>
           </h2>
           <p className="max-w-xs text-body-lg text-muted-light">
-            Great work is built through partnership. Here&apos;s what clients say.
+            Every quote below is from a client whose project appears in the work above.
           </p>
         </div>
 

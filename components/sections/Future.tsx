@@ -8,6 +8,10 @@ import { gsap } from "@/lib/gsap";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { FUTURE_AREAS } from "@/content/site-content";
 
+/**
+ * Ambition, framed so it never competes with the offer today: websites and
+ * digital experiences are the work — this is where it is heading.
+ */
 export function Future() {
   const ref = useRef<HTMLDivElement>(null);
   const reduced = useReducedMotion();
@@ -24,35 +28,33 @@ export function Future() {
   }, [reduced]);
 
   return (
-    <Panel tone="dark" label="The Future">
+    <Panel tone="dark" label="Beyond websites">
       <div ref={ref} className="container">
         <h2 className="max-w-4xl font-display text-display-lg">
           <BlurText as="span" type="words" className="inline">
-            Building for an
+            Websites today.
           </BlurText>{" "}
           <BlurText as="span" type="words" className="serif-accent inline text-gold">
-            intelligent, immersive, experience-driven
-          </BlurText>{" "}
-          <BlurText as="span" type="words" className="inline">
-            web.
+            Digital products and growth systems next.
           </BlurText>
         </h2>
         <p className="mt-6 max-w-2xl text-body-lg text-muted">
-          The ambition extends beyond websites — to digital products, platforms and growth systems
-          that help businesses across Africa leverage technology to scale, compete and thrive.
+          My long-term focus extends beyond websites into digital products, automation systems and
+          scalable technology that help businesses grow. It is where the work is going — and it is
+          why the websites I build today are structured to be extended tomorrow.
         </p>
 
-        <div className="mt-14 flex flex-wrap gap-3">
+        <ul className="mt-14 flex flex-wrap gap-3">
           {FUTURE_AREAS.map((area) => (
-            <span
+            <li
               key={area}
               data-area
               className="rounded-full border border-line px-5 py-2.5 font-mono text-xs uppercase tracking-wider text-muted transition-colors duration-300 hover:border-line-accent hover:text-accent-bright"
             >
               {area}
-            </span>
+            </li>
           ))}
-        </div>
+        </ul>
       </div>
     </Panel>
   );

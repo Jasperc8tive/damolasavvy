@@ -30,6 +30,9 @@ export function SmoothScrollProvider({ children }: { children: ReactNode }) {
       smoothWheel: true,
       touchMultiplier: 1.6,
       wheelMultiplier: 1,
+      // Let Lenis own in-page anchor jumps (#work, #enquiry, …). Without this a
+      // native hash jump fights Lenis for the scroll position.
+      anchors: true,
     });
 
     lenisRef.current = instance;

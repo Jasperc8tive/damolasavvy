@@ -22,10 +22,17 @@ export function StatementIntro() {
             </BlurText>
           </span>
         </h2>
-        <p className="mt-8 font-display text-display-md text-muted-light">
-          I build{" "}
-          <span className="serif-accent text-accent-deep">the difference.</span>
-        </p>
+
+        <div className="mt-10 grid gap-8 border-t border-line-dark pt-10 md:grid-cols-2 md:gap-16">
+          <p className="text-body-lg leading-relaxed text-muted-light">
+            A website is simply a destination. A digital experience guides people, builds trust,
+            and moves them toward action.
+          </p>
+          <p className="font-display text-display-md leading-tight">
+            I build{" "}
+            <span className="serif-accent text-accent-deep">the difference.</span>
+          </p>
+        </div>
       </div>
     </Panel>
   );

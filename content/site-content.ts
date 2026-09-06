@@ -1,105 +1,197 @@
-/** Metrics — reconciled to the 6 real projects (no fabricated numbers). */
+/**
+ * Verified facts only. Every number here must be provable from the six real
+ * case studies in `content/projects.ts` — never estimated, never aspirational.
+ */
 export const METRICS = [
-  { value: 6, suffix: "+", label: "Brands Built" },
-  { value: 7, suffix: "+", label: "Industries Served" },
-  { value: 100, suffix: "%", label: "Custom Designed" },
-  { value: 100, suffix: "%", label: "Responsive" },
+  { value: 6, suffix: "+", label: "Websites & Digital Projects" },
+  { value: 5, suffix: "+", label: "Industries Served" },
+  { value: 100, suffix: "%", label: "Custom Strategy" },
+  { value: 100, suffix: "%", label: "Mobile Responsive" },
 ] as const;
 
-/** Chapter — the horizontal / columned process. */
-export const PROCESS_STAGES = [
-  { n: "01", title: "Discover", body: "Understand the business, its goals and its audience before a single pixel is drawn." },
-  { n: "02", title: "Research", body: "Study the market, competitors and customer behaviour to find the angle that wins." },
-  { n: "03", title: "Strategy", body: "Define the positioning, messaging and conversion logic the whole site will serve." },
-  { n: "04", title: "Architecture", body: "Map information, user journeys and the path that guides visitors toward action." },
-  { n: "05", title: "Design", body: "Craft a premium, on-brand experience with intent behind every interaction." },
-  { n: "06", title: "Development", body: "Build fast, responsive, scalable websites using modern best practices." },
-  { n: "07", title: "Optimization", body: "Tune speed, SEO and conversion so the site performs, not just exists." },
-  { n: "08", title: "Growth", body: "Treat launch as the beginning — measure, iterate and compound results." },
+/**
+ * The three pillars. Deliberately three, so the offer reads as one joined-up
+ * capability rather than a long, undifferentiated service list.
+ */
+export const PILLARS = [
+  {
+    n: "01",
+    title: "Build",
+    body: "Fast, strategic websites built to convert visitors into customers.",
+    items: ["Website Development", "WordPress Development", "E-Commerce", "Landing Pages"],
+  },
+  {
+    n: "02",
+    title: "Experience",
+    body: "Digital experiences designed around how your customers think, explore and decide.",
+    items: ["UX / UI Design", "Digital Experience Design", "User Journey Strategy", "Information Architecture"],
+  },
+  {
+    n: "03",
+    title: "Growth",
+    body: "Performance, search and conversion work that improves how your website performs.",
+    items: ["Conversion Optimisation", "SEO", "Website Performance", "Growth Strategy"],
+  },
 ] as const;
 
-/** Area of expertise — service list (from profile specializations). */
-export const EXPERTISE = [
-  "Website Design & Development",
-  "Digital Experience Design",
-  "UX & UI Design",
-  "Conversion Optimization",
-  "WordPress & Elementor",
-  "SEO & Performance",
-  "Brand Storytelling",
-  "Growth Strategy",
+/** The process, grouped into four readable phases (eight stages underneath). */
+export const PROCESS_PHASES = [
+  {
+    n: "01",
+    phase: "Understand",
+    body: "Learn the business, the market and the customer before anything is designed.",
+    stages: [
+      { title: "Discover", body: "Understand the business, its goals and its audience." },
+      { title: "Research", body: "Study the market, competitors and customer behaviour." },
+    ],
+  },
+  {
+    n: "02",
+    phase: "Plan",
+    body: "Decide what the website has to say, and the path it has to move people along.",
+    stages: [
+      { title: "Strategy", body: "Define positioning, messaging and conversion logic." },
+      { title: "Architecture", body: "Map information, journeys and the path toward action." },
+    ],
+  },
+  {
+    n: "03",
+    phase: "Create",
+    body: "Design and build the experience — every interaction with intent behind it.",
+    stages: [
+      { title: "Design", body: "Craft a premium, on-brand experience with intent." },
+      { title: "Development", body: "Build fast, responsive, scalable websites." },
+    ],
+  },
+  {
+    n: "04",
+    phase: "Improve",
+    body: "Launch is the beginning. Measure, tune and compound the results.",
+    stages: [
+      { title: "Optimisation", body: "Tune speed, SEO and conversion so the site performs." },
+      { title: "Growth", body: "Measure, iterate and compound results after launch." },
+    ],
+  },
 ] as const;
 
-/** Services / capabilities — numbered expanding accordion. */
+/** Services / capabilities — outcome-first, not capability-first. */
 export const SERVICE_CATEGORIES = [
   {
     n: "01",
     title: "Website Development",
-    body: "Custom, conversion-focused builds engineered for speed, responsiveness and scale.",
+    body: "Fast, strategic websites built to convert visitors into customers.",
     items: ["WordPress Development", "Elementor Pro", "Custom Builds", "Landing Pages", "E-Commerce"],
   },
   {
     n: "02",
-    title: "User Experience",
-    body: "Every interaction designed to guide visitors toward a single, intentional action.",
-    items: ["Information Architecture", "User Journey Mapping", "Website Audits", "Redesign Strategy"],
+    title: "Digital Experience",
+    body: "Digital experiences designed around how your customers think, explore and make decisions.",
+    items: ["Information Architecture", "User Journey Mapping", "UX / UI Design", "Website Audits", "Redesign Strategy"],
   },
   {
     n: "03",
     title: "Digital Growth",
-    body: "Websites designed to generate leads, sales and measurable business outcomes.",
-    items: ["SEO Strategy", "Conversion Rate Optimization", "Lead Generation", "Analytics & GA4"],
+    body: "SEO, performance and conversion strategies designed to improve how your website performs.",
+    items: ["SEO Strategy", "Conversion Rate Optimisation", "Website Performance", "Analytics & GA4"],
   },
   {
     n: "04",
     title: "Brand & Strategy",
-    body: "Positioning and storytelling that make a website feel like a business asset.",
+    body: "Clear positioning and messaging that give your digital presence direction.",
     items: ["Brand Storytelling", "Positioning", "Visual Direction", "Content Strategy"],
   },
 ] as const;
 
-/** Why clients work with Damola — horizontal trust scroller. */
+/** Differentiators — specific commitments, not category labels. */
 export const WHY_CLIENTS = [
-  { title: "Strategic Thinking", body: "Every website begins with business goals, not design trends." },
-  { title: "Growth-Focused", body: "Built to generate leads, sales and measurable outcomes." },
-  { title: "UX Excellence", body: "Every interaction is designed to guide visitors toward action." },
-  { title: "Modern Technology", body: "Current best practices for speed, responsiveness and scale." },
-  { title: "Long-Term Value", body: "Focused not just on launch, but on helping businesses grow." },
+  {
+    title: "Business before design",
+    body: "Every project starts by understanding the business problem — the design is the answer to it, not the starting point.",
+  },
+  {
+    title: "Built around conversion",
+    body: "Every page, interaction and journey is there to move a visitor closer to a meaningful action.",
+  },
+  {
+    title: "Strategy and execution",
+    body: "I don't just recommend the solution and hand over a document. I build it.",
+  },
+  {
+    title: "Designed to scale",
+    body: "Your digital experience should support where the business is going, not only where it is today.",
+  },
 ] as const;
 
-/** Chapter — the future focus areas. */
+/** Beyond websites — ambition, without confusing today's offer. */
 export const FUTURE_AREAS = [
-  "Digital Experiences",
-  "SaaS Products",
+  "Digital Products",
+  "SaaS Platforms",
   "Growth Systems",
   "Business Automation",
-  "Trust Infrastructure",
-  "Conversion Optimization",
+  "Conversion Infrastructure",
 ] as const;
 
-/**
- * FAQ — sensible editable defaults. These are reasonable, non-committal answers;
- * adjust pricing/terms to match Damola's actual policy before launch.
- */
+/** FAQ — an objection-handling system. Transparent, no invented pricing. */
 export const FAQ = [
   {
     q: "What kind of projects do you take on?",
-    a: "Website design and development, redesigns, WordPress builds, digital experience design, conversion optimization and growth strategy — for brands that treat their website as a business asset.",
+    a: "Website design and development, redesigns, WordPress and e-commerce builds, digital experience design, conversion optimisation and growth strategy — for businesses that treat their website as a commercial asset rather than a brochure.",
   },
   {
-    q: "How are projects priced and paid for?",
-    a: "Pricing is scoped per project based on goals, complexity and timeline, typically split across milestones. Share your project and you'll get a clear, fixed proposal.",
+    q: "How are projects priced?",
+    a: "Every project is priced on its scope, functionality and business goals. Once I understand what you need, I send a clear proposal setting out deliverables, timeline and investment — so there are no moving numbers once we start.",
   },
   {
-    q: "How long does a typical website take?",
-    a: "Most projects run a few weeks from discovery to launch, depending on scope and how quickly content and feedback come through.",
+    q: "How long does a project take?",
+    a: "Most website projects run a few weeks from discovery to launch. The variables are scope and how quickly content and feedback come back — I'll give you a realistic timeline in the proposal, not an optimistic one.",
   },
   {
-    q: "Do you work with brands outside Nigeria?",
-    a: "Yes. Work spans multiple industries and the process runs fully remote, with clear communication across time zones.",
+    q: "Do you work with international clients?",
+    a: "Yes. I'm based in Lagos and work fully remote, with clients across time zones. Communication runs on a fixed rhythm — scheduled calls, written updates, and a single place to see where the project stands.",
   },
   {
-    q: "Are you currently taking on new work?",
-    a: "Yes — currently open to a limited number of new projects. Start a conversation and we'll find the right fit.",
+    q: "What happens after launch?",
+    a: "Launch is a milestone, not the finish line. After go-live I hand over the site properly, then focus on the part most projects skip: measuring what visitors actually do, and tuning speed, SEO and conversion based on it. Ongoing support can be arranged where it makes sense.",
   },
+  {
+    q: "Are you currently accepting new projects?",
+    a: "Yes — I take on a limited number of projects at a time so each one gets real attention. Send through your project and I'll tell you honestly whether it's a good fit and when I could start.",
+  },
+] as const;
+
+/** Enquiry form options. Budget bands describe the client's budget, not a price list. */
+export const PROJECT_TYPES = [
+  "New website",
+  "Website redesign",
+  "E-commerce store",
+  "Landing page",
+  "WordPress build",
+  "UX / UI design",
+  "Conversion or SEO improvement",
+  "Not sure yet",
+] as const;
+
+export const BUDGET_RANGES = [
+  "Under ₦500,000",
+  "₦500,000 - ₦1,500,000",
+  "₦1,500,000 - ₦3,000,000",
+  "₦3,000,000 - ₦5,000,000",
+  "₦5,000,000+",
+  "Not sure yet",
+] as const;
+
+export const TIMELINES = [
+  "As soon as possible",
+  "Within 1 month",
+  "Within 2-3 months",
+  "Flexible",
+] as const;
+
+export const REFERRAL_SOURCES = [
+  "Referral",
+  "LinkedIn",
+  "Instagram",
+  "Google search",
+  "Existing client",
+  "Other",
 ] as const;

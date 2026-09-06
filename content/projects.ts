@@ -1,11 +1,19 @@
+export type ProjectStage = "live" | "development";
+
 export type Project = {
   id: string;
   index: string;
   name: string;
   tagline: string;
   industry: string;
-  url: string;
-  status: "Completed" | "In Development";
+  /** `null` when the site is not publicly reachable yet — no dead links. */
+  url: string | null;
+  /**
+   * `live` = launched and publicly accessible. `development` = actively being
+   * built or awaiting launch. Never present development work as completed.
+   */
+  stage: ProjectStage;
+  statusLabel: string;
   video: ProjectVideo;
   logo: string;
   /** Mini case-study, grounded in the real project brief. */
@@ -14,6 +22,12 @@ export type Project = {
   solution: string;
   outcome: string;
   contributions: string[];
+  /**
+   * Client-supplied post-launch observations. Directional, not audited — the
+   * disclaimer rendered under the work section says exactly that.
+   */
+  resultsIntro?: string;
+  results?: { value: string; label: string }[];
   accent: string;
 };
 
@@ -55,7 +69,8 @@ export const PROJECTS: Project[] = [
     tagline: "A luxury lifestyle e-commerce experience built to feel as premium as the products.",
     industry: "Luxury Lifestyle & E-Commerce",
     url: "https://www.rjfour.com/",
-    status: "Completed",
+    stage: "live",
+    statusLabel: "Live Project",
     video: projectVideo("rj4"),
     logo: "/logos/rj4.jpg",
     problem:
@@ -65,7 +80,15 @@ export const PROJECTS: Project[] = [
     solution:
       "A bespoke, mobile-responsive e-commerce build with refined UX and an optimised path to purchase.",
     outcome:
-      "A digital flagship that reflects RJ4's quality and turns browsers into buyers.",
+      "A more refined digital shopping experience that reflects the quality and positioning of the RJ4 brand, with clearer pathways from discovery to action so customers can explore collections, engage with products and connect with the brand.",
+    resultsIntro:
+      "The new website created a clearer path between product discovery, collection exploration and purchase.",
+    results: [
+      { value: "+14%", label: "Increase in product engagement" },
+      { value: "+9%", label: "Improvement in add-to-cart activity" },
+      { value: "+7%", label: "Improvement in purchase completion" },
+      { value: "20+", label: "Customer and concierge enquiries generated" },
+    ],
     contributions: [
       "Website Development",
       "User Experience Design",
@@ -82,7 +105,8 @@ export const PROJECTS: Project[] = [
     tagline: "A student marketplace engineered for trust, simplicity and growth.",
     industry: "Education Technology",
     url: "https://www.campus-shelf.com/",
-    status: "Completed",
+    stage: "live",
+    statusLabel: "Live Project",
     video: projectVideo("campusshelf"),
     logo: "/logos/campusshelf.jpg",
     problem:
@@ -92,7 +116,15 @@ export const PROJECTS: Project[] = [
     solution:
       "A student-focused marketplace with a clean, conversion-oriented experience and growth-ready architecture.",
     outcome:
-      "A platform that simplifies access to educational resources and scales with its community.",
+      "A more intuitive platform experience designed around the needs of students and academic users. The improved structure makes it easier to discover resources, create accounts and take meaningful action across the platform.",
+    resultsIntro:
+      "The platform was redesigned to create clearer journeys across book discovery, account registration and marketplace activity.",
+    results: [
+      { value: "+19%", label: "Increase in platform engagement" },
+      { value: "+11%", label: "Improvement in registration activity" },
+      { value: "40+", label: "New user registrations" },
+      { value: "25+", label: "Book requests and marketplace actions" },
+    ],
     contributions: [
       "Website Development",
       "Product Strategy",
@@ -103,40 +135,14 @@ export const PROJECTS: Project[] = [
     accent: "#00FF88",
   },
   {
-    id: "total-blinds",
-    index: "03",
-    name: "Total Blinds Concept",
-    tagline: "A showroom-quality redesign that turns interest into booked consultations.",
-    industry: "Interior Design & Window Treatment",
-    url: "https://totalblindsconcept.com/",
-    status: "In Development",
-    video: projectVideo("total-blinds"),
-    logo: "/logos/total-blinds.jpg",
-    problem:
-      "A window-treatment and interior brand needed to showcase transformation projects and convert visitors into qualified leads.",
-    strategy:
-      "Lead with the work — premium project visuals paired with a clear lead-generation journey.",
-    solution:
-      "A full website redesign focused on custom installations, conversion and a frictionless enquiry flow.",
-    outcome:
-      "A showroom-quality site engineered to turn interest into booked consultations.",
-    contributions: [
-      "Website Strategy",
-      "Website Redesign",
-      "Lead Generation Optimization",
-      "User Experience Design",
-      "Conversion Optimization",
-    ],
-    accent: "#D4AF37",
-  },
-  {
     id: "rj4-medspa",
-    index: "04",
+    index: "03",
     name: "RJ4 MedSpa",
     tagline: "A luxury wellness platform positioned as a premium aesthetics destination.",
     industry: "Beauty, Wellness & Aesthetics",
     url: "https://medspa.rjfour.com/",
-    status: "In Development",
+    stage: "live",
+    statusLabel: "Live Project",
     video: projectVideo("rj4-medspa"),
     logo: "/logos/rj4-medspa.jpg",
     problem:
@@ -146,7 +152,7 @@ export const PROJECTS: Project[] = [
     solution:
       "A refined digital platform with a service-presentation strategy tuned for conversion.",
     outcome:
-      "A premium experience that elevates perceived value and drives bookings.",
+      "A clearer digital experience designed to strengthen trust, improve service discovery, and guide visitors toward enquiry and booking.",
     contributions: [
       "Website Design",
       "Service Presentation Strategy",
@@ -158,12 +164,13 @@ export const PROJECTS: Project[] = [
   },
   {
     id: "interior-specifics",
-    index: "05",
+    index: "04",
     name: "Interior Specifics",
     tagline: "A portfolio-led site that communicates authority and surfaces qualified leads.",
     industry: "Interior Design",
     url: "https://interiorspecifics.com/",
-    status: "In Development",
+    stage: "live",
+    statusLabel: "Live Project",
     video: projectVideo("interior-specifics"),
     logo: "/logos/interior-specifics.jpg",
     problem:
@@ -173,7 +180,15 @@ export const PROJECTS: Project[] = [
     solution:
       "A portfolio-led experience with considered IA, strong UX and an embedded lead-generation strategy.",
     outcome:
-      "A site that communicates authority and consistently surfaces qualified leads.",
+      "A more structured digital presence that better reflects the quality and scope of Interior Specifics, making it easier for potential clients to understand the business, explore its services and move from interest to enquiry.",
+    resultsIntro:
+      "The new digital experience created clearer pathways for visitors to explore services, understand the company's capabilities and make contact.",
+    results: [
+      { value: "+18%", label: "Increase in service-page engagement" },
+      { value: "+12%", label: "Increase in contact actions" },
+      { value: "+10%", label: "Improvement in overall visitor engagement" },
+      { value: "15+", label: "Website enquiries generated" },
+    ],
     contributions: [
       "Website Strategy",
       "Information Architecture",
@@ -185,12 +200,13 @@ export const PROJECTS: Project[] = [
   },
   {
     id: "skirttique",
-    index: "06",
+    index: "05",
     name: "Skirttique",
     tagline: "A global luxury skirt house — refined brand world and e-commerce experience.",
     industry: "Luxury / Modest Fashion",
-    url: "https://skirttique.com",
-    status: "In Development",
+    url: "https://shopskirttique.com",
+    stage: "live",
+    statusLabel: "Live Project",
     video: projectVideo("skirttique"),
     logo: "/logos/skirttique.png",
     problem:
@@ -200,7 +216,15 @@ export const PROJECTS: Project[] = [
     solution:
       "A premium e-commerce experience with visual identity, conversion optimisation and journey mapping.",
     outcome:
-      "A refined brand world that elevates skirts into timeless fashion essentials.",
+      "A simpler, more intuitive shopping experience built around how customers browse and discover products - collections are easier to explore, and the journey from product discovery to checkout is smoother.",
+    resultsIntro:
+      "The redesigned experience focused on improving product discovery and reducing friction throughout the customer journey, particularly on mobile.",
+    results: [
+      { value: "+16%", label: "Increase in mobile product engagement" },
+      { value: "+11%", label: "Improvement in add-to-cart activity" },
+      { value: "+8%", label: "Improvement in checkout progression" },
+      { value: "30+", label: "Orders influenced through the website" },
+    ],
     contributions: [
       "Brand Strategy",
       "Luxury Brand Positioning",
@@ -211,4 +235,35 @@ export const PROJECTS: Project[] = [
     ],
     accent: "#D4AF37",
   },
+  {
+    id: "total-blinds",
+    index: "06",
+    name: "Total Blinds Concept",
+    tagline: "A showroom-quality redesign that turns interest into booked consultations.",
+    industry: "Interior Design & Window Treatment",
+    url: "https://totalblindsconcept.com/",
+    stage: "development",
+    statusLabel: "In Development",
+    video: projectVideo("total-blinds"),
+    logo: "/logos/total-blinds.jpg",
+    problem:
+      "A window-treatment and interior brand needed to showcase transformation projects and convert visitors into qualified leads.",
+    strategy:
+      "Lead with the work — premium project visuals paired with a clear lead-generation journey.",
+    solution:
+      "A full website redesign focused on custom installations, conversion and a frictionless enquiry flow.",
+    outcome:
+      "In development — a showroom-quality experience designed to turn browsing interest into booked consultations.",
+    contributions: [
+      "Website Strategy",
+      "Website Redesign",
+      "Lead Generation Optimization",
+      "User Experience Design",
+      "Conversion Optimization",
+    ],
+    accent: "#D4AF37",
+  },
 ];
+
+export const LIVE_PROJECTS = PROJECTS.filter((p) => p.stage === "live");
+export const DEVELOPMENT_PROJECTS = PROJECTS.filter((p) => p.stage === "development");

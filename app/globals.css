@@ -60,6 +60,17 @@
   h1, h2, h3, h4 {
     @apply font-display font-medium;
   }
+
+  /* Visible keyboard focus everywhere. The custom cursor hides the pointer on
+     fine-pointer devices, so this is the only affordance keyboard users get. */
+  :focus-visible {
+    outline: 2px solid theme("colors.accent-bright");
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+  .panel-light :focus-visible {
+    outline-color: theme("colors.accent-deep");
+  }
 }
 
 @layer components {
@@ -147,6 +158,14 @@
     height: 1px;
     width: 100%;
     transform: translateY(-50%);
+  }
+
+  /* Skip link — off-screen until focused. */
+  .skip-link {
+    @apply pointer-events-none fixed left-4 top-4 z-[200] -translate-y-24 rounded-full border border-accent bg-ink px-5 py-2.5 font-mono text-label uppercase text-paper transition-transform duration-200;
+  }
+  .skip-link:focus-visible {
+    @apply pointer-events-auto translate-y-0;
   }
 
   .pill {

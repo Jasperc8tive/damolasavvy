@@ -1,8 +1,10 @@
 "use client";
 
 import { useEffect } from "react";
+import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
 import { MENU_LINKS, SITE } from "@/lib/constants";
+import { useLenis } from "@/components/providers/SmoothScrollProvider";
 import { LiveTime } from "./LiveTime";
 
 const ease = [0.76, 0, 0.24, 1] as const;
@@ -14,9 +16,17 @@ export function MenuOverlay({ open, onClose }: { open: boolean; onClose: () => v
     return () => window.removeEventListener("keydown", onKey);
   }, [onClose]);
 
+  const lenis = useLenis();
+
+  /** Lenis owns the scroll position when it is running; fall back to native. */
   const go = (id: string) => {
     onClose();
-    setTimeout(() => document.getElementById(id)?.scrollIntoView({ behavior: "smooth" }), 200);
+    setTimeout(() => {
+      const target = document.getElementById(id);
+      if (!target) return;
+      if (lenis) lenis.scrollTo(target, { offset: -40 });
+      else target.scrollIntoView({ behavior: "smooth" });
+    }, 200);
   };
 
   return (
@@ -38,7 +48,14 @@ export function MenuOverlay({ open, onClose }: { open: boolean; onClose: () => v
             transition={{ duration: 0.7, ease }}
           >
             <div className="flex items-center justify-between">
-              <span className="eyebrow">Menu</span>
+              <Image
+                src="/logo-mark.png"
+                alt={`${SITE.name} logo`}
+                width={256}
+                height={256}
+                sizes="40px"
+                className="h-10 w-10 object-contain"
+              />
               <button
                 onClick={onClose}
                 className="pill border-white/30 hover:bg-white/10"
@@ -69,11 +86,25 @@ export function MenuOverlay({ open, onClose }: { open: boolean; onClose: () => v
 
             <div className="space-y-4">
               <p className="eyebrow">Business enquiry</p>
+              <button
+                onClick={() => go("enquiry")}
+                className="pill w-full justify-center border-accent bg-accent px-6 py-3 font-medium text-ink transition-colors duration-300 hover:bg-transparent hover:text-accent-bright"
+              >
+                Start a Project
+              </button>
               <a
                 href={`mailto:${SITE.email}`}
                 className="block text-body-lg text-paper transition-colors duration-300 hover:text-accent-bright"
               >
                 {SITE.email}
+              </a>
+              <a
+                href={SITE.whatsapp}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="block text-body-lg text-paper transition-colors duration-300 hover:text-accent-bright"
+              >
+                WhatsApp — {SITE.phoneDisplay}
               </a>
               <div className="flex items-center justify-between border-t border-line pt-4 font-mono text-label uppercase text-muted">
                 <span>{SITE.location}</span>
