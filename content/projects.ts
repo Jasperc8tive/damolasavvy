@@ -168,7 +168,7 @@ export const PROJECTS: Project[] = [
     name: "Interior Specifics",
     tagline: "A portfolio-led site that communicates authority and surfaces qualified leads.",
     industry: "Interior Design",
-    url: "https://interiorspecifics.com/",
+    url: "https://interior-specs.vercel.app/",
     stage: "live",
     statusLabel: "Live Project",
     video: projectVideo("interior-specifics"),
