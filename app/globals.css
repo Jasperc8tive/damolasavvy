@@ -209,7 +209,9 @@
     overflow: hidden;
     display: block;
   }
-  .pre-reveal {
+  /* Scoped to html.js so that with JavaScript unavailable — or if the bundle
+     fails — the copy is simply visible instead of invisible forever. */
+  .js .pre-reveal {
     opacity: 0;
   }
   .will-transform {
@@ -237,6 +239,7 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
   }
+  .js .pre-reveal,
   .pre-reveal {
     opacity: 1 !important;
     filter: none !important;

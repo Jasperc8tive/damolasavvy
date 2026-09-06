@@ -1,12 +1,11 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import Image from "next/image";
 import { MenuOverlay } from "./MenuOverlay";
 import { useLenis } from "@/components/providers/SmoothScrollProvider";
 import { SoundToggle } from "./SoundToggle";
 import { SITE } from "@/lib/constants";
-import { cn } from "@/lib/cn";
 
 /**
  * Persistent floating UI. The right-hand controls use mix-blend-difference so
@@ -14,45 +13,18 @@ import { cn } from "@/lib/cn";
  *
  * The logo mark is deliberately kept OUT of that blend layer — difference
  * blending would invert the navy and gold into something unrecognisable over
- * light panels. It is a transparent PNG, so it composites correctly on both
- * tones without any backdrop of its own.
+ * light panels. It sits on its own dark chip instead, so it stays readable and
+ * never collides with section copy scrolling underneath it.
  */
 export function Chrome() {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
   const lenis = useLenis();
-
-  /**
-   * Once the page moves, put a soft scrim behind the chrome. Without it the
-   * logo and CTA sit directly on top of section copy as it scrolls past — a
-   * solid mark over running text reads as a collision, not as an overlay.
-   */
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
 
   const toTop = () =>
     lenis ? lenis.scrollTo(0) : window.scrollTo({ top: 0, behavior: "smooth" });
 
   return (
     <>
-      <div
-        aria-hidden
-        className={cn(
-          "pointer-events-none fixed inset-x-0 top-0 z-[94] h-[76px] transition-opacity duration-500",
-          scrolled ? "opacity-100" : "opacity-0"
-        )}
-        style={{
-          backdropFilter: "blur(14px)",
-          WebkitBackdropFilter: "blur(14px)",
-          maskImage: "linear-gradient(to bottom, #000 55%, transparent)",
-          WebkitMaskImage: "linear-gradient(to bottom, #000 55%, transparent)",
-        }}
-      />
-
       {/* Logo — own layer, no blend mode. */}
       <div className="pointer-events-none fixed left-0 top-0 z-[96]">
         <div className="container py-4">
@@ -61,15 +33,17 @@ export function Chrome() {
             aria-label={`${SITE.name} — back to top`}
             className="pointer-events-auto block transition-opacity duration-300 hover:opacity-80"
           >
-            <Image
-              src="/logo-mark.png"
-              alt={`${SITE.name} logo`}
-              width={256}
-              height={256}
-              priority
-              sizes="44px"
-              className="h-10 w-10 object-contain sm:h-11 sm:w-11"
-            />
+            <span className="flex items-center justify-center rounded-xl border border-white/10 bg-ink/80 p-1.5 backdrop-blur-md">
+              <Image
+                src="/logo-mark.png"
+                alt={`${SITE.name} logo`}
+                width={256}
+                height={256}
+                priority
+                sizes="44px"
+                className="h-8 w-8 object-contain sm:h-9 sm:w-9"
+              />
+            </span>
           </button>
         </div>
       </div>
@@ -99,11 +73,11 @@ export function Chrome() {
         </div>
       </div>
 
-      {/* Bottom-left sound toggle */}
-      <div className="fixed bottom-5 left-5 z-[95] mix-blend-difference">
-        <div className="text-white">
-          <SoundToggle />
-        </div>
+      {/* Bottom-left sound toggle. No blend mode: difference blending inverted
+          mid-element whenever the control straddled a dark/light section edge,
+          which read as a broken blob. It carries its own dark chip instead. */}
+      <div className="fixed bottom-5 left-5 z-[95]">
+        <SoundToggle />
       </div>
 
       <MenuOverlay open={menuOpen} onClose={() => setMenuOpen(false)} />

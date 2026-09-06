@@ -91,8 +91,14 @@ const faqLd = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${inter.variable} ${mono.variable} ${serif.variable}`}>
+    /* `js` gates .pre-reveal — <noscript> below re-shows the copy when scripts
+       are unavailable. Set here rather than from a client script so the server
+       and client markup match. */
+    <html lang="en" className={`js ${inter.variable} ${mono.variable} ${serif.variable}`}>
       <body className="grain">
+        <noscript>
+          <style>{`.pre-reveal{opacity:1!important;filter:none!important}`}</style>
+        </noscript>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personLd) }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }} />
         <a href="#work" className="skip-link">

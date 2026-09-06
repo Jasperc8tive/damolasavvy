@@ -81,7 +81,8 @@ export function SoundToggle({ className }: { className?: string }) {
       aria-pressed={on ? "true" : "false"}
       aria-label={on ? "Mute ambient sound" : "Play ambient sound"}
       className={cn(
-        "pill gap-2 border-white/40 backdrop-blur-sm hover:bg-white/10",
+        "pill gap-2 border-white/20 bg-ink/70 text-paper backdrop-blur-md",
+        "transition-colors duration-300 hover:border-line-accent hover:bg-ink/90 hover:text-accent-bright",
         className
       )}
     >
