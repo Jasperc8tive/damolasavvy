@@ -1,9 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { ArrowUpRight, MessageCircle } from "lucide-react";
-import { Panel } from "@/components/ui/Panel";
-import { BlurText } from "@/components/ui/BlurText";
+import { SectionTitle } from "@/components/ui/Section";
 import { SITE } from "@/lib/constants";
 import {
   BUDGET_RANGES,
@@ -54,9 +52,10 @@ const BASICS: Field[] = [
 ];
 
 const inputClass =
-  "w-full rounded-lg border border-line-dark/40 bg-transparent px-4 py-3 text-base text-inherit outline-none transition-colors duration-300 placeholder:text-muted-light/60 focus-visible:border-accent-deep focus-visible:ring-2 focus-visible:ring-accent-deep/25";
+  "min-h-[52px] w-full rounded-xl border border-line-strong bg-canvas px-4 py-3 text-base font-normal text-ink transition-[border-color,box-shadow] duration-200 placeholder:text-quiet hover:border-quiet focus-visible:border-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent";
 
-const labelClass = "mb-2 block font-mono text-label uppercase text-muted-light";
+const labelClass = "mb-2 block text-[15px] font-medium text-ink";
+const legendClass = "mb-5 text-xl font-semibold tracking-tight";
 
 type Status = "idle" | "sending" | "sent" | "error";
 
@@ -99,14 +98,14 @@ export function Enquiry() {
     return lines.join("\n");
   }, [form]);
 
-  const subject = `Project enquiry — ${form.company || form.name || "New enquiry"}`;
+  const subject = `Project enquiry: ${form.company || form.name || "New enquiry"}`;
 
   const mailtoHref = `mailto:${SITE.email}?subject=${encodeURIComponent(
     subject
   )}&body=${encodeURIComponent(summary)}`;
 
   const whatsappHref = `${SITE.whatsapp}?text=${encodeURIComponent(
-    `Hi Damola — project enquiry.\n\n${summary}`
+    `Hi Damola, project enquiry.\n\n${summary}`
   )}`;
 
   const guard = (event: React.MouseEvent<HTMLAnchorElement>) => {
@@ -143,34 +142,33 @@ export function Enquiry() {
   };
 
   return (
-    <Panel id="enquiry" tone="light" label="Project enquiry">
-      <div className="container grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
+    <section id="enquiry" className="py-section">
+      <div className="container">
+        <SectionTitle>Start your project</SectionTitle>
+      </div>
+      <div className="container mt-12 grid gap-10 lg:mt-16 lg:grid-cols-[minmax(0,0.75fr)_minmax(0,1.25fr)] lg:gap-16">
         <div className="lg:sticky lg:top-28 lg:h-fit">
-          <BlurText as="h2" type="words" className="font-display text-display-lg">
-            Tell me about your project.
-          </BlurText>
-          <p className="mt-6 max-w-sm text-body-lg text-muted-light">
-            The more I know up front, the more useful my first reply will be. Nothing here is
-            binding — it just saves us both a round of questions.
+          <p className="text-title font-semibold">Ready to build something that performs?</p>
+          <p className="mt-5 max-w-sm text-body-lg text-muted">
+            Tell me about your project. The more I know up front, the more useful my first reply
+            will be. Nothing here is binding; it just saves us both a round of questions.
           </p>
-          <p className="mt-8 max-w-sm text-sm leading-relaxed text-muted-light">
+          <p className="mt-6 max-w-sm text-[15px] leading-relaxed text-muted">
             Your enquiry comes straight to my inbox and I reply within two business days. Prefer
             to talk instead? WhatsApp works just as well.
           </p>
         </div>
 
-        <form className="border-t border-line-dark pt-10" onSubmit={submit} noValidate>
+        <form className="card p-6 sm:p-8 lg:p-12" onSubmit={submit} noValidate>
           {/* Basics */}
           <fieldset className="border-0 p-0">
-            <legend className="mb-6 font-mono text-label uppercase text-accent-deep">
-              01 — Basic information
-            </legend>
+            <legend className={legendClass}>Basic information</legend>
             <div className="grid gap-5 sm:grid-cols-2">
               {BASICS.map((field) => (
                 <div key={field.name}>
                   <label className={labelClass} htmlFor={`enq-${field.name}`}>
                     {field.label}
-                    {field.optional && <span className="ml-2 opacity-60">(optional)</span>}
+                    {field.optional && <span className="ml-1.5 font-normal text-muted">(optional)</span>}
                   </label>
                   <input
                     id={`enq-${field.name}`}
@@ -191,9 +189,7 @@ export function Enquiry() {
 
           {/* Project */}
           <fieldset className="mt-12 border-0 p-0">
-            <legend className="mb-6 font-mono text-label uppercase text-accent-deep">
-              02 — The project
-            </legend>
+            <legend className={legendClass}>The project</legend>
 
             <div className="grid gap-5">
               <div>
@@ -247,9 +243,7 @@ export function Enquiry() {
 
           {/* Scope */}
           <fieldset className="mt-12 border-0 p-0">
-            <legend className="mb-6 font-mono text-label uppercase text-accent-deep">
-              03 — Budget & timeline
-            </legend>
+            <legend className={legendClass}>Budget and timeline</legend>
             <div className="grid gap-5 sm:grid-cols-2">
               <div>
                 <label className={labelClass} htmlFor="enq-budget">
@@ -289,7 +283,7 @@ export function Enquiry() {
               </div>
               <div className="sm:col-span-2">
                 <label className={labelClass} htmlFor="enq-referral">
-                  How did you hear about me? <span className="ml-2 opacity-60">(optional)</span>
+                  How did you hear about me? <span className="ml-1.5 font-normal text-muted">(optional)</span>
                 </label>
                 <select
                   id="enq-referral"
@@ -323,18 +317,15 @@ export function Enquiry() {
           </div>
 
           {touched && missingRequired && (
-            <p role="alert" className="mt-8 text-sm text-accent-deep">
+            <p role="alert" className="mt-8 text-[15px] text-danger">
               Please add your name, email and a short description before sending.
             </p>
           )}
 
           {status === "sent" ? (
-            <div
-              role="status"
-              className="mt-10 rounded-xl border border-accent-deep/40 bg-accent-deep/5 p-6"
-            >
-              <p className="font-display text-display-sm">Thank you — your enquiry is in.</p>
-              <p className="mt-3 max-w-md text-body-lg text-muted-light">
+            <div role="status" className="mt-10 rounded-[20px] bg-chip p-6 sm:p-8">
+              <p className="text-title font-semibold">Thank you. Your enquiry is in.</p>
+              <p className="mt-3 max-w-md text-body-lg text-muted">
                 I read every enquiry personally and reply within two business days. If it is
                 urgent, WhatsApp is the fastest way to reach me.
               </p>
@@ -342,9 +333,8 @@ export function Enquiry() {
                 href={SITE.whatsapp}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="pill mt-6 gap-2 border-line-dark px-6 py-3 transition-colors duration-300 hover:border-accent-deep hover:text-accent-deep"
+                className="btn-line mt-6"
               >
-                <MessageCircle className="h-4 w-4" />
                 Chat on WhatsApp
               </a>
             </div>
@@ -354,19 +344,18 @@ export function Enquiry() {
                 <button
                   type="submit"
                   disabled={status === "sending"}
-                  className="pill border-accent-deep bg-accent-deep px-7 py-3.5 font-medium text-paper transition-colors duration-300 hover:bg-transparent hover:text-accent-deep disabled:cursor-not-allowed disabled:opacity-60"
+                  aria-busy={status === "sending"}
+                  className="btn-ink"
                 >
-                  {status === "sending" ? "Sending…" : "Send Enquiry"}
-                  {status !== "sending" && <ArrowUpRight className="ml-2 h-4 w-4" />}
+                  {status === "sending" ? "Sending…" : "Send enquiry"}
                 </button>
                 <a
                   href={whatsappHref}
                   onClick={guard}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="pill gap-2 border-line-dark px-7 py-3.5 transition-colors duration-300 hover:border-accent-deep hover:text-accent-deep"
+                  className="btn-line"
                 >
-                  <MessageCircle className="h-4 w-4" />
                   Send on WhatsApp
                 </a>
               </div>
@@ -374,11 +363,11 @@ export function Enquiry() {
               {/* Delivery failed — hand the visitor the brief they already typed
                   rather than making them start again. */}
               {status === "error" && (
-                <div role="alert" className="mt-6 max-w-lg text-sm leading-relaxed text-accent-deep">
+                <div role="alert" className="mt-6 max-w-lg text-[15px] leading-relaxed text-danger">
                   <p>{error}</p>
-                  <p className="mt-2 text-muted-light">
-                    Nothing you typed is lost —{" "}
-                    <a href={mailtoHref} onClick={guard} className="underline">
+                  <p className="mt-2 text-muted">
+                    Nothing you typed is lost:{" "}
+                    <a href={mailtoHref} onClick={guard} className="link-underline text-ink">
                       send it as an email instead
                     </a>{" "}
                     and it will arrive with all the details filled in.
@@ -389,6 +378,6 @@ export function Enquiry() {
           )}
         </form>
       </div>
-    </Panel>
+    </section>
   );
 }

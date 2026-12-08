@@ -1,7 +1,9 @@
 "use client";
 
-import { useState } from "react";
+import { useId, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
+import { Plus } from "lucide-react";
+import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { cn } from "@/lib/cn";
 
 export type AccordionItem = {
@@ -11,70 +13,69 @@ export type AccordionItem = {
   items?: readonly string[];
 };
 
-/** Numbered expanding accordion (Trionn services / FAQ pattern). */
+/** Expanding list with hairline dividers (services, FAQ). */
 export function Accordion({
   items,
-  tone = "light",
   defaultOpen = 0,
+  headingLevel = "h3",
 }: {
   items: readonly AccordionItem[];
-  tone?: "dark" | "light";
   defaultOpen?: number | null;
+  headingLevel?: "h3" | "h4";
 }) {
   const [open, setOpen] = useState<number | null>(defaultOpen);
-  const lineColor = tone === "light" ? "border-line-dark" : "border-line";
+  const reduced = useReducedMotion();
+  const base = useId();
+  const Heading = headingLevel;
 
   return (
-    <div className={cn("border-t", lineColor)}>
+    <div className="border-t border-line">
       {items.map((item, i) => {
         const isOpen = open === i;
+        const panelId = `${base}-panel-${i}`;
+        const buttonId = `${base}-button-${i}`;
         return (
-          <div key={item.n} className={cn("border-b", lineColor)}>
-            <button
-              onClick={() => setOpen(isOpen ? null : i)}
-              aria-expanded={isOpen}
-              className="group flex w-full items-center gap-6 py-7 text-left"
-            >
-              <span
-                className={cn(
-                  "font-mono text-label transition-colors duration-300",
-                  isOpen ? "text-accent-deep opacity-100" : "opacity-50"
-                )}
+          <div key={item.n} className="border-b border-line">
+            <Heading className="font-sans">
+              <button
+                id={buttonId}
+                type="button"
+                onClick={() => setOpen(isOpen ? null : i)}
+                aria-expanded={isOpen}
+                aria-controls={panelId}
+                className="group flex w-full cursor-pointer items-center gap-6 py-6 text-left lg:py-7"
               >
-                {item.n}
-              </span>
-              <span
-                className={cn(
-                  "flex-1 font-display text-display-sm transition-colors duration-300 group-hover:text-accent-deep",
-                  isOpen && "text-accent-deep"
-                )}
-              >
-                {item.title}
-              </span>
-              <span
-                className={cn(
-                  "text-2xl transition-all duration-500",
-                  isOpen ? "rotate-45 text-accent-deep" : "group-hover:text-accent-deep"
-                )}
-              >
-                +
-              </span>
-            </button>
+                <span className="flex-1 text-title font-semibold transition-colors duration-200 group-hover:text-accent">
+                  {item.title}
+                </span>
+                <span
+                  aria-hidden
+                  className={cn(
+                    "flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-line-strong transition-[transform,background-color,color] duration-300",
+                    isOpen ? "rotate-45 border-ink bg-ink text-on-ink" : "group-hover:border-ink"
+                  )}
+                >
+                  <Plus className="h-4 w-4" />
+                </span>
+              </button>
+            </Heading>
             <AnimatePresence initial={false}>
               {isOpen && (
                 <motion.div
-                  initial={{ height: 0, opacity: 0 }}
-                  animate={{ height: "auto", opacity: 1 }}
-                  exit={{ height: 0, opacity: 0 }}
-                  transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-                  className="overflow-hidden"
+                  id={panelId}
+                  role="region"
+                  aria-labelledby={buttonId}
+                  initial={reduced ? false : { opacity: 0, y: -6 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={reduced ? { opacity: 0 } : { opacity: 0, y: -6 }}
+                  transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
                 >
-                  <div className="grid gap-6 pb-8 pl-[3.2rem] sm:grid-cols-[1fr_1fr]">
-                    {item.body && <p className="max-w-md text-body-lg opacity-70">{item.body}</p>}
+                  <div className="grid gap-6 pb-8 pr-16 md:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]">
+                    {item.body && <p className="max-w-[52ch] text-body-lg text-muted">{item.body}</p>}
                     {item.items && (
-                      <ul className="flex flex-col gap-2">
+                      <ul className="flex flex-wrap content-start gap-2">
                         {item.items.map((sub) => (
-                          <li key={sub} className="font-mono text-sm uppercase tracking-wider opacity-60">
+                          <li key={sub} className="chip">
                             {sub}
                           </li>
                         ))}

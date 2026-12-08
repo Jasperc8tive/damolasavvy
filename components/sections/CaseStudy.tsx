@@ -1,13 +1,12 @@
 "use client";
 
-import { useRef } from "react";
+import { useEffect, useId, useRef } from "react";
 import Image from "next/image";
-import { ArrowUpRight } from "lucide-react";
+import { AnimatePresence, motion } from "framer-motion";
+import { ArrowUpRight, X } from "lucide-react";
 import type { Project } from "@/content/projects";
 import { VideoReveal } from "@/components/ui/VideoReveal";
-import { BlurText } from "@/components/ui/BlurText";
-import { useGSAP } from "@/hooks/useGSAP";
-import { gsap } from "@/lib/gsap";
+import { useLenis } from "@/components/providers/SmoothScrollProvider";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { cn } from "@/lib/cn";
 
@@ -18,173 +17,230 @@ const STEPS = [
   { key: "outcome", label: "Outcome" },
 ] as const;
 
-export function CaseStudy({ project }: { project: Project }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const reduced = useReducedMotion();
+export const RESULTS_DISCLAIMER =
+  "Indicative performance observations based on post-launch user activity and website conversion behaviour. Metrics are directional and subject to ongoing measurement.";
 
-  useGSAP(() => {
-    if (reduced || !ref.current) return;
-    const frame = ref.current.querySelector("[data-frame]");
-    const media = ref.current.querySelector("[data-media]");
-    if (frame && media) {
-      gsap.fromTo(
-        frame,
-        { clipPath: "inset(14% 8% 14% 8% round 18px)" },
-        {
-          clipPath: "inset(0% 0% 0% 0% round 18px)",
-          ease: "none",
-          scrollTrigger: { trigger: frame, start: "top 90%", end: "top 35%", scrub: true },
-        }
-      );
-      gsap.fromTo(
-        media,
-        { scale: 1.3 },
-        {
-          scale: 1,
-          ease: "none",
-          scrollTrigger: { trigger: frame, start: "top bottom", end: "center center", scrub: true },
-        }
-      );
-    }
+function StatusChip({ project, className }: { project: Project; className?: string }) {
+  return (
+    <span
+      className={cn(
+        "chip",
+        project.stage === "live" ? "bg-ink text-on-ink" : "bg-chip-strong text-ink",
+        className
+      )}
+    >
+      {project.statusLabel}
+    </span>
+  );
+}
 
-    const story = ref.current.querySelectorAll("[data-story-copy]");
-    if (story.length) {
-      gsap.fromTo(
-        story,
-        { y: 18, autoAlpha: 0 },
-        {
-          y: 0,
-          autoAlpha: 1,
-          ease: "none",
-          stagger: 0.06,
-          scrollTrigger: {
-            trigger: ref.current,
-            start: "top 72%",
-            end: "top 32%",
-            scrub: 0.45,
-          },
-        }
-      );
-    }
-  }, [reduced]);
+/** One project in the grid: the site playing, its tags, name and one line. */
+export function ProjectCard({ project, onOpen }: { project: Project; onOpen: () => void }) {
+  const liveLabel = project.stage === "live" ? `Visit ${project.name}` : `Preview ${project.name}, in progress`;
 
   return (
-    <article ref={ref} className="group/case border-t border-line py-[8vh]">
-      <div className="container">
-        {/* Header row */}
-        <div className="mb-8 flex flex-wrap items-end justify-between gap-6">
-          <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
-            <span className="font-mono text-label text-accent">({project.index})</span>
-            <span className="relative h-11 w-11 overflow-hidden rounded-lg bg-white ring-1 ring-line-accent">
-              <Image src={project.logo} alt={`${project.name} logo`} fill className="object-cover" sizes="44px" />
-            </span>
-            <BlurText as="h3" type="chars" stagger={0.03} className="font-display text-display-md">
-              {project.name}
-            </BlurText>
-            <span
-              className={cn(
-                "inline-flex items-center gap-2 rounded-full border px-3 py-1 font-mono text-[10px] uppercase tracking-wider",
-                project.stage === "live"
-                  ? "border-accent/40 text-accent-bright"
-                  : "border-white/20 text-muted"
-              )}
-            >
-              <span
-                aria-hidden
-                className={cn(
-                  "h-1.5 w-1.5 rounded-full",
-                  project.stage === "live" ? "bg-accent-bright" : "bg-white/40"
-                )}
-              />
-              {project.statusLabel}
-            </span>
-          </div>
-          {project.url ? (
-            <a
-              href={project.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group/link inline-flex items-center gap-2 font-mono text-label uppercase transition-colors duration-300 hover:text-accent-bright"
-            >
-              {project.stage === "live" ? "Explore project" : "Preview in progress"}
-              <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover/link:rotate-45" />
-            </a>
-          ) : (
-            <span className="font-mono text-label uppercase text-muted">Link coming soon</span>
-          )}
-        </div>
-
-        {/* Video frame */}
-        <div
-          data-frame
-          className="will-clip relative aspect-video overflow-hidden rounded-2xl border border-line bg-surface-2 transition-colors duration-500 group-hover/case:border-line-accent"
+    <article className="group relative">
+      <div className="relative">
+        <button
+          type="button"
+          onClick={onOpen}
+          aria-haspopup="dialog"
+          aria-label={`Open the ${project.name} case study`}
+          className="block w-full cursor-pointer overflow-hidden rounded-[24px] bg-chip ring-1 ring-line transition-shadow duration-300 hover:shadow-card lg:rounded-[32px]"
         >
-          <div data-media className="absolute inset-0 will-transform">
+          <div className="relative aspect-[16/11]">
             <VideoReveal video={project.video} />
           </div>
-          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/40 to-transparent" />
-          {/* gold edge-glow on hover */}
-          <div
-            aria-hidden
-            className="pointer-events-none absolute inset-0 rounded-2xl opacity-0 ring-1 ring-inset ring-accent/30 transition-opacity duration-500 group-hover/case:opacity-100"
-          />
-          <p className="absolute bottom-5 left-6 max-w-md font-mono text-xs uppercase tracking-wider text-white/70">
-            <span className="text-accent-bright">{project.industry}</span>
-          </p>
-        </div>
-
-        {/* Tagline + case study */}
-        <div className="mt-10 grid gap-10 lg:grid-cols-[1fr_1.2fr]">
-          <p data-story-copy className="max-w-md font-display text-display-sm leading-tight">
-            {project.tagline}
-          </p>
-          <dl className="grid gap-x-10 gap-y-7 sm:grid-cols-2">
-            {STEPS.map((s) => (
-              <div key={s.key} data-story-copy>
-                <dt className="eyebrow mb-2">{s.label}</dt>
-                <dd className="text-body-lg leading-snug text-paper/80">{project[s.key]}</dd>
-              </div>
-            ))}
-          </dl>
-        </div>
-
-        {/* Indicative post-launch results, where the client has shared them.
-            Framed as directional — see the disclaimer under the work section. */}
-        {project.results && project.results.length > 0 && (
-          <div className="mt-12 border-t border-line-accent pt-8">
-            <div className="flex flex-wrap items-baseline justify-between gap-x-8 gap-y-3">
-              <h4 className="eyebrow">Indicative results</h4>
-              {project.resultsIntro && (
-                <p className="max-w-2xl text-sm leading-relaxed text-muted">
-                  {project.resultsIntro}
-                </p>
-              )}
-            </div>
-            <dl className="mt-8 grid gap-x-8 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
-              {project.results.map((r) => (
-                <div key={r.label}>
-                  <dd className="font-display text-display-md font-semibold tabular-nums text-gold">
-                    {r.value}
-                  </dd>
-                  <dt className="mt-2 text-sm leading-snug text-muted">{r.label}</dt>
-                </div>
-              ))}
-            </dl>
-          </div>
+        </button>
+        {project.url && (
+          <a
+            href={project.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={liveLabel}
+            className="round-arrow absolute bottom-4 right-4 hover:bg-ink hover:text-on-ink"
+          >
+            <ArrowUpRight aria-hidden className="h-5 w-5 transition-transform duration-300 group-hover:rotate-45" />
+          </a>
         )}
-
-        {/* What I was responsible for on this project. */}
-        <ul className="mt-8 flex flex-wrap gap-x-3 gap-y-2">
-          {project.contributions.map((c) => (
-            <li
-              key={c}
-              className="rounded-full border border-line px-3.5 py-1.5 font-mono text-[10px] uppercase tracking-wider text-muted"
-            >
-              {c}
-            </li>
-          ))}
-        </ul>
       </div>
+
+      <ul className="mt-5 flex flex-wrap gap-2" aria-label="Project details">
+        <li>
+          <StatusChip project={project} />
+        </li>
+        {project.contributions.slice(0, 2).map((c) => (
+          <li key={c} className="chip">
+            {c}
+          </li>
+        ))}
+      </ul>
+
+      <h3 className="mt-4 text-title">
+        <button
+          type="button"
+          onClick={onOpen}
+          className="cursor-pointer text-left transition-colors duration-200 hover:text-accent"
+        >
+          {project.name}
+        </button>
+      </h3>
+      <p className="mt-2 max-w-[40ch] text-body-lg text-muted">{project.tagline}</p>
     </article>
+  );
+}
+
+/** The full case study, opened from a card. */
+export function CaseDialog({ project, onClose }: { project: Project | null; onClose: () => void }) {
+  const titleId = useId();
+  const panelRef = useRef<HTMLDivElement>(null);
+  const lenis = useLenis();
+  const reduced = useReducedMotion();
+
+  useEffect(() => {
+    if (!project) return;
+    const previous = document.activeElement as HTMLElement | null;
+    lenis?.stop();
+    const t = window.setTimeout(
+      () => panelRef.current?.querySelector<HTMLElement>("[data-close]")?.focus(),
+      50
+    );
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose();
+      if (e.key !== "Tab" || !panelRef.current) return;
+      const f = panelRef.current.querySelectorAll<HTMLElement>("a[href], button");
+      const first = f[0];
+      const last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => {
+      window.clearTimeout(t);
+      window.removeEventListener("keydown", onKey);
+      lenis?.start();
+      previous?.focus?.();
+    };
+  }, [project, onClose, lenis]);
+
+  return (
+    <AnimatePresence>
+      {project && (
+        <>
+          <motion.div
+            className="fixed inset-0 z-[105] bg-scrim backdrop-blur-[2px]"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={onClose}
+          />
+          <motion.div
+            key={project.id}
+            ref={panelRef}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby={titleId}
+            data-lenis-prevent
+            className="fixed inset-x-2 bottom-0 top-10 z-[106] overflow-y-auto rounded-t-[28px] bg-canvas shadow-float sm:inset-x-6 lg:inset-x-0 lg:top-6 lg:mx-auto lg:w-[min(1100px,calc(100vw-3rem))] lg:rounded-t-[40px]"
+            initial={{ y: reduced ? 0 : "100%", opacity: reduced ? 0 : 1 }}
+            animate={{ y: 0, opacity: 1 }}
+            exit={{ y: reduced ? 0 : "100%", opacity: reduced ? 0 : 1 }}
+            transition={{ duration: reduced ? 0.15 : 0.6, ease: [0.76, 0, 0.24, 1] }}
+          >
+            <div className="sticky top-0 z-10 flex items-center justify-between gap-4 bg-glass px-5 py-4 backdrop-blur-md sm:px-8">
+              <div className="flex min-w-0 items-center gap-3">
+                <span className="relative h-9 w-9 shrink-0 overflow-hidden rounded-lg bg-card ring-1 ring-line">
+                  <Image src={project.logo} alt="" fill className="object-cover" sizes="36px" />
+                </span>
+                <h2 id={titleId} className="truncate text-2xl font-semibold tracking-tight">
+                  {project.name}
+                </h2>
+                <StatusChip project={project} className="hidden sm:inline-flex" />
+              </div>
+              <button
+                type="button"
+                data-close
+                onClick={onClose}
+                aria-label="Close case study"
+                className="btn-line h-11 w-11 min-h-0 shrink-0 bg-card px-0"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+
+            <div className="px-5 pb-12 sm:px-8 lg:px-12">
+              <div className="overflow-hidden rounded-[24px] bg-chip">
+                <div className="relative aspect-video">
+                  <VideoReveal video={project.video} eager />
+                </div>
+              </div>
+
+              <div className="mt-10 grid gap-10 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-16">
+                <div>
+                  <p className="text-sm text-muted">{project.industry}</p>
+                  <p className="mt-3 text-title font-semibold">{project.tagline}</p>
+                  {project.url && (
+                    <a
+                      href={project.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn-ink mt-8"
+                    >
+                      {project.stage === "live" ? "Visit the live site" : "Preview the build in progress"}
+                    </a>
+                  )}
+                </div>
+                <dl className="grid gap-x-10 gap-y-8 sm:grid-cols-2">
+                  {STEPS.map((s) => (
+                    <div key={s.key}>
+                      <dt className="text-sm font-medium text-ink">{s.label}</dt>
+                      <dd className="mt-2 text-body-lg text-muted">{project[s.key]}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </div>
+
+              {project.results && project.results.length > 0 && (
+                <section aria-labelledby={`${titleId}-results`} className="mt-14 border-t border-line pt-10">
+                  <div className="grid gap-4 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-16">
+                    <h3 id={`${titleId}-results`} className="text-2xl font-semibold tracking-tight">
+                      Indicative results
+                    </h3>
+                    {project.resultsIntro && (
+                      <p className="text-body-lg text-muted">{project.resultsIntro}</p>
+                    )}
+                  </div>
+                  <dl className="mt-8 grid grid-cols-2 gap-3 lg:grid-cols-4">
+                    {project.results.map((r) => (
+                      <div key={r.label} className="flex flex-col-reverse rounded-[20px] bg-card p-5 shadow-card">
+                        <dt className="mt-3 text-sm text-muted">{r.label}</dt>
+                        <dd className="text-figure font-semibold tabular-nums">{r.value}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                  <p className="mt-5 max-w-3xl text-sm text-muted">{RESULTS_DISCLAIMER}</p>
+                </section>
+              )}
+
+              <div className="mt-12 border-t border-line pt-8">
+                <h3 className="text-sm font-medium">What I did</h3>
+                <ul className="mt-4 flex flex-wrap gap-2">
+                  {project.contributions.map((c) => (
+                    <li key={c} className="chip">
+                      {c}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          </motion.div>
+        </>
+      )}
+    </AnimatePresence>
   );
 }

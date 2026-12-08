@@ -5,7 +5,7 @@ export const SITE = {
   roles: ["Website Developer", "Digital Experience Designer", "Growth Strategist"],
   tagline: "I build strategic digital experiences for ambitious brands ready to grow.",
   description:
-    "Damola Doyin is a Website Developer and Digital Experience Designer building strategic websites for ambitious brands — combining strategy, user experience, development and conversion to drive measurable business growth.",
+    "Damola Doyin is a Website Developer and Digital Experience Designer building strategic websites for ambitious brands, combining strategy, user experience, development and conversion to drive measurable business growth.",
   intro:
     "From strategy and user experience to development and conversion, I create websites designed to build trust, move people, and drive measurable business growth.",
   /** One-line credibility statement — grounded in the six real case studies below. */
@@ -31,7 +31,14 @@ export const SITE = {
 export const CALENDLY_ENABLED =
   typeof SITE.calendly === "string" && /^https:\/\/calendly\.com\/.+\/.+/.test(SITE.calendly);
 
-/** Right-slide menu overlay links (anchor to section ids). */
+/**
+ * Hero picture. Set to a portrait or a short video of Damola once supplied
+ * (put the file in /public/hero/). Until then the hero shows a real launched
+ * project playing, never an empty placeholder.
+ */
+export const HERO_MEDIA: null | { type: "image" | "video"; src: string; alt: string; poster?: string } = null;
+
+/** Menu links (anchor to section ids). */
 export const MENU_LINKS = [
   { id: "work", label: "Work" },
   { id: "services", label: "Services" },

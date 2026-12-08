@@ -6,8 +6,10 @@ const nextConfig = {
   images: {
     formats: ["image/avif", "image/webp"],
   },
-  // three / R3F ship untranspiled ESM in places; keep transpilation explicit.
-  transpilePackages: ["three"],
+  // Stamped once per build so the footer's "updated" date is the deploy date.
+  env: {
+    NEXT_PUBLIC_BUILD_DATE: new Date().toISOString(),
+  },
 };
 
 export default nextConfig;

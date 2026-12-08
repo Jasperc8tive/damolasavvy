@@ -1,19 +1,21 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Volume2, VolumeX } from "lucide-react";
+import { Pause, Play } from "lucide-react";
 import { cn } from "@/lib/cn";
 
 const TRACK = "/audio/ambient.mp3";
 const TARGET_VOLUME = 0.55;
 const FADE_MS = 800;
 
+const TRACK_LABEL = "Nostalgia by Aiyo";
+
 /**
- * Sound toggle — a Trionn signature. Plays a looping ambient track
- * (ES_Nostalgia · Aiyo) with a smooth fade in/out. Off by default; only
- * starts on a user gesture, per browser autoplay rules.
+ * Floating audio pill. Plays a looping ambient track with a smooth fade in and
+ * out. Off by default; only starts on a user gesture, per browser autoplay
+ * rules. Collapses to the play button on small screens.
  */
-export function SoundToggle({ className }: { className?: string }) {
+export function AudioPill({ className }: { className?: string }) {
   const [on, setOn] = useState(false);
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const fadeRef = useRef<number | null>(null);
@@ -75,29 +77,40 @@ export function SoundToggle({ className }: { className?: string }) {
   }, []);
 
   return (
-    <button
-      type="button"
-      onClick={toggle}
-      aria-pressed={on ? "true" : "false"}
-      aria-label={on ? "Mute ambient sound" : "Play ambient sound"}
+    <div
       className={cn(
-        "pill gap-2 border-white/20 bg-ink/70 text-paper backdrop-blur-md",
-        "transition-colors duration-300 hover:border-line-accent hover:bg-ink/90 hover:text-accent-bright",
+        "on-ink flex items-center gap-3 rounded-2xl bg-ink p-1.5 pr-1.5 text-on-ink shadow-float sm:pr-5",
         className
       )}
     >
-      {on ? <Volume2 className="h-3.5 w-3.5" /> : <VolumeX className="h-3.5 w-3.5" />}
-      <span className="flex items-end gap-[2px]">
-        {[0, 1, 2].map((i) => (
-          <span
-            key={i}
-            className={cn(
-              "w-[2px] bg-current transition-all duration-300",
-              on ? `${["h-[6px]", "h-[9px]", "h-[12px]"][i]} animate-pulse` : "h-[4px]"
-            )}
-          />
-        ))}
+      <button
+        type="button"
+        onClick={toggle}
+        aria-pressed={on ? "true" : "false"}
+        aria-label={on ? `Pause ${TRACK_LABEL}` : `Play ${TRACK_LABEL}`}
+        className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-xl bg-veil transition-colors duration-200 hover:bg-veil-strong"
+      >
+        {on ? <Pause className="h-4 w-4" /> : <Play className="ml-0.5 h-4 w-4" />}
+      </button>
+      <span className="hidden text-sm sm:inline" aria-live="polite">
+        {on ? "Playing" : "Paused"}
       </span>
-    </button>
+      <span aria-hidden className="hidden h-5 w-px bg-veil-strong sm:block" />
+      <span className="hidden items-center gap-2 text-sm text-on-ink-muted sm:flex">
+        <span aria-hidden className="flex h-3 items-end gap-[2px]">
+          {[0, 1, 2].map((i) => (
+            <span
+              key={i}
+              className={cn(
+                "w-[2px] origin-bottom bg-current transition-transform duration-300",
+                on ? "animate-pulse" : ""
+              )}
+              style={{ height: "12px", transform: on ? `scaleY(${[0.5, 0.8, 1][i]})` : "scaleY(0.3)" }}
+            />
+          ))}
+        </span>
+        {TRACK_LABEL}
+      </span>
+    </div>
   );
 }

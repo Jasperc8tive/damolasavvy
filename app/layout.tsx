@@ -1,24 +1,15 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Geist_Mono, Instrument_Serif } from "next/font/google";
+import { Inter } from "next/font/google";
 import "./globals.css";
 import { SITE } from "@/lib/constants";
 import { FAQ, SERVICE_CATEGORIES } from "@/content/site-content";
 import { SmoothScrollProvider } from "@/components/providers/SmoothScrollProvider";
 import { Chrome } from "@/components/chrome/Chrome";
-import { CustomCursor } from "@/components/chrome/CustomCursor";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
-const mono = Geist_Mono({ subsets: ["latin"], variable: "--font-mono", display: "swap" });
-const serif = Instrument_Serif({
-  subsets: ["latin"],
-  weight: "400",
-  style: ["italic", "normal"],
-  variable: "--font-serif",
-  display: "swap",
-});
 
 export const viewport: Viewport = {
-  themeColor: "#0A0908",
+  themeColor: "#FAFAF8",
   width: "device-width",
   initialScale: 1,
 };
@@ -94,17 +85,16 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     /* `js` gates .pre-reveal — <noscript> below re-shows the copy when scripts
        are unavailable. Set here rather than from a client script so the server
        and client markup match. */
-    <html lang="en" className={`js ${inter.variable} ${mono.variable} ${serif.variable}`}>
-      <body className="grain">
+    <html lang="en" className={`js ${inter.variable}`}>
+      <body>
         <noscript>
-          <style>{`.pre-reveal{opacity:1!important;filter:none!important}`}</style>
+          <style>{`.pre-reveal{opacity:1!important;filter:none!important;transform:none!important}`}</style>
         </noscript>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personLd) }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }} />
         <a href="#work" className="skip-link">
           Skip to content
         </a>
-        <CustomCursor />
         {/* Chrome sits inside the provider so the menu and back-to-top can
             scroll through Lenis instead of fighting it. */}
         <SmoothScrollProvider>
