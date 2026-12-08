@@ -1,58 +1,32 @@
-"use client";
-
-import { Lazy3D } from "@/components/three/Lazy3D";
-import { BlurText } from "@/components/ui/BlurText";
+import { Section } from "@/components/ui/Section";
 import { PILLARS } from "@/content/site-content";
 
 /**
- * What I do, as three pillars rather than a flat list of skills. The pillars
- * are shown as one connected row so it reads as a single joined-up capability:
- * Build → Experience → Growth.
+ * What I do, as three pillars rather than a flat list of skills, so the offer
+ * reads as one joined-up capability: build, experience, growth.
  */
 export function Expertise() {
   return (
-    <section
+    <Section
       id="expertise"
-      className="relative flex min-h-[100svh] flex-col justify-center overflow-hidden bg-ink py-section"
+      title="Three parts of one system"
+      intro="Build, experience and growth are not separate services. Each one only works because of the other two."
     >
-      <div className="pointer-events-none absolute inset-0 z-0 opacity-90">
-        <Lazy3D scene="expertise" />
-      </div>
-
-      <div className="container relative z-10">
-        <div className="mx-auto max-w-3xl text-center">
-          <p className="eyebrow mx-auto mb-8 w-fit">What I do</p>
-          <h2 className="font-display text-display-xl">
-            <BlurText as="span" type="words" className="inline">
-              Three parts of
-            </BlurText>{" "}
-            <BlurText as="span" type="words" className="serif-accent inline text-gold-shimmer">
-              one system.
-            </BlurText>
-          </h2>
-          <p className="mx-auto mt-6 max-w-xl text-body-lg text-muted">
-            Build, experience and growth are not separate services. Each one only works because
-            of the other two.
-          </p>
-        </div>
-
-        <ol className="mt-16 grid gap-px overflow-hidden rounded-2xl border border-line bg-line md:grid-cols-3">
-          {PILLARS.map((pillar) => (
-            <li key={pillar.n} className="group bg-ink p-8 transition-colors duration-500 hover:bg-surface-2 lg:p-10">
-              <span className="font-mono text-label uppercase text-accent">Pillar {pillar.n}</span>
-              <h3 className="mt-4 font-display text-display-sm">{pillar.title}</h3>
-              <p className="mt-3 text-sm leading-relaxed text-muted">{pillar.body}</p>
-              <ul className="mt-7 flex flex-col gap-2 border-t border-line pt-5">
-                {pillar.items.map((item) => (
-                  <li key={item} className="font-mono text-xs uppercase tracking-wider text-muted">
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            </li>
-          ))}
-        </ol>
-      </div>
-    </section>
+      <ul className="grid gap-4 md:grid-cols-3 lg:gap-6">
+        {PILLARS.map((pillar) => (
+          <li key={pillar.n} className="card flex flex-col p-7 lg:p-10">
+            <h3 className="text-title">{pillar.title}</h3>
+            <p className="mt-4 text-body-lg text-muted">{pillar.body}</p>
+            <ul className="mt-auto flex flex-wrap gap-2 pt-10">
+              {pillar.items.map((item) => (
+                <li key={item} className="chip">
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </li>
+        ))}
+      </ul>
+    </Section>
   );
 }

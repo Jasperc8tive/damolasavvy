@@ -57,7 +57,7 @@ export const PROCESS_PHASES = [
   {
     n: "03",
     phase: "Create",
-    body: "Design and build the experience — every interaction with intent behind it.",
+    body: "Design and build the experience, with intent behind every interaction.",
     stages: [
       { title: "Design", body: "Craft a premium, on-brand experience with intent." },
       { title: "Development", body: "Build fast, responsive, scalable websites." },
@@ -106,7 +106,7 @@ export const SERVICE_CATEGORIES = [
 export const WHY_CLIENTS = [
   {
     title: "Business before design",
-    body: "Every project starts by understanding the business problem — the design is the answer to it, not the starting point.",
+    body: "Every project starts by understanding the business problem. The design is the answer to it, not the starting point.",
   },
   {
     title: "Built around conversion",
@@ -114,7 +114,7 @@ export const WHY_CLIENTS = [
   },
   {
     title: "Strategy and execution",
-    body: "I don't just recommend the solution and hand over a document. I build it.",
+    body: "I don’t just recommend the solution and hand over a document. I build it.",
   },
   {
     title: "Designed to scale",
@@ -135,19 +135,19 @@ export const FUTURE_AREAS = [
 export const FAQ = [
   {
     q: "What kind of projects do you take on?",
-    a: "Website design and development, redesigns, WordPress and e-commerce builds, digital experience design, conversion optimisation and growth strategy — for businesses that treat their website as a commercial asset rather than a brochure.",
+    a: "Website design and development, redesigns, WordPress and e-commerce builds, digital experience design, conversion optimisation and growth strategy, for businesses that treat their website as a commercial asset rather than a brochure.",
   },
   {
     q: "How are projects priced?",
-    a: "Every project is priced on its scope, functionality and business goals. Once I understand what you need, I send a clear proposal setting out deliverables, timeline and investment — so there are no moving numbers once we start.",
+    a: "Every project is priced on its scope, functionality and business goals. Once I understand what you need, I send a clear proposal setting out deliverables, timeline and investment, so there are no moving numbers once we start.",
   },
   {
     q: "How long does a project take?",
-    a: "Most website projects run a few weeks from discovery to launch. The variables are scope and how quickly content and feedback come back — I'll give you a realistic timeline in the proposal, not an optimistic one.",
+    a: "Most website projects run a few weeks from discovery to launch. The variables are scope and how quickly content and feedback come back. I’ll give you a realistic timeline in the proposal, not an optimistic one.",
   },
   {
     q: "Do you work with international clients?",
-    a: "Yes. I'm based in Lagos and work fully remote, with clients across time zones. Communication runs on a fixed rhythm — scheduled calls, written updates, and a single place to see where the project stands.",
+    a: "Yes. I’m based in Lagos and work fully remote, with clients across time zones. Communication runs on a fixed rhythm: scheduled calls, written updates, and a single place to see where the project stands.",
   },
   {
     q: "What happens after launch?",
@@ -155,7 +155,7 @@ export const FAQ = [
   },
   {
     q: "Are you currently accepting new projects?",
-    a: "Yes — I take on a limited number of projects at a time so each one gets real attention. Send through your project and I'll tell you honestly whether it's a good fit and when I could start.",
+    a: "Yes. I take on a limited number of projects at a time so each one gets real attention. Send through your project and I’ll tell you honestly whether it’s a good fit and when I could start.",
   },
 ] as const;
 

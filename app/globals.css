@@ -1,233 +1,188 @@
+/* Hallmark · shape: commented build sheet · genre: modern-minimal · theme: custom · redesign: full · job: hire · idea: "the portfolio reads like Damola's own source: every section a commented block of a site that is live" · vibe: "quiet, exact, light, built not decorated"
+ * paper: oklch(98.4% 0.003 106) · accent: oklch(55% 0.09 78) · display: General Sans 600 · body: General Sans 300/400 · hero: a huge two-word claim, one sentence, two actions, a real launched site playing beside it · nav: name and role chip left, Ask Damola and menu right · footer: rotating-word close, channels, version line, Lagos clock · imagery: the product (screen recordings of six real builds) · signature: the grid of six real sites playing, each with an honest live or in-development status
+ * axes: light/grotesk-heavy/warm · posture: Restrained · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · dismissed 19 · "seamless" and "effortless" sit inside verbatim client testimonials, which are the owner's material and are never reworded */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R5 V4 · weakest: S, a light grotesk portfolio is a known look; the commented-source headings, Lagos clock and the honest status chips make it Damola's */
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-/* General Sans — free Neue Montreal-class grotesque (Fontshare CDN). */
-@import url("https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600,700&display=swap");
+/* General Sans: Fontshare CDN, light to semibold. */
+@import url("https://api.fontshare.com/v2/css?f[]=general-sans@300,400,500,600&display=swap");
 
 :root {
-  --selection: rgba(198, 161, 91, 0.26); /* champagne gold */
-  --gold: #c6a15b;
-  --gold-bright: #e7c988;
+  /* Ground and ink: a warm off-white, not astapable's cold grey. */
+  --color-canvas: #fafaf8;
+  --color-card: #fefefc;
+  --color-chip: #eceae5;
+  --color-chip-strong: #e2dfd8;
+  --color-ink: #1c1b19;
+  --color-ink-soft: #3a3833;
+  --color-muted: #6b6862; /* 5.3:1 on canvas */
+  --color-quiet: #8a8780; /* 3.4:1: large text only */
+  --color-ghost: #cfccc5; /* decorative marks only, never text a reader needs */
+  --color-line: rgba(28, 27, 25, 0.1);
+  --color-line-strong: rgba(28, 27, 25, 0.18);
+  /* Champagne gold from the DS mark, darkened to pass 4.5:1 on canvas. */
+  --color-accent: #8c6a2c;
+  /* The original gold, only on the dark ink surfaces. */
+  --color-accent-soft: #d9b877;
+  --color-on-ink: #f4f2ed;
+  --color-on-ink-muted: #b4b0a7;
+  --color-focus: #8c6a2c;
+  /* Overlays: the scrim behind dialogs, the glass header, veils on ink. */
+  --color-scrim: rgba(28, 27, 25, 0.28);
+  --color-glass: rgba(250, 250, 248, 0.86);
+  --color-veil-soft: rgba(244, 242, 237, 0.07);
+  --color-veil: rgba(244, 242, 237, 0.12);
+  --color-veil-strong: rgba(244, 242, 237, 0.2);
+  --color-selection: rgba(140, 106, 44, 0.2);
+  --color-success: #2f6b43;
+  --color-danger: #a33a2b;
+
+  --font-display: "General Sans", var(--font-inter), system-ui, sans-serif;
+  --font-body: "General Sans", var(--font-inter), system-ui, sans-serif;
+
+  --shadow-card: 0 30px 60px -30px rgba(28, 27, 25, 0.18), 0 1px 0 rgba(28, 27, 25, 0.04);
+  --shadow-float: 0 18px 40px -12px rgba(28, 27, 25, 0.35);
+
   scroll-behavior: auto; /* Lenis owns scroll */
 }
 
 @layer base {
   * {
-    border-color: theme("colors.line");
+    border-color: var(--color-line);
+  }
+
+  html,
+  body {
+    overflow-x: clip;
   }
 
   html {
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
+    scroll-padding-top: 6rem;
+    scrollbar-color: var(--color-quiet) var(--color-canvas);
   }
 
   body {
-    @apply bg-ink text-paper font-sans antialiased;
-    overflow-x: hidden;
-    font-feature-settings: "ss01";
+    @apply bg-canvas font-sans text-ink antialiased;
+    font-weight: 300;
+    caret-color: var(--color-accent);
   }
 
   ::selection {
-    background: var(--selection);
-    color: #fff;
+    background: var(--color-selection);
+    color: var(--color-ink);
   }
 
-  body {
-    /* warm cinematic vignette — keeps the eye centred, reads as premium */
-    background-image: radial-gradient(
-      130% 100% at 50% -10%,
-      rgba(198, 161, 91, 0.06) 0%,
-      transparent 45%
-    );
-    background-attachment: fixed;
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display font-semibold;
+    overflow-wrap: break-word;
+    min-width: 0;
+    text-wrap: balance;
   }
 
-  /* Hide native cursor on fine-pointer devices (custom cursor takes over). */
-  @media (pointer: fine) {
-    .cursor-hidden,
-    .cursor-hidden * {
-      cursor: none;
-    }
+  p {
+    text-wrap: pretty;
   }
 
-  ::-webkit-scrollbar {
-    width: 0;
-    height: 0;
-  }
-
-  h1, h2, h3, h4 {
-    @apply font-display font-medium;
-  }
-
-  /* Visible keyboard focus everywhere. The custom cursor hides the pointer on
-     fine-pointer devices, so this is the only affordance keyboard users get. */
+  /* Instant, visible keyboard focus everywhere. */
   :focus-visible {
-    outline: 2px solid theme("colors.accent-bright");
+    outline: 2px solid var(--color-focus);
     outline-offset: 3px;
-    border-radius: 2px;
+    border-radius: 6px;
+    transition: none;
   }
-  .panel-light :focus-visible {
-    outline-color: theme("colors.accent-deep");
+  .on-ink :focus-visible {
+    outline-color: var(--color-accent-soft);
   }
 }
 
 @layer components {
-  /* Light panel inverts text colours within. */
-  .panel-light {
-    @apply bg-panel text-ink;
-  }
-  .panel-light .text-muted {
-    color: theme("colors.muted-light");
-  }
-  .panel-light ::selection {
-    background: rgba(0, 0, 0, 0.14);
-    color: #000;
+  /* Section titles written as source comments: the slashes are decoration,
+     the words are the heading. */
+  .comment-mark {
+    color: var(--color-ghost);
+    font-weight: 400;
   }
 
-  .eyebrow {
-    @apply inline-flex items-center gap-3 font-mono text-label uppercase text-muted;
-  }
-  .eyebrow::before {
-    content: "✦";
-    @apply text-[0.7em] not-italic text-accent;
-  }
-  .panel-light .eyebrow::before {
-    color: theme("colors.accent-deep");
+  .chip {
+    @apply inline-flex items-center rounded-md bg-chip px-2.5 py-1 text-sm font-normal leading-tight text-ink-soft;
   }
 
-  /* Gold gradient text — for editorial accents & key numerals. */
-  .text-gold {
-    background-image: linear-gradient(
-      100deg,
-      theme("colors.accent-deep") 0%,
-      theme("colors.accent-bright") 28%,
-      theme("colors.accent") 55%,
-      theme("colors.accent-bright") 82%,
-      theme("colors.accent-deep") 100%
-    );
-    background-size: 200% auto;
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
+  .btn {
+    @apply inline-flex min-h-[48px] cursor-pointer items-center justify-center gap-2.5 rounded-[14px] border px-6 text-base font-normal;
+    transition-property: background-color, color, border-color, transform;
+    transition-duration: 200ms;
+    transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
   }
-  .text-gold-shimmer {
-    @apply text-gold animate-shimmer;
+  .btn:active {
+    transform: translateY(1px);
   }
-
-  /* Editorial serif italic — the luxury display voice. */
-  .serif-accent {
-    @apply font-serif italic font-normal;
-    letter-spacing: -0.01em;
+  .btn-ink {
+    @apply btn border-ink bg-ink text-on-ink;
   }
-
-  /* Hairline rule with a gold core that fades at both ends. */
-  .rule-gold {
-    height: 1px;
-    background: linear-gradient(
-      90deg,
-      transparent,
-      theme("colors.line-accent") 12%,
-      theme("colors.accent") 50%,
-      theme("colors.line-accent") 88%,
-      transparent
-    );
+  .btn-ink:hover {
+    @apply bg-ink-soft;
+  }
+  .btn-line {
+    @apply btn border-line-strong bg-transparent text-ink;
+  }
+  .btn-line:hover {
+    @apply border-ink bg-card;
+  }
+  .btn[disabled],
+  .btn[aria-disabled="true"] {
+    @apply cursor-not-allowed opacity-50;
   }
 
-  /* The recurring crosshair "+" mark. */
-  .crosshair {
-    @apply pointer-events-none absolute h-3 w-3 opacity-40;
+  /* Round arrow badge (cards). */
+  .round-arrow {
+    @apply flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-card text-ink;
+    box-shadow: var(--shadow-card);
+    transition-property: transform, background-color, color;
+    transition-duration: 300ms;
+    transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
   }
-  .crosshair::before,
-  .crosshair::after {
-    content: "";
-    position: absolute;
-    background: currentColor;
-  }
-  .crosshair::before {
-    left: 50%;
-    top: 0;
-    width: 1px;
-    height: 100%;
-    transform: translateX(-50%);
-  }
-  .crosshair::after {
-    top: 50%;
-    left: 0;
-    height: 1px;
-    width: 100%;
-    transform: translateY(-50%);
+
+  .card {
+    @apply rounded-[28px] bg-card lg:rounded-[40px];
+    box-shadow: var(--shadow-card);
   }
 
   /* Skip link — off-screen until focused. */
   .skip-link {
-    @apply pointer-events-none fixed left-4 top-4 z-[200] -translate-y-24 rounded-full border border-accent bg-ink px-5 py-2.5 font-mono text-label uppercase text-paper transition-transform duration-200;
+    @apply pointer-events-none fixed left-4 top-4 z-[200] -translate-y-24 rounded-[14px] bg-ink px-5 py-3 text-sm text-on-ink;
+    transition: transform 200ms;
   }
   .skip-link:focus-visible {
     @apply pointer-events-auto translate-y-0;
   }
 
-  .pill {
-    @apply inline-flex items-center justify-center rounded-full border px-5 py-2 font-mono text-label uppercase transition-colors duration-300;
+  .link-underline {
+    text-decoration-line: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+    text-decoration-color: var(--color-line-strong);
+    transition: text-decoration-color 200ms;
   }
-  .pill:hover {
-    border-color: theme("colors.line-accent");
-    color: theme("colors.accent-bright");
-  }
-  .panel-light .pill:hover {
-    color: theme("colors.accent-deep");
-  }
-
-  /* Line-art outline typography (footer) — repeating horizontal lines. */
-  .line-art {
-    background-image: repeating-linear-gradient(
-      to bottom,
-      currentColor 0,
-      currentColor 1px,
-      transparent 1px,
-      transparent 6px
-    );
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-  }
-
-  .grain::after {
-    content: "";
-    position: fixed;
-    inset: 0;
-    z-index: 90;
-    pointer-events: none;
-    opacity: 0.025;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  .link-underline:hover {
+    text-decoration-color: currentColor;
   }
 }
 
 @layer utilities {
-  .reveal-mask {
-    overflow: hidden;
-    display: block;
-  }
   /* Scoped to html.js so that with JavaScript unavailable — or if the bundle
      fails — the copy is simply visible instead of invisible forever. */
   .js .pre-reveal {
     opacity: 0;
-  }
-  .will-transform {
-    will-change: transform;
-  }
-  .will-clip {
-    will-change: clip-path;
-  }
-
-  /* Faint diagonal contour lines (hero backdrop). */
-  .contour-lines {
-    background-image: repeating-linear-gradient(
-      115deg,
-      transparent 0 80px,
-      rgba(255, 255, 255, 0.4) 80px 81px
-    );
   }
 }
 
@@ -243,5 +198,6 @@
   .pre-reveal {
     opacity: 1 !important;
     filter: none !important;
+    transform: none !important;
   }
 }

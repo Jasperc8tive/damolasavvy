@@ -7,17 +7,19 @@ import { cn } from "@/lib/cn";
 type Props = {
   video: ProjectVideo;
   className?: string;
+  /** Attach sources on mount (above-the-fold use) instead of on approach. */
+  eager?: boolean;
 };
 
 /**
  * Lazy, performance-first project video. Sources are not attached until the
  * frame nears the viewport, then playback starts only when the frame is visible.
  */
-export function VideoReveal({ video, className }: Props) {
+export function VideoReveal({ video, className, eager = false }: Props) {
   const ref = useRef<HTMLVideoElement>(null);
   const shouldPlayRef = useRef(false);
-  const didAttachSourcesRef = useRef(false);
-  const [canLoad, setCanLoad] = useState(false);
+  const didAttachSourcesRef = useRef(eager);
+  const [canLoad, setCanLoad] = useState(eager);
 
   useEffect(() => {
     const element = ref.current;

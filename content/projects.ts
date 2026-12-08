@@ -182,7 +182,7 @@ export const PROJECTS: Project[] = [
     outcome:
       "A more structured digital presence that better reflects the quality and scope of Interior Specifics, making it easier for potential clients to understand the business, explore its services and move from interest to enquiry.",
     resultsIntro:
-      "The new digital experience created clearer pathways for visitors to explore services, understand the company's capabilities and make contact.",
+      "The new digital experience created clearer pathways for visitors to explore services, understand the company’s capabilities and make contact.",
     results: [
       { value: "+18%", label: "Increase in service-page engagement" },
       { value: "+12%", label: "Increase in contact actions" },
@@ -202,7 +202,7 @@ export const PROJECTS: Project[] = [
     id: "skirttique",
     index: "05",
     name: "Skirttique",
-    tagline: "A global luxury skirt house — refined brand world and e-commerce experience.",
+    tagline: "A global luxury skirt house, with a refined brand world and e-commerce experience.",
     industry: "Luxury / Modest Fashion",
     url: "https://shopskirttique.com",
     stage: "live",
@@ -249,11 +249,11 @@ export const PROJECTS: Project[] = [
     problem:
       "A window-treatment and interior brand needed to showcase transformation projects and convert visitors into qualified leads.",
     strategy:
-      "Lead with the work — premium project visuals paired with a clear lead-generation journey.",
+      "Lead with the work: premium project visuals paired with a clear lead-generation journey.",
     solution:
       "A full website redesign focused on custom installations, conversion and a frictionless enquiry flow.",
     outcome:
-      "In development — a showroom-quality experience designed to turn browsing interest into booked consultations.",
+      "In development: a showroom-quality experience designed to turn browsing interest into booked consultations.",
     contributions: [
       "Website Strategy",
       "Website Redesign",

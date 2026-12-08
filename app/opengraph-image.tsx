@@ -2,9 +2,15 @@ import { ImageResponse } from "next/og";
 
 export const runtime = "edge";
 export const alt =
-  "Damola Doyin — Website Developer & Digital Experience Designer. Designed to perform.";
+  "Damola Doyin, website developer and digital experience designer. Designed to perform.";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
+
+// ImageResponse cannot read CSS variables; these mirror the :root tokens.
+const CANVAS = "#FAFAF8";
+const INK = "#1C1B19";
+const MUTED = "#6B6862";
+const CHIP = "#ECEAE5";
 
 export default function OG() {
   return new ImageResponse(
@@ -16,29 +22,29 @@ export default function OG() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          background: "#000",
+          background: CANVAS,
           padding: "72px",
-          color: "#fff",
+          color: INK,
           fontFamily: "sans-serif",
         }}
       >
-        <div style={{ display: "flex", alignItems: "center", gap: 16, fontSize: 26, letterSpacing: 6, textTransform: "uppercase", color: "#8A8A8A" }}>
-          <div style={{ width: 12, height: 12, background: "#fff" }} />
-          Lagos, Nigeria
+        <div style={{ display: "flex", alignItems: "center", gap: 20 }}>
+          <div style={{ fontSize: 40, fontWeight: 700, letterSpacing: -1 }}>Damola Doyin</div>
+          <div style={{ fontSize: 26, background: CHIP, borderRadius: 8, padding: "6px 14px", color: INK }}>
+            Website Developer
+          </div>
         </div>
 
         <div style={{ display: "flex", flexDirection: "column" }}>
-          <div style={{ fontSize: 120, fontWeight: 700, lineHeight: 0.9, letterSpacing: -4 }}>
-            Designed to perform
+          <div style={{ fontSize: 132, fontWeight: 700, lineHeight: 0.92, letterSpacing: -6 }}>
+            Designed to perform.
           </div>
-          <div style={{ fontSize: 38, marginTop: 28, color: "#fff" }}>
-            Website Developer · Digital Experience Designer · Growth Strategist
+          <div style={{ fontSize: 36, marginTop: 32, color: MUTED, maxWidth: 900 }}>
+            I build strategic digital experiences for ambitious brands ready to grow.
           </div>
         </div>
 
-        <div style={{ fontSize: 30, color: "#A1A1AA", maxWidth: 900 }}>
-          I build strategic digital experiences for ambitious brands ready to grow.
-        </div>
+        <div style={{ fontSize: 26, color: MUTED }}>Lagos, Nigeria</div>
       </div>
     ),
     { ...size }

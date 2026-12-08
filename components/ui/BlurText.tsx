@@ -23,8 +23,8 @@ type Props = {
 const FAILSAFE_MS = 2500;
 
 /**
- * Blur-resolve text: each unit starts blurred + slightly displaced and snaps
- * into focus. Falls back to plain static text under reduced motion.
+ * Word reveal: each unit rises a little and fades in, once. Falls back to
+ * plain static text under reduced motion.
  *
  * Reveal is driven by an IntersectionObserver, NOT a GSAP ScrollTrigger.
  * ScrollTrigger computes its start position once, and this page's six lazy
@@ -157,16 +157,15 @@ export function BlurText({
     });
     targets.forEach((t) => {
       t.style.display = "inline-block";
-      t.style.willChange = "transform, filter, opacity";
+      t.style.willChange = "transform, opacity";
     });
 
     gsap.set(el, { autoAlpha: 1 });
 
     const tween = gsap.from(targets, {
-      filter: "blur(14px)",
       opacity: 0,
-      yPercent: 60,
-      duration: 1,
+      yPercent: 45,
+      duration: 0.8,
       ease: "power3.out",
       stagger,
       delay,

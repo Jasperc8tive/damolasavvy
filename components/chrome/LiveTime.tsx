@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { SITE } from "@/lib/constants";
 
-/** Live local time in Lagos — a Trionn footer signature. */
+/** Live local time in Lagos. */
 export function LiveTime({ className }: { className?: string }) {
   const [time, setTime] = useState("");
 
@@ -23,7 +23,7 @@ export function LiveTime({ className }: { className?: string }) {
 
   return (
     <span className={className} suppressHydrationWarning>
-      WAT → {time || "--:--:--"}
+      {time || "--:--:--"} WAT
     </span>
   );
 }
