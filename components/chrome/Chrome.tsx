@@ -1,14 +1,20 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import dynamic from "next/dynamic";
 import Image from "next/image";
 import { Sparkle } from "lucide-react";
-import { MenuOverlay } from "./MenuOverlay";
-import { AskDamola } from "./AskDamola";
 import { AudioPill } from "./AudioPill";
 import { useLenis } from "@/components/providers/SmoothScrollProvider";
 import { SITE } from "@/lib/constants";
 import { cn } from "@/lib/cn";
+
+// The assistant and the menu are split out of the first download: their code
+// (and the assistant's answer text) loads on first hover, focus or open.
+const loadAsk = () => import("./AskDamola");
+const loadMenu = () => import("./MenuOverlay");
+const AskDamola = dynamic(() => loadAsk().then((m) => m.AskDamola), { ssr: false });
+const MenuOverlay = dynamic(() => loadMenu().then((m) => m.MenuOverlay), { ssr: false });
 
 /**
  * Fixed header: name and role on the left, the assistant and the menu on the
@@ -19,6 +25,17 @@ export function Chrome() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [askOpen, setAskOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  // Mount each panel the first time it is wanted, then keep it for exit animations.
+  const [askMounted, setAskMounted] = useState(false);
+  const [menuMounted, setMenuMounted] = useState(false);
+  const openAsk = () => {
+    setAskMounted(true);
+    setAskOpen(true);
+  };
+  const openMenu = () => {
+    setMenuMounted(true);
+    setMenuOpen(true);
+  };
   const lenis = useLenis();
 
   useEffect(() => {
@@ -62,7 +79,9 @@ export function Chrome() {
           <div className="flex shrink-0 items-center gap-2">
             <button
               type="button"
-              onClick={() => setAskOpen(true)}
+              onClick={openAsk}
+              onPointerEnter={loadAsk}
+              onFocus={loadAsk}
               aria-haspopup="dialog"
               aria-label="Ask Damola"
               className="btn-ink min-h-[44px] px-4 sm:min-h-[52px] sm:px-6"
@@ -74,7 +93,9 @@ export function Chrome() {
             </button>
             <button
               type="button"
-              onClick={() => setMenuOpen(true)}
+              onClick={openMenu}
+              onPointerEnter={loadMenu}
+              onFocus={loadMenu}
               aria-label="Open menu"
               aria-haspopup="dialog"
               className="btn-line h-11 w-11 min-h-0 bg-card px-0 sm:h-[52px] sm:w-[52px]"
@@ -92,15 +113,17 @@ export function Chrome() {
         <AudioPill />
       </div>
 
-      <AskDamola open={askOpen} onClose={() => setAskOpen(false)} />
-      <MenuOverlay
-        open={menuOpen}
-        onClose={() => setMenuOpen(false)}
-        onAsk={() => {
-          setMenuOpen(false);
-          setAskOpen(true);
-        }}
-      />
+      {askMounted && <AskDamola open={askOpen} onClose={() => setAskOpen(false)} />}
+      {menuMounted && (
+        <MenuOverlay
+          open={menuOpen}
+          onClose={() => setMenuOpen(false)}
+          onAsk={() => {
+            setMenuOpen(false);
+            openAsk();
+          }}
+        />
+      )}
     </>
   );
 }

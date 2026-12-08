@@ -1,12 +1,9 @@
 import type { Metadata, Viewport } from "next";
-import { Inter } from "next/font/google";
 import "./globals.css";
 import { SITE } from "@/lib/constants";
 import { FAQ, SERVICE_CATEGORIES } from "@/content/site-content";
 import { SmoothScrollProvider } from "@/components/providers/SmoothScrollProvider";
 import { Chrome } from "@/components/chrome/Chrome";
-
-const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
 
 export const viewport: Viewport = {
   themeColor: "#FAFAF8",
@@ -85,7 +82,19 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     /* `js` gates .pre-reveal — <noscript> below re-shows the copy when scripts
        are unavailable. Set here rather than from a client script so the server
        and client markup match. */
-    <html lang="en" className={`js ${inter.variable}`}>
+    <html lang="en" className="js">
+      <head>
+        {/* General Sans from Fontshare. Linked here rather than @imported from
+            globals.css: an @import that lands after other rules in the built
+            CSS is ignored, so the face never loaded. Preconnect both hosts so
+            the CSS and the woff2 files start early. */}
+        <link rel="preconnect" href="https://api.fontshare.com" crossOrigin="" />
+        <link rel="preconnect" href="https://cdn.fontshare.com" crossOrigin="" />
+        <link
+          rel="stylesheet"
+          href="https://api.fontshare.com/v2/css?f[]=general-sans@300,400,500,600&display=swap"
+        />
+      </head>
       <body>
         <noscript>
           <style>{`.pre-reveal{opacity:1!important;filter:none!important;transform:none!important}`}</style>

@@ -1,55 +1,66 @@
 "use client";
 
 import Image from "next/image";
-import { motion } from "framer-motion";
-import { BlurText } from "@/components/ui/BlurText";
+import type { CSSProperties } from "react";
 import { VideoReveal } from "@/components/ui/VideoReveal";
-import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { SITE, HERO_MEDIA } from "@/lib/constants";
 import { PROJECTS } from "@/content/projects";
 
 const FEATURED = PROJECTS[0]; // RJ4: live, and the strongest recording.
 
-export function Hero() {
-  const reduced = useReducedMotion();
-  const rise = (delay: number) =>
-    reduced
-      ? {}
-      : {
-          initial: { opacity: 0, y: 16 },
-          animate: { opacity: 1, y: 0 },
-          transition: { delay, duration: 0.8, ease: [0.16, 1, 0.3, 1] as const },
-        };
+const HEADLINE = "Designed to perform.";
 
+/**
+ * The entrance is pure CSS so it plays on first paint, before any JavaScript
+ * has arrived. A JS-driven entrance (opacity 0 in the server HTML) left the
+ * hero blank on slow connections until the bundle loaded. `motion-safe` keeps
+ * everything static under reduced motion.
+ */
+const rise = (delay: number) => ({
+  className: "motion-safe:animate-rise",
+  style: { animationDelay: `${delay}s` } as CSSProperties,
+});
+
+export function Hero() {
   return (
     <section className="relative pb-16 pt-28 sm:pt-32 lg:pb-24 lg:pt-36">
       <div className="container grid items-end gap-10 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] lg:gap-14">
         <div>
           <h1 className="font-display text-hero">
             <span className="sr-only">{SITE.name}, {SITE.roles[0].toLowerCase()}. </span>
-            <BlurText as="span" type="words" immediate stagger={0.08} delay={0.1} className="block">
-              Designed to perform.
-            </BlurText>
+            <span className="block">
+              {HEADLINE.split(" ").map((word, i) => (
+                <span key={word} className="inline-block overflow-hidden pb-[0.08em] align-bottom">
+                  <span
+                    className="inline-block motion-safe:animate-word-in"
+                    style={{ animationDelay: `${0.1 + i * 0.08}s` }}
+                  >
+                    {word}
+                  </span>
+                  {i < HEADLINE.split(" ").length - 1 && " "}
+                </span>
+              ))}
+            </span>
           </h1>
 
-          <motion.p
-            {...rise(0.35)}
-            className="mt-6 max-w-[30ch] text-lead font-light text-ink-soft sm:mt-8"
+          <p
+            style={rise(0.35).style}
+            className={`mt-6 max-w-[30ch] text-lead font-light text-ink-soft sm:mt-8 ${rise(0.35).className}`}
           >
             {SITE.tagline}
-          </motion.p>
+          </p>
 
-          <motion.div {...rise(0.5)} className="mt-8 flex flex-wrap gap-3 sm:mt-10">
+          <div style={rise(0.5).style} className={`mt-8 flex flex-wrap gap-3 sm:mt-10 ${rise(0.5).className}`}>
             <a href="#enquiry" className="btn-ink">
               Start a project
             </a>
             <a href="#work" className="btn-line">
               View my work
             </a>
-          </motion.div>
+          </div>
         </div>
 
-        <motion.figure {...rise(0.25)} className="relative">
+        <figure style={rise(0.25).style} className={`relative ${rise(0.25).className}`}>
           <div className="relative aspect-[4/3] overflow-hidden rounded-[28px] bg-chip shadow-card lg:aspect-[5/4] lg:rounded-[40px]">
             {HERO_MEDIA?.type === "image" ? (
               <Image
@@ -72,7 +83,7 @@ export function Hero() {
                 className="h-full w-full object-cover"
               />
             ) : (
-              <VideoReveal video={FEATURED.video} eager />
+              <VideoReveal video={FEATURED.video} load="idle" />
             )}
           </div>
           {!HERO_MEDIA && (
@@ -92,7 +103,7 @@ export function Hero() {
               )}
             </figcaption>
           )}
-        </motion.figure>
+        </figure>
       </div>
     </section>
   );

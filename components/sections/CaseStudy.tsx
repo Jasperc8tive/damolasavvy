@@ -49,7 +49,7 @@ export function ProjectCard({ project, onOpen }: { project: Project; onOpen: () 
           className="block w-full cursor-pointer overflow-hidden rounded-[24px] bg-chip ring-1 ring-line transition-shadow duration-300 hover:shadow-card lg:rounded-[32px]"
         >
           <div className="relative aspect-[16/11]">
-            <VideoReveal video={project.video} />
+            <VideoReveal video={project.video} size="card" />
           </div>
         </button>
         {project.url && (
@@ -176,7 +176,7 @@ export function CaseDialog({ project, onClose }: { project: Project | null; onCl
             <div className="px-5 pb-12 sm:px-8 lg:px-12">
               <div className="overflow-hidden rounded-[24px] bg-chip">
                 <div className="relative aspect-video">
-                  <VideoReveal video={project.video} eager />
+                  <VideoReveal video={project.video} load="now" />
                 </div>
               </div>
 

@@ -70,6 +70,10 @@ const config: Config = {
           from: { transform: "translateX(0)" },
           to: { transform: "translateX(-50%)" },
         },
+        rise: {
+          from: { opacity: "0", transform: "translateY(16px)" },
+          to: { opacity: "1", transform: "translateY(0)" },
+        },
         "word-in": {
           from: { opacity: "0", transform: "translateY(40%)" },
           to: { opacity: "1", transform: "translateY(0)" },
@@ -81,6 +85,7 @@ const config: Config = {
       },
       animation: {
         marquee: "marquee 40s linear infinite",
+        rise: "rise 0.8s cubic-bezier(0.16,1,0.3,1) both",
         "word-in": "word-in 0.6s cubic-bezier(0.16,1,0.3,1) both",
         "dot-pulse": "dot-pulse 1.2s ease-in-out infinite",
       },
