@@ -1,0 +1,22 @@
+# Decisions
+
+Decisions made by Damola for the DamolaSavvy platform. Newest first within each date. Change a decision only with Damola's explicit say-so, and record the change here.
+
+Full audit and roadmap: `C:\Jasper\DamolaSavvy\IMPLEMENTATION_PLAN.md` (outside this repo).
+
+## 2026-12-17
+
+| ID | Decision |
+|---|---|
+| D1 | **Naming.** Brand: DamolaSavvy. Author byline: Damola Savvy. Damola Doyin Felix on About and legal pages. Designation: Brand & Digital Growth Architect. |
+| D2 | **Rebuild on this repo** on branch `redesign/damolasavvy-platform`. The current portfolio stays live on `main` until launch; its project content moves to `/work/`. |
+| D3 | **Content lives in MDX files in this repo**, with Zod-validated front-matter and a required status (`draft` / `review` / `approved` / `published`). Drafts never reach production, the sitemap or search. A CMS can be reconsidered later. |
+| D4 | **Case studies show documented role and scope first.** Outcome figures appear only with the client's written permission. The current "client-supplied, not audited" percentages are not carried over. |
+| D5 | **Testimonial consent is held** for the four quotes in `content/testimonials.ts`. Joy Omooba is correctly credited for Total Blinds Concept, Interior Specifics and Skirttique. |
+| D6 | **Newsletter: Mailchimp**, with real double opt-in, preferences and unsubscribe. Advisory enquiries go by email through the existing Resend setup. |
+| D7 | **Domain: stay on `damolasavvy.vercel.app`** for now. Canonicals and the sitemap use that host. |
+| D8 | **Raw media is not committed.** `Assets/` screen recordings and root media are untracked and git-ignored; files stay on disk. No history rewrite without separate approval. |
+| D9 | **Social-first launch fallback.** Stage 12 content dates stand; the site launches only after passing its release gate. Unfinished pages are never linked. |
+| D10 | **Self-assessment URL:** `/tools/digital-alignment-self-assessment/`. It is educational and never presented as the research Digital Disconnect Index. |
+| D11 | **Savvy Advisory is the public way to work with Damola.** Jasper Creatives is named on the About page as Damola's company. |
+| D12 | **Retired in the new build:** music player, Ask Damola, budget ranges and sales FAQ, smooth-scroll takeover, blur-in text, marquee and count-up metrics. |

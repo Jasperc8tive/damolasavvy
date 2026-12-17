@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+// The root layout no longer imports styles (see app/layout.tsx), so the 404
+// brings the portfolio's own until the platform 404 replaces it in Phase 3.
+import "./globals.css";
 
 export const metadata: Metadata = {
   title: "Page not found",

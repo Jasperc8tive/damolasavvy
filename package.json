@@ -1,13 +1,16 @@
 {
-  "name": "damola-doyin-portfolio",
+  "name": "damolasavvy",
   "version": "1.0.0",
   "private": true,
-  "description": "Immersive scrollytelling portfolio for Damola Doyin — Website Developer, Digital Experience Designer, Growth Strategist.",
+  "description": "DamolaSavvy: the knowledge platform of Damola Savvy, Brand & Digital Growth Architect.",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "typecheck": "tsc --noEmit",
+    "test:e2e": "playwright test",
+    "test:e2e:report": "playwright show-report"
   },
   "dependencies": {
     "framer-motion": "^12.4.7",
@@ -21,6 +24,8 @@
     "split-type": "^0.3.4"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.66.0",
     "@types/node": "^20.17.19",
     "@types/react": "^19.0.10",
     "@types/react-dom": "^19.0.4",
