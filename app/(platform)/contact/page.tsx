@@ -50,14 +50,14 @@ export default function ContactPage() {
             <div className="ds-panel grid gap-2">
               <dt className="ds-meta">Email</dt>
               <dd className="m-0 text-[20px]">
-                <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+                <a href={`mailto:${SITE.email}`} className="ds-action-link">{SITE.email}</a>
               </dd>
               <dd className="ds-note m-0">For questions, research conversations and project enquiries.</dd>
             </div>
             <div className="ds-panel grid gap-2">
               <dt className="ds-meta">LinkedIn</dt>
               <dd className="m-0 text-[20px]">
-                <a href={SITE.linkedin} rel="noopener noreferrer">
+                <a href={SITE.linkedin} rel="noopener noreferrer" className="ds-action-link">
                   {BRAND.fullName}
                   <span className="sr-only"> on LinkedIn (opens LinkedIn)</span>
                 </a>

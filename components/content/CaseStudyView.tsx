@@ -16,6 +16,34 @@ import { breadcrumbLd } from "@/lib/seo/jsonld";
 
 type Case = Entry<"work">;
 
+/**
+ * Responsive sources for a case-study recording (Board 10.20.18: responsive
+ * sources). Recordings are encoded at three widths beside the file named in
+ * the entry (`<id>-desktop.mp4`): a phone gets the 720px file, a tablet the
+ * 1120px one, so nobody downloads the 1600px file on a small screen. Each
+ * width comes as WebM first, then MP4. A file not named `-desktop.mp4` is
+ * played as it is.
+ */
+const VIDEO_WIDTHS = [
+  { label: "mobile", media: "(max-width: 639px)" },
+  { label: "tablet", media: "(min-width: 640px) and (max-width: 1023px)" },
+  { label: "desktop", media: "(min-width: 1024px)" },
+] as const;
+
+function videoSources(src: string) {
+  const match = src.match(/^(.*)-desktop\.mp4$/);
+  if (!match) {
+    return [
+      { src: src.replace(/\.mp4$/, ".webm"), type: "video/webm" },
+      { src, type: "video/mp4" },
+    ];
+  }
+  const base = match[1];
+  return (["webm", "mp4"] as const).flatMap((ext) =>
+    VIDEO_WIDTHS.map(({ label, media }) => ({ src: `${base}-${label}.${ext}`, type: `video/${ext}`, media }))
+  );
+}
+
 const VERIFICATION: Record<Case["data"]["verification"], string> = {
   documented: "Role and scope are documented in Damola’s project records.",
   "client-confirmed": "Role and scope are confirmed by the client.",
@@ -68,7 +96,7 @@ export async function CaseStudyView({ entry }: { entry: Case }) {
           </dl>
           {data.liveUrl ? (
             <p className="mt-6">
-              <a href={data.liveUrl} rel="noopener noreferrer">
+              <a href={data.liveUrl} rel="noopener noreferrer" className="ds-action-link">
                 Visit the {data.client} website<span className="sr-only"> (opens the client’s site)</span>
               </a>
             </p>
@@ -88,8 +116,9 @@ export async function CaseStudyView({ entry }: { entry: Case }) {
                 poster={data.poster}
                 className="block aspect-video w-full rounded-[var(--ds-radius)] bg-[var(--ds-forest)]"
               >
-                <source src={data.video.replace(/\.mp4$/, ".webm")} type="video/webm" />
-                <source src={data.video} type="video/mp4" />
+                {videoSources(data.video).map((source) => (
+                  <source key={source.src} {...source} />
+                ))}
               </video>
               <figcaption className="ds-note mt-3">Screen recording of the {data.client} website.</figcaption>
             </figure>
@@ -138,7 +167,7 @@ export async function CaseStudyView({ entry }: { entry: Case }) {
             {VERIFICATION[data.verification]} Results are shown only with the client’s written permission.
           </Note>
           <p className="mt-6">
-            <Link href="/work/">All selected work</Link>
+            <Link href="/work/" className="ds-action-link">All selected work</Link>
           </p>
         </Wrap>
       </Section>
