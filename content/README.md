@@ -22,3 +22,6 @@ MDX files with validated front-matter (decision D3). Schemas: `lib/content/schem
 - Case-study outcomes need recorded written permission (`permission.outcomes`, `grantedOn`, `source`), per decision D4. Testimonials need `permission.testimonial` and consent (D5).
 - A series archive exists only when the series has at least one public item.
 - `perspectives/draft-gate-check.mdx` is a test entry. Leave it in draft.
+
+## Pending policy text
+`content/pending/` holds approved policy wording for features that are not live yet (Advisory form, newsletter, self-assessment). The site never loads it. Move each part into its page when the feature launches.
