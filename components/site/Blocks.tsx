@@ -69,7 +69,7 @@ export function Tile({
       {status ? <p className="ds-note mt-auto pt-2">{status}</p> : null}
       {href ? (
         <p className={status ? "" : "mt-auto pt-2"}>
-          <Link href={href}>
+          <Link href={href} className="ds-action-link">
             {action ?? "Explore"}
             <span className="sr-only">: {title}</span>
           </Link>

@@ -487,6 +487,9 @@
   }
 
   .ds-card-title a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--ds-touch);
     color: var(--ds-heading);
     text-decoration: none;
   }
@@ -671,6 +674,9 @@
   }
 
   .ds-root a.ds-logo {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--ds-touch);
     color: var(--ds-heading);
     text-decoration: none;
   }
@@ -805,6 +811,13 @@
     text-decoration: underline;
   }
 
+  /* A standalone text link (a tile's action): 44px tall to tap, still read as a link. */
+  .ds-root a.ds-action-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--ds-touch);
+  }
+
   /* Site footer */
   .ds-footer {
     background: var(--ds-forest);
@@ -844,7 +857,7 @@
   .ds-root .ds-footer a {
     display: inline-flex;
     align-items: center;
-    min-height: 36px;
+    min-height: var(--ds-touch);
     color: var(--ds-paper);
     font-size: 14px;
     text-decoration: none;
@@ -857,7 +870,6 @@
   .ds-footer .ds-logo,
   .ds-root .ds-footer a.ds-logo {
     color: var(--ds-paper);
-    min-height: 0;
     font-size: 32px;
   }
 
