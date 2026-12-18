@@ -46,7 +46,8 @@ test.describe("launch pages", () => {
       for (const link of await internalLinks(page)) if (!seen.has(link)) queue.push(link);
     }
     const work = [...["rj4", "campusshelf", "rj4-medspa", "interior-specifics", "skirttique", "total-blinds"].map((s) => `/work/${s}/`)];
-    expect([...seen].sort()).toEqual([...LAUNCH_PAGES, ...work].sort());
+    const policies = ["/privacy/", "/terms/", "/editorial-policy/"];
+    expect([...seen].sort()).toEqual([...LAUNCH_PAGES, ...work, ...policies].sort());
   });
 
   test("navigation offers only live destinations", async ({ page }) => {
@@ -90,7 +91,7 @@ test.describe("launch pages: accessibility and layout", () => {
     test(`${width}px: no serious axe issues, no horizontal overflow`, async ({ page }) => {
       test.setTimeout(120_000); // eight pages, each with a full axe scan
       await page.setViewportSize({ width, height: 900 });
-      for (const p of [...LAUNCH_PAGES, "/work/rj4/", "/work/total-blinds/", "/no-such-page/"]) {
+      for (const p of [...LAUNCH_PAGES, "/work/rj4/", "/work/total-blinds/", "/privacy/", "/no-such-page/"]) {
         await page.goto(p);
         const results = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"]).analyze();
         const serious = results.violations.filter((v) => v.impact === "serious" || v.impact === "critical");

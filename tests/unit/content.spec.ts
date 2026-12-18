@@ -144,7 +144,7 @@ test.describe("publication gate", () => {
     for (const u of urls) expect(u.endsWith("/")).toBe(true);
   });
 
-  test("the real content folder is valid; only approved case studies are public", () => {
+  test("the real content folder is valid; only approved items are public", () => {
     for (const type of ["perspectives", "insights", "research", "work", "resources", "conversations", "pages"] as const) {
       expect(() => loadAll(type)).not.toThrow();
     }
@@ -153,7 +153,8 @@ test.describe("publication gate", () => {
     const urls = buildSitemap().map((e) => e.url);
     expect(urls.slice(0, 4)).toEqual(["/", "/about/", "/start-here/", "/contact/"].map((p) => absoluteUrl(p)));
     expect(urls).toContain(absoluteUrl("/work/rj4/"));
-    expect(urls.join(" ")).not.toMatch(/perspectives|privacy|terms|editorial-policy/);
+    for (const p of ["/privacy/", "/terms/", "/editorial-policy/"]) expect(urls).toContain(absoluteUrl(p));
+    expect(urls.join(" ")).not.toMatch(/perspectives|draft-gate/);
   });
 });
 

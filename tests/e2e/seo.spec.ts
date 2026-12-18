@@ -17,11 +17,14 @@ test.describe("real content build", () => {
     expect(buildOutputContains(".next", "A person does not wake up one morning")).toEqual([]);
   });
 
-  test("draft policy pages are not built", async ({ request }) => {
+  test("approved policy pages are published, with no review notes", async ({ page }) => {
     for (const p of ["/privacy/", "/terms/", "/editorial-policy/"]) {
-      expect((await request.get(p)).status(), p).toBe(404);
+      const res = await page.goto(p);
+      expect(res?.status(), p).toBe(200);
+      await expect(page.locator("main"), p).not.toContainText(/For legal review|To confirm|Draft for Damola|Not published/);
     }
-    expect(buildOutputContains(".next", "Draft for Damola")).toEqual([]);
+    await page.goto("/editorial-policy/");
+    await expect(page.locator("main table")).toHaveCount(1);
   });
 
   test("approved case studies are published, without percentage results", async ({ request, page }) => {
@@ -44,7 +47,8 @@ test.describe("real content build", () => {
     expect(xml).toContain("<loc>https://damolasavvy.vercel.app/</loc>");
     expect(xml).toContain("<loc>https://damolasavvy.vercel.app/about/</loc>");
     expect(xml).toContain("<loc>https://damolasavvy.vercel.app/work/rj4/</loc>");
-    expect(xml).not.toMatch(/privacy|growth-begins/);
+    expect(xml).toContain("<loc>https://damolasavvy.vercel.app/privacy/</loc>");
+    expect(xml).not.toMatch(/growth-begins|draft-gate/);
     expect(xml).not.toContain("draft-gate-check");
     const json = await (await request.get("/search-index.json")).json();
     expect(json.items).toEqual([]);
