@@ -9,6 +9,7 @@ const config: Config = {
     "./app/**/*.{ts,tsx}",
     "./components/**/*.{ts,tsx}",
     "./content/**/*.{ts,tsx}",
+    "./lib/**/*.{ts,tsx}",
   ],
   theme: {
     container: {
@@ -40,10 +41,39 @@ const config: Config = {
         "veil-strong": "var(--color-veil-strong)",
         success: "var(--color-success)",
         danger: "var(--color-danger)",
+        /* DamolaSavvy platform tokens (Board 10.20.17): bg-ds-forest, text-ds-ink… */
+        ds: {
+          forest: "var(--ds-forest)",
+          paper: "var(--ds-paper)",
+          green: "var(--ds-green)",
+          ink: "var(--ds-ink)",
+          sage: "var(--ds-sage)",
+          quiet: "var(--ds-quiet)",
+          brass: "var(--ds-brass)",
+          earth: "var(--ds-earth)",
+          bg: "var(--ds-bg)",
+          text: "var(--ds-text)",
+          heading: "var(--ds-heading)",
+          muted: "var(--ds-muted)",
+          border: "var(--ds-border)",
+        },
       },
       fontFamily: {
         display: ["var(--font-display)"],
         sans: ["var(--font-body)"],
+        "ds-display": ["var(--ds-display)"],
+        "ds-body": ["var(--ds-body)"],
+        "ds-mono": ["var(--ds-mono)"],
+      },
+      maxWidth: {
+        "ds-site": "var(--ds-site)",
+        "ds-reading": "var(--ds-reading)",
+      },
+      gap: {
+        "ds-gutter": "var(--ds-gutter)",
+      },
+      padding: {
+        "ds-section": "var(--ds-section)",
       },
       fontSize: {
         // One family, two voices: 600 heads with tight tracking, 300 body set large.

@@ -1,0 +1,112 @@
+import AxeBuilder from "@axe-core/playwright";
+import { expect, test, type Page } from "@playwright/test";
+import { expectValidJsonLd } from "../helpers/seo";
+
+/**
+ * Phase 3 acceptance (minimum viable launch site) on the real build.
+ * Stage 12 gate items covered here: working navigation with no links to
+ * unfinished pages (D9), keyboard and mobile critical paths, accessibility,
+ * the platform 404, and the old portfolio anchors.
+ */
+const LAUNCH_PAGES = ["/", "/about/", "/start-here/", "/contact/", "/work/"];
+
+async function internalLinks(page: Page): Promise<string[]> {
+  const hrefs = await page.locator("a[href]").evaluateAll((as) => as.map((a) => (a as HTMLAnchorElement).href));
+  const origin = new URL(page.url()).origin;
+  return [
+    ...new Set(
+      hrefs
+        .filter((h) => h.startsWith(origin))
+        .map((h) => new URL(h).pathname)
+        .filter((p) => !/\.(png|webp|mp4|webm|xml|json|txt)$/.test(p)),
+    ),
+  ];
+}
+
+test.describe("launch pages", () => {
+  for (const p of LAUNCH_PAGES) {
+    test(`${p} renders with one h1 and valid structured data`, async ({ page }) => {
+      const res = await page.goto(p);
+      expect(res?.status()).toBe(200);
+      await expect(page.locator("h1")).toHaveCount(1);
+      await expectValidJsonLd(page);
+    });
+  }
+
+  test("every internal link on the site leads to a page that exists", async ({ page, request }) => {
+    const seen = new Set<string>();
+    const queue = ["/"];
+    while (queue.length && seen.size < 60) {
+      const path = queue.shift()!;
+      if (seen.has(path)) continue;
+      seen.add(path);
+      const res = await request.get(path);
+      expect(res.status(), `link target ${path}`).toBe(200);
+      await page.goto(path);
+      for (const link of await internalLinks(page)) if (!seen.has(link)) queue.push(link);
+    }
+    const work = [...["rj4", "campusshelf", "rj4-medspa", "interior-specifics", "skirttique", "total-blinds"].map((s) => `/work/${s}/`)];
+    const policies = ["/privacy/", "/terms/", "/editorial-policy/"];
+    expect([...seen].sort()).toEqual([...LAUNCH_PAGES, ...work, ...policies].sort());
+  });
+
+  test("navigation offers only live destinations", async ({ page }) => {
+    await page.goto("/");
+    const header = page.locator("header.ds-header");
+    await header.getByRole("button", { name: "Learn" }).click();
+    await expect(header.getByRole("link", { name: "Start Here" })).toBeVisible();
+    await header.getByRole("button", { name: "Apply" }).click();
+    await expect(header.getByRole("link", { name: "Selected Work" })).toBeVisible();
+    for (const missing of ["Frameworks", "Research", "Newsletter", "Search", "Perspectives", "Advisory"]) {
+      await expect(page.getByRole("link", { name: missing, exact: true })).toHaveCount(0);
+    }
+    await expect(header.getByRole("button", { name: "Think" })).toHaveCount(0);
+  });
+
+  test("old portfolio anchors forward to their new pages", async ({ page }) => {
+    await page.goto("/#enquiry");
+    await expect(page).toHaveURL(/\/contact\/$/);
+    await page.goto("/#contact");
+    await expect(page).toHaveURL(/\/contact\/$/);
+    await page.goto("/#work");
+    await expect(page).toHaveURL(/\/work\/$/);
+  });
+
+  test("unknown pages return the platform 404", async ({ page }) => {
+    const res = await page.goto("/no-such-page/");
+    expect(res?.status()).toBe(404);
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("This page isn’t here.");
+    await expect(page.locator(".ds-header")).toHaveCount(1);
+  });
+
+  test("contact offers working channels and no form", async ({ page }) => {
+    await page.goto("/contact/");
+    await expect(page.locator('a[href^="mailto:"]')).toHaveCount(1);
+    await expect(page.locator("form")).toHaveCount(0);
+  });
+});
+
+test.describe("launch pages: accessibility and layout", () => {
+  for (const width of [360, 768, 1280]) {
+    test(`${width}px: no serious axe issues, no horizontal overflow`, async ({ page }) => {
+      test.setTimeout(120_000); // eight pages, each with a full axe scan
+      await page.setViewportSize({ width, height: 900 });
+      for (const p of [...LAUNCH_PAGES, "/work/rj4/", "/work/total-blinds/", "/privacy/", "/no-such-page/"]) {
+        await page.goto(p);
+        const results = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"]).analyze();
+        const serious = results.violations.filter((v) => v.impact === "serious" || v.impact === "critical");
+        expect(serious.map((v) => `${p}: ${v.id}`)).toEqual([]);
+        const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+        expect(overflow, p).toBeLessThanOrEqual(0);
+      }
+    });
+  }
+
+  test("keyboard: skip link, then the first action on the homepage", async ({ page }) => {
+    await page.goto("/");
+    await page.keyboard.press("Tab");
+    await expect(page.getByRole("link", { name: "Skip to content" })).toBeFocused();
+    await page.keyboard.press("Enter");
+    await expect(page.locator("#main")).toBeFocused();
+  });
+});

@@ -1,13 +1,7 @@
 import type { MetadataRoute } from "next";
-import { SITE } from "@/lib/constants";
+import { buildSitemap } from "@/lib/seo/sitemap";
 
+/** Generated from public content only (see lib/seo/sitemap.ts). */
 export default function sitemap(): MetadataRoute.Sitemap {
-  return [
-    {
-      url: SITE.url,
-      lastModified: new Date(),
-      changeFrequency: "monthly",
-      priority: 1,
-    },
-  ];
+  return buildSitemap();
 }

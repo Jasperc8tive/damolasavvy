@@ -28,3 +28,18 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# raw media — kept on disk, never committed (decision D8, 2026-12-17).
+# Optimised, web-ready video lives in public/videos/.
+/Assets/Live Completed Projects/
+/Assets/Selected Work in Development/
+/Trion website.mp4
+/ES_Nostalgia - Aiyo.mp3
+
+# test output
+/test-results/
+/playwright-report/
+/blob-report/
+
+# fixture build (npm run build:fixtures)
+/.next-fixtures/

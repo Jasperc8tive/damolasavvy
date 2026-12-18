@@ -1,0 +1,93 @@
+import { expect, test } from "@playwright/test";
+import { buildOutputContains, expectValidJsonLd } from "../helpers/seo";
+
+/**
+ * Phase 2/3 checks on the real build. Nothing is published yet, and local
+ * builds are not production, so everything must be closed to crawlers.
+ */
+test.describe("real content build", () => {
+  test("the draft gate check is not built anywhere", async ({ request }) => {
+    expect((await request.get("/perspectives/draft-gate-check/")).status()).toBe(404);
+    expect(buildOutputContains(".next", "DRAFT-GATE-SENTINEL-CONTENT")).toEqual([]);
+    expect(buildOutputContains(".next", "Draft gate check")).toEqual([]);
+  });
+
+  test("the approved essay is not published yet", async ({ request }) => {
+    expect((await request.get("/perspectives/growth-begins-with-understanding-people/")).status()).toBe(404);
+    expect(buildOutputContains(".next", "A person does not wake up one morning")).toEqual([]);
+  });
+
+  test("approved policy pages are published, with no review notes", async ({ page }) => {
+    for (const p of ["/privacy/", "/terms/", "/editorial-policy/"]) {
+      const res = await page.goto(p);
+      expect(res?.status(), p).toBe(200);
+      await expect(page.locator("main"), p).not.toContainText(/For legal review|To confirm|Draft for Damola|Not published/);
+    }
+    await page.goto("/editorial-policy/");
+    await expect(page.locator("main table")).toHaveCount(1);
+  });
+
+  test("approved case studies are published, without percentage results", async ({ request, page }) => {
+    for (const slug of ["rj4", "campusshelf", "rj4-medspa", "interior-specifics", "skirttique", "total-blinds"]) {
+      expect((await request.get(`/work/${slug}/`)).status(), slug).toBe(200);
+    }
+    await page.goto("/work/rj4/");
+    await expect(page.locator("main")).not.toContainText("%");
+    await expect(page.getByRole("heading", { name: "Outcomes" })).toHaveCount(0);
+  });
+
+  test("empty archives do not exist", async ({ request }) => {
+    for (const p of ["/perspectives/", "/insights/", "/insights/series/the-savvy-perspective/"]) {
+      expect((await request.get(p)).status(), p).toBe(404);
+    }
+  });
+
+  test("sitemap and search index hold no unpublished content", async ({ request }) => {
+    const xml = await (await request.get("/sitemap.xml")).text();
+    expect(xml).toContain("<loc>https://damolasavvy.vercel.app/</loc>");
+    expect(xml).toContain("<loc>https://damolasavvy.vercel.app/about/</loc>");
+    expect(xml).toContain("<loc>https://damolasavvy.vercel.app/work/rj4/</loc>");
+    expect(xml).toContain("<loc>https://damolasavvy.vercel.app/privacy/</loc>");
+    expect(xml).not.toMatch(/growth-begins|draft-gate/);
+    expect(xml).not.toContain("draft-gate-check");
+    const json = await (await request.get("/search-index.json")).json();
+    expect(json.items).toEqual([]);
+  });
+
+  test("outside production, robots and pages are noindex", async ({ request, page }) => {
+    const txt = await (await request.get("/robots.txt")).text();
+    expect(txt).toContain("Disallow: /");
+    expect(txt).not.toContain("Allow: /");
+    for (const p of ["/", "/about/", "/design-system/"]) {
+      await page.goto(p);
+      await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
+    }
+  });
+
+  test("platform structured data is valid", async ({ page }) => {
+    await page.goto("/design-system/");
+    const nodes = await expectValidJsonLd(page);
+    expect(nodes.map((n) => n["@type"]).sort()).toEqual(["Organization", "Person", "WebSite"]);
+  });
+
+  test("pages use the DamolaSavvy social image", async ({ page }) => {
+    for (const p of ["/", "/about/", "/design-system/"]) {
+      await page.goto(p);
+      await expect(page.locator('meta[property="og:image"]').first(), p).toHaveAttribute("content", /\/og\/default\.png$/);
+    }
+  });
+
+  test("trailing slash: page URLs redirect, files do not", async ({ request }) => {
+    const res = await request.get("/design-system", { maxRedirects: 0 });
+    expect(res.status()).toBe(308);
+    expect(res.headers()["location"]).toBe("/design-system/");
+    expect((await request.get("/sitemap.xml", { maxRedirects: 0 })).status()).toBe(200);
+    expect((await request.get("/search-index.json", { maxRedirects: 0 })).status()).toBe(200);
+  });
+
+  test("the old enquiry API still answers at its old address", async ({ request }) => {
+    // Invalid body: the handler rejects it before any email is sent.
+    const res = await request.post("/api/enquiry", { data: "not json", headers: { "content-type": "application/json" } });
+    expect(res.status()).toBe(400);
+  });
+});
