@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { SITE } from "@/lib/constants";
+import { isIndexable } from "@/lib/seo/site";
 
 /**
  * Minimal root layout shared by both route groups:
@@ -9,6 +10,8 @@ import { SITE } from "@/lib/constants";
  */
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
+  // Previews and local builds are never indexed; pages may only tighten this.
+  ...(isIndexable() ? {} : { robots: { index: false, follow: false } }),
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

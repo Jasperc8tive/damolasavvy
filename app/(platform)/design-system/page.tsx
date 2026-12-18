@@ -10,6 +10,7 @@ import { Monogram, Wordmark } from "@/components/ds/Logo";
 import { Tabs } from "@/components/ds/Tabs";
 import { Alert, Chip, Kbd, Lead, Meta, Note, Quote } from "@/components/ds/Text";
 import { PRIMARY_NAV } from "@/lib/ds/navigation";
+import { pageMetadata } from "@/lib/seo/metadata";
 import {
   ALIGNMENT_RESPONSES,
   BRAND,
@@ -25,10 +26,12 @@ import { FormDemo, ResponseDemo } from "./FormDemo";
  * production, never indexed. Placeholder text is labelled as such; real
  * strings come from the consolidated brand specification.
  */
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Design system",
-  robots: { index: false, follow: false },
-};
+  description: "The DamolaSavvy design tokens and components (Board 10.20.17). Development reference only.",
+  path: "/design-system/",
+  noindex: true,
+});
 
 const COLOURS = [
   { token: "forest", name: "Forest Green", hex: "#172D24", role: "Primary brand / action", note: "12.59:1 on paper" },

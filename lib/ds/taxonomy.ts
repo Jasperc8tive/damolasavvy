@@ -4,6 +4,7 @@
  * These are consolidated specifications: names are canonical, but the stage
  * texts still need Damola's review.
  */
+import seriesRegistry from "@/content/registry/series.json";
 
 export const BRAND = {
   name: "DamolaSavvy",
@@ -17,23 +18,67 @@ export const BRAND = {
   signOff: "Think deeply. Build intentionally.",
 } as const;
 
-/** The 12 signature series (Stage 08). */
-export const SERIES = [
-  { id: "DS-SP", title: "The Savvy Perspective" },
-  { id: "DS-HP", title: "The Human Behind the Purchase" },
-  { id: "DS-VI", title: "What Are You Really Selling?" },
-  { id: "DS-MB", title: "The Meaning of Brands" },
-  { id: "DS-CI", title: "Content With Intent" },
-  { id: "DS-PS", title: "The Psychology of Search" },
-  { id: "DS-BW", title: "Beyond the Beautiful Website" },
-  { id: "DS-DD", title: "The Digital Disconnect" },
-  { id: "DS-OB", title: "If I Owned This Business" },
-  { id: "DS-CD", title: "Connect the Dots with Damola" },
-  { id: "DS-AL", title: "The African Business Lens" },
-  { id: "DS-SC", title: "Savvy Conversations" },
-] as const;
+/**
+ * The 12 signature series (Stage 08), with territory, collection and
+ * description from the Board 10.20.13 series directory. The registry file is
+ * the single source; edit content/registry/series.json, not this module.
+ */
+export const SERIES = seriesRegistry.series as readonly SeriesEntry[];
 
-export type SeriesId = (typeof SERIES)[number]["id"];
+export type SeriesId =
+  | "DS-SP"
+  | "DS-HP"
+  | "DS-VI"
+  | "DS-MB"
+  | "DS-CI"
+  | "DS-PS"
+  | "DS-BW"
+  | "DS-DD"
+  | "DS-OB"
+  | "DS-CD"
+  | "DS-AL"
+  | "DS-SC";
+
+export const SERIES_IDS = SERIES.map((s) => s.id) as readonly SeriesId[];
+
+/** Territories: the six CGF layers plus Integration (Board 10.20.13). */
+export const TERRITORIES = ["People", "Value", "Story", "Content", "Search", "Experience", "Integration"] as const;
+export type Territory = (typeof TERRITORIES)[number];
+
+/** Six reading collections (Stage 08). */
+export const COLLECTIONS = [
+  "Understanding People",
+  "Creating Meaning",
+  "Understanding Discovery",
+  "Architecting Experiences",
+  "Connected Business",
+  "Rethinking African Business",
+] as const;
+export type Collection = (typeof COLLECTIONS)[number];
+
+export type SeriesEntry = {
+  id: SeriesId;
+  title: string;
+  slug: string;
+  territory: Territory;
+  collection: Collection;
+  description: string;
+};
+
+/**
+ * Publication formats: the five reading depths (Board 10.20.13) plus the
+ * applied formats used in the series directory.
+ */
+export const FORMATS = ["Note", "Insight", "Essay", "Paper", "Book", "Framework", "Illustrative breakdown"] as const;
+export type Format = (typeof FORMATS)[number];
+
+export function seriesById(id: string): SeriesEntry | undefined {
+  return SERIES.find((s) => s.id === id);
+}
+
+export function seriesBySlug(slug: string): SeriesEntry | undefined {
+  return SERIES.find((s) => s.slug === slug);
+}
 
 /** Evidence classifications (Stage 06), in increasing evidential weight. */
 export const EVIDENCE_CLASSIFICATIONS = [

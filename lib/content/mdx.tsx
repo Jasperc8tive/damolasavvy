@@ -1,0 +1,48 @@
+/**
+ * MDX rendering for content bodies (server only). Content is authored in
+ * this repository, so it is trusted; JavaScript expressions stay blocked
+ * anyway (next-mdx-remote default) so MDX holds text and components only.
+ */
+import { compileMDX } from "next-mdx-remote/rsc";
+import type { ComponentProps } from "react";
+import { Alert, Quote } from "@/components/ds/Text";
+import { Accordion } from "@/components/ds/Feedback";
+import { Cover } from "@/components/ds/Cover";
+
+/** Components available inside MDX files. */
+const components = {
+  Alert,
+  Quote,
+  Accordion,
+  Cover,
+  h2: ({ children, ...props }: ComponentProps<"h2">) => (
+    <h2 id={typeof children === "string" ? slugify(children) : undefined} {...props}>
+      {children}
+    </h2>
+  ),
+  a: (props: ComponentProps<"a">) => {
+    const external = typeof props.href === "string" && /^https?:\/\//.test(props.href);
+    return <a {...props} {...(external ? { rel: "noopener noreferrer" } : {})} />;
+  },
+};
+
+export async function renderMdx(source: string) {
+  const { content } = await compileMDX({ source, components });
+  return content;
+}
+
+/** h2 headings, for a table of contents. Ids follow the same slug rule. */
+export function headingsOf(source: string): { id: string; text: string }[] {
+  return Array.from(source.matchAll(/^##\s+(.+)$/gm)).map((m) => {
+    const text = m[1].trim();
+    return { id: slugify(text), text };
+  });
+}
+
+export function slugify(text: string): string {
+  return text
+    .toLowerCase()
+    .replace(/[^a-z0-9\s-]/g, "")
+    .trim()
+    .replace(/\s+/g, "-");
+}

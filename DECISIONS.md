@@ -20,3 +20,13 @@ Full audit and roadmap: `C:\Jasper\DamolaSavvy\IMPLEMENTATION_PLAN.md` (outside 
 | D10 | **Self-assessment URL:** `/tools/digital-alignment-self-assessment/`. It is educational and never presented as the research Digital Disconnect Index. |
 | D11 | **Savvy Advisory is the public way to work with Damola.** Jasper Creatives is named on the About page as Damola's company. |
 | D12 | **Retired in the new build:** music player, Ask Damola, budget ranges and sales FAQ, smooth-scroll takeover, blur-in text, marquee and count-up metrics. |
+
+## Technical decisions
+
+Made during implementation, within the approved plan. Change them only deliberately.
+
+| ID | Decision | Why |
+|---|---|---|
+| T1 | **Page URLs end with a slash** (`trailingSlash: true`). `/perspectives` redirects (308) to `/perspectives/`. Files such as `/sitemap.xml` are unaffected. | The Stage 10 route map writes every route with a trailing slash; one canonical form avoids duplicate URLs. |
+| T2 | **Only the production deployment is indexable.** Previews and local builds send `noindex` and a `Disallow: /` robots file. | Previews may contain unreleased work. |
+| T3 | **Public means published and dated.** An item with `status: published` and a future `publishedAt` stays hidden until a build on or after that date. | Allows scheduling without a CMS. |

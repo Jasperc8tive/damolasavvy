@@ -2,6 +2,10 @@
 const nextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
+  // Stage 10 route map: every page URL ends with a slash (/perspectives/).
+  trailingSlash: true,
+  // Lets the fixture build (npm run build:fixtures) use its own output folder.
+  distDir: process.env.NEXT_DIST_DIR || ".next",
   compress: true,
   images: {
     formats: ["image/avif", "image/webp"],

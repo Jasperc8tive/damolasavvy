@@ -89,6 +89,9 @@
 
   :where(.ds-root) a {
     color: var(--ds-muted);
+    /* Links in text are underlined (WCAG 1.4.1); components opt out. */
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
     text-underline-offset: 4px;
   }
 
@@ -872,6 +875,47 @@
     margin-top: 56px;
     padding-top: 20px;
     border-top: 1px solid var(--ds-sage);
+  }
+
+  /* MDX bodies inside the reading column. */
+  .ds-prose > * + * {
+    margin-top: 1.1em;
+  }
+
+  .ds-prose h2 {
+    margin-top: 2em;
+    font-size: var(--ds-h3);
+  }
+
+  .ds-prose h3 {
+    margin-top: 1.6em;
+    font-size: 24px;
+  }
+
+  .ds-prose :is(ul, ol) {
+    padding-left: 1.3em;
+  }
+
+  .ds-prose ul {
+    list-style: disc;
+  }
+
+  .ds-prose ol {
+    list-style: decimal;
+  }
+
+  .ds-prose li + li {
+    margin-top: 0.4em;
+  }
+
+  .ds-prose a {
+    color: var(--ds-heading);
+  }
+
+  .ds-prose blockquote:not(.ds-quote) {
+    margin-inline: 0;
+    padding-left: 20px;
+    border-left: 3px solid var(--ds-brass);
   }
 
   /* Catalogue-only helpers (design-system route). */

@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { isIndexable } from "@/lib/seo/site";
 import "../globals.css";
 import { SITE } from "@/lib/constants";
 import { FAQ, SERVICE_CATEGORIES } from "@/content/site-content";
@@ -42,7 +43,10 @@ export const metadata: Metadata = {
     siteName: SITE.name,
   },
   twitter: { card: "summary_large_image", title: SITE.title, description: SITE.description },
-  robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large" } },
+  // Production only; previews and local builds are noindex (Phase 2).
+  robots: isIndexable()
+    ? { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large" } }
+    : { index: false, follow: false },
   alternates: { canonical: SITE.url },
 };
 

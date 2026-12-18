@@ -6,7 +6,7 @@ import { expect, test } from "@playwright/test";
  * Board 10.20.18: responsive contract, keyboard and accessibility checks.
  */
 
-const DS = "/design-system";
+const DS = "/design-system/";
 
 test.describe("routes", () => {
   test("current portfolio still renders at /", async ({ page }) => {

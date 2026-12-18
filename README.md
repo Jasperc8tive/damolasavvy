@@ -36,7 +36,9 @@ npm run dev          # http://localhost:3000  (portfolio at /, catalogue at /des
 npm run typecheck
 npm run lint
 npm run build
-npm run test:e2e     # needs a build first; uses installed Chrome locally
+npm run build:fixtures  # test-content build in .next-fixtures
+npm run test:unit    # content rules, no browser
+npm run test:e2e     # unit + both builds; uses installed Chrome locally
 ```
 
 ## Environment variables

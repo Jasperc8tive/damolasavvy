@@ -32,4 +32,15 @@ This repo is being rebuilt from Damola's portfolio into the **DamolaSavvy** know
 ## Commands
 - `npm run dev`: local dev server (port 3000)
 - `npm run typecheck` · `npm run lint` · `npm run build`
-- `npm run test:e2e`: Playwright against a production build on port 3100 (run `npm run build` first)
+- `npm run build:fixtures`: builds `tests/fixtures/content` into `.next-fixtures` (production SEO on)
+- `npm run test:unit`: content schema and publication-gate tests (no browser, no build)
+- `npm run test:e2e`: unit + real build (port 3100) + fixture build (port 3101). Run both builds first.
+
+## Content and SEO (Phase 2)
+- Content is MDX in `content/<type>/<slug>.mdx`, validated by `lib/content/schemas.ts`. See `content/README.md`.
+- Public = `status: published` and `publishedAt` on or before the build date. Only `lib/content/loader.ts` decides this; never filter by status anywhere else.
+- Sitemap, search index and archives use `getPublic*` only. Archives 404 when empty.
+- Page metadata goes through `pageMetadata()` (`lib/seo/metadata.ts`); JSON-LD through `lib/seo/jsonld.ts`.
+- Page URLs end with a slash (T1). Use `canonicalPath()` / `absoluteUrl()`.
+- Only production (`VERCEL_ENV=production`) is indexable. Never hard-code `index: true`.
+- Never publish fixture text or invent content to fill an archive.

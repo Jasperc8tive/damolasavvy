@@ -1,0 +1,101 @@
+{
+  "$source": "Board 10.20.13 Knowledge Library (series directory) and Stage 08. Descriptions are consolidated specifications pending Damola's review.",
+  "series": [
+    {
+      "id": "DS-SP",
+      "title": "The Savvy Perspective",
+      "slug": "the-savvy-perspective",
+      "territory": "Integration",
+      "collection": "Connected Business",
+      "description": "Essays that examine the assumptions behind business growth."
+    },
+    {
+      "id": "DS-HP",
+      "title": "The Human Behind the Purchase",
+      "slug": "the-human-behind-the-purchase",
+      "territory": "People",
+      "collection": "Understanding People",
+      "description": "Investigating the circumstances, motivations and uncertainties behind decisions."
+    },
+    {
+      "id": "DS-VI",
+      "title": "What Are You Really Selling?",
+      "slug": "what-are-you-really-selling",
+      "territory": "Value",
+      "collection": "Creating Meaning",
+      "description": "Connecting product attributes to the outcomes people actually seek."
+    },
+    {
+      "id": "DS-MB",
+      "title": "The Meaning of Brands",
+      "slug": "the-meaning-of-brands",
+      "territory": "Story",
+      "collection": "Creating Meaning",
+      "description": "Exploring promises, trust, positioning and the meaning businesses create."
+    },
+    {
+      "id": "DS-CI",
+      "title": "Content With Intent",
+      "slug": "content-with-intent",
+      "territory": "Content",
+      "collection": "Creating Meaning",
+      "description": "Designing communication around questions worth answering."
+    },
+    {
+      "id": "DS-PS",
+      "title": "The Psychology of Search",
+      "slug": "the-psychology-of-search",
+      "territory": "Search",
+      "collection": "Understanding Discovery",
+      "description": "Understanding the human intention behind the search query."
+    },
+    {
+      "id": "DS-BW",
+      "title": "Beyond the Beautiful Website",
+      "slug": "beyond-the-beautiful-website",
+      "territory": "Experience",
+      "collection": "Architecting Experiences",
+      "description": "Examining the relationship between interface design and real customer decisions."
+    },
+    {
+      "id": "DS-DD",
+      "title": "The Digital Disconnect",
+      "slug": "the-digital-disconnect",
+      "territory": "Integration",
+      "collection": "Connected Business",
+      "description": "Investigating potential strategic misalignment across the business ecosystem."
+    },
+    {
+      "id": "DS-OB",
+      "title": "If I Owned This Business",
+      "slug": "if-i-owned-this-business",
+      "territory": "Experience",
+      "collection": "Architecting Experiences",
+      "description": "Hypothetical business breakdowns, grounded in questions and strategic reasoning."
+    },
+    {
+      "id": "DS-CD",
+      "title": "Connect the Dots with Damola",
+      "slug": "connect-the-dots-with-damola",
+      "territory": "Integration",
+      "collection": "Connected Business",
+      "description": "Practical frameworks that connect intellectual understanding with implementation."
+    },
+    {
+      "id": "DS-AL",
+      "title": "The African Business Lens",
+      "slug": "the-african-business-lens",
+      "territory": "Integration",
+      "collection": "Rethinking African Business",
+      "description": "Inquiry into African business realities, starting with Nigeria."
+    },
+    {
+      "id": "DS-SC",
+      "title": "Savvy Conversations",
+      "slug": "savvy-conversations",
+      "territory": "People",
+      "collection": "Rethinking African Business",
+      "description": "Proposed conversations exploring the experience and reasoning of business practitioners."
+    }
+  ]
+}
