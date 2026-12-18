@@ -22,11 +22,12 @@ This repo is being rebuilt from Damola's portfolio into the **DamolaSavvy** know
 - Do not deploy, push or merge to `main` without Damola's explicit approval.
 
 ## Layout of the code
-- `app/(portfolio)/`: the current live portfolio homepage. Kept working until the Phase 3 homepage replaces it.
-- `app/(platform)/`: the new DamolaSavvy platform routes, layout, header and footer.
+- `app/layout.tsx`: the platform frame (fonts, header, footer, site JSON-LD). The old portfolio was removed in Phase 3; its projects now live in `content/work/`.
+- `app/(platform)/`: the DamolaSavvy routes (homepage, About, Start Here, Contact, policy pages, work, perspectives, insights).
+- `components/site/`: blocks for the launch pages. `components/content/`: content templates (publication, case study, standalone page).
 - `components/ds/`: typed design-system components (Board 10.20.17).
 - `styles/ds/`: tokens and component styles for the platform.
-- `lib/ds/`: navigation config and editorial taxonomy (series, evidence classifications, statuses).
+- `lib/ds/`: navigation config, editorial taxonomy, and `live.ts` (which routes exist right now).
 - `tests/e2e/`: Playwright + axe tests. Responsive widths from Board 10.20.18.
 
 ## Commands
@@ -44,3 +45,10 @@ This repo is being rebuilt from Damola's portfolio into the **DamolaSavvy** know
 - Page URLs end with a slash (T1). Use `canonicalPath()` / `absoluteUrl()`.
 - Only production (`VERCEL_ENV=production`) is indexable. Never hard-code `index: true`.
 - Never publish fixture text or invent content to fill an archive.
+
+## Launch pages (Phase 3)
+- Unfinished pages are never linked (D9). Header, footer and page links go through `lib/ds/live.ts`; add a new static page to `STATIC_PAGES` there and to `STATIC_ROUTES` in `lib/seo/sitemap.ts` when it launches.
+- Page copy comes from the Stage 10 boards (cited at the top of each page). Sections without approved, live content are omitted, not faked.
+- Case studies (`content/work/`): role and scope first (D4); outcome figures only with recorded written permission; testimonials need consent (D5).
+- `tests/e2e/launch.spec.ts` crawls every internal link from `/` and fails on any link to a missing page.
+

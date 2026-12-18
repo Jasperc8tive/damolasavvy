@@ -16,18 +16,13 @@
     "test:unit": "playwright test --project=unit"
   },
   "dependencies": {
-    "framer-motion": "^12.4.7",
     "gray-matter": "^4.0.3",
-    "gsap": "^3.12.7",
-    "lenis": "^1.1.18",
-    "lucide-react": "^0.475.0",
     "next": "^15.2.0",
     "next-mdx-remote": "^6.0.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "remark-gfm": "^4.0.1",
     "resend": "^6.26.0",
-    "split-type": "^0.3.4",
     "zod": "^4.6.7"
   },
   "devDependencies": {

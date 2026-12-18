@@ -1,15 +1,16 @@
 /**
  * DamolaSavvy navigation. Labels and destinations follow the Stage 10 URL map
- * (knowledge/10.md) and decision D10 for the self-assessment. Routes are the
- * proposed canonical routes; most are built in later phases and return 404
- * until then. Trailing-slash policy is settled in Phase 2 (SEO).
+ * (knowledge/10.md) and decision D10 for the self-assessment. Hrefs use the
+ * trailing-slash form (decision T1). Most destinations arrive in later phases:
+ * lib/ds/live.ts drops every link whose page does not exist yet (D9: unfinished
+ * pages are never linked), so this file can list the whole map.
  */
 export type NavLink = { label: string; href: string };
 
 export type NavGroup = {
   id: "think" | "learn" | "apply";
   label: string;
-  /** Hub page for the pathway. */
+  /** Hub page for the pathway (later phase). */
   href: string;
   links: NavLink[];
 };
@@ -18,47 +19,47 @@ export const PRIMARY_NAV: NavGroup[] = [
   {
     id: "think",
     label: "Think",
-    href: "/think",
+    href: "/think/",
     links: [
-      { label: "Perspectives", href: "/perspectives" },
-      { label: "Knowledge Library", href: "/insights" },
-      { label: "Research", href: "/research" },
-      { label: "Conversations", href: "/conversations" },
+      { label: "Perspectives", href: "/perspectives/" },
+      { label: "Knowledge Library", href: "/insights/" },
+      { label: "Research", href: "/research/" },
+      { label: "Conversations", href: "/conversations/" },
     ],
   },
   {
     id: "learn",
     label: "Learn",
-    href: "/learn",
+    href: "/learn/",
     links: [
-      { label: "Start Here", href: "/start-here" },
-      { label: "Frameworks", href: "/frameworks" },
-      { label: "Digital Disconnect Theory", href: "/research/digital-disconnect" },
-      { label: "Connected Growth Framework", href: "/frameworks/connected-growth" },
+      { label: "Start Here", href: "/start-here/" },
+      { label: "Frameworks", href: "/frameworks/" },
+      { label: "Digital Disconnect Theory", href: "/research/digital-disconnect/" },
+      { label: "Connected Growth Framework", href: "/frameworks/connected-growth/" },
     ],
   },
   {
     id: "apply",
     label: "Apply",
-    href: "/apply",
+    href: "/apply/",
     links: [
-      { label: "Resources", href: "/resources" },
-      { label: "Self-assessment", href: "/tools/digital-alignment-self-assessment" },
-      { label: "Selected Work", href: "/work" },
-      { label: "Advisory", href: "/advisory" },
+      { label: "Resources", href: "/resources/" },
+      { label: "Self-assessment", href: "/tools/digital-alignment-self-assessment/" },
+      { label: "Selected Work", href: "/work/" },
+      { label: "Advisory", href: "/advisory/" },
     ],
   },
 ];
 
 export const UTILITY_NAV: NavLink[] = [
-  { label: "About", href: "/about" },
-  { label: "Search", href: "/search" },
-  { label: "Newsletter", href: "/newsletter" },
+  { label: "About", href: "/about/" },
+  { label: "Search", href: "/search/" },
+  { label: "Newsletter", href: "/newsletter/" },
 ];
 
 export const FOOTER_LEGAL: NavLink[] = [
-  { label: "Contact", href: "/contact" },
-  { label: "Editorial Policy", href: "/editorial-policy" },
-  { label: "Privacy", href: "/privacy" },
-  { label: "Terms", href: "/terms" },
+  { label: "Contact", href: "/contact/" },
+  { label: "Editorial Policy", href: "/editorial-policy/" },
+  { label: "Privacy", href: "/privacy/" },
+  { label: "Terms", href: "/terms/" },
 ];

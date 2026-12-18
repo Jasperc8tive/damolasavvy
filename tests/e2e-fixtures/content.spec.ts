@@ -38,7 +38,7 @@ test.describe("published template", () => {
     await page.goto(ESSAY);
     await expect(page.getByText("Working concept", { exact: true }).first()).toBeVisible();
     await expect(page.getByText("Territory: Integration")).toBeVisible();
-    const toc = page.getByRole("navigation", { name: "Contents" });
+    const toc = page.getByRole("navigation", { name: "In this essay" });
     await expect(toc.getByRole("link", { name: "First section" })).toHaveAttribute("href", "#first-section");
     await expect(page.locator("h2#first-section")).toBeVisible();
     await expect(page.getByRole("heading", { name: "Sources" })).toBeVisible();
@@ -128,6 +128,7 @@ test.describe("publication gate", () => {
       "Fixture: draft essay",
       "Fixture: scheduled essay",
       "Fixture: insight in review",
+      "Case-study fixture body",
     ]) {
       expect(buildOutputContains(".next-fixtures", needle), needle).toEqual([]);
     }
@@ -139,5 +140,54 @@ test.describe("publication gate", () => {
     const res = await request.get("/og/default.png");
     expect(res.status()).toBe(200);
     expect(res.headers()["content-type"]).toContain("image/png");
+  });
+});
+
+test.describe("work and standalone pages", () => {
+  test("selected work lists published case studies only", async ({ page, request }) => {
+    await page.goto("/work/");
+    await expect(page.getByRole("link", { name: "Fixture: published case" })).toBeVisible();
+    await expect(page.locator("main")).not.toContainText("Fixture case study");
+    expect((await request.get("/work/fixture-case-study/")).status()).toBe(404);
+  });
+
+  test("a case study leads with role and scope, then the consented testimonial", async ({ page }) => {
+    await page.goto("/work/fixture-published-case/");
+    const text = await page.locator("main").innerText();
+    expect(text.indexOf("Website strategy")).toBeLessThan(text.indexOf("PUBLISHED-CASE-FIXTURE-BODY"));
+    await expect(page.locator("blockquote")).toContainText("FIXTURE-TESTIMONIAL-QUOTE");
+    await expect(page.getByRole("heading", { name: "Outcomes" })).toHaveCount(0);
+  });
+
+  test("a published standalone page renders with its table", async ({ page }) => {
+    const res = await page.goto("/privacy/");
+    expect(res?.status()).toBe(200);
+    await expect(page.locator("main table")).toHaveCount(1);
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", `${SITE}/privacy/`);
+  });
+
+  test("navigation shows destinations once they have public content", async ({ page }) => {
+    await page.goto("/");
+    const header = page.locator("header.ds-header");
+    await header.getByRole("button", { name: "Think" }).click();
+    await expect(header.getByRole("link", { name: "Perspectives", exact: true })).toBeVisible();
+    await expect(page.locator("footer").getByRole("link", { name: "Selected Work" })).toBeVisible();
+    await expect(page.locator("footer").getByRole("link", { name: "Privacy" })).toBeVisible();
+    await expect(page.locator("footer").getByRole("link", { name: "Terms" })).toHaveCount(0);
+  });
+
+  test("the homepage features public perspectives", async ({ page }) => {
+    await page.goto("/");
+    await expect(page.getByRole("link", { name: "Fixture: published essay" })).toBeVisible();
+    await expect(page.getByRole("link", { name: "Explore my perspectives" })).toBeVisible();
+  });
+
+  test("no serious accessibility issues on work and page templates", async ({ page }) => {
+    for (const p of ["/work/", "/work/fixture-published-case/", "/privacy/", "/"]) {
+      await page.goto(p);
+      const results = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21aa"]).analyze();
+      const serious = results.violations.filter((v) => v.impact === "serious" || v.impact === "critical");
+      expect(serious.map((v) => `${p}: ${v.id}`)).toEqual([]);
+    }
   });
 });

@@ -7,32 +7,33 @@ The website of **DamolaSavvy**, the knowledge platform of Damola Savvy (Damola D
 ## Stack
 - Next.js 15 (App Router) · React 19 · TypeScript
 - Tailwind CSS 3 with CSS custom-property design tokens
-- Fonts: Newsreader, Manrope, IBM Plex Mono, self-hosted via `next/font` (platform); General Sans (current portfolio)
-- Resend for the current enquiry form (`/api/enquiry`)
+- Fonts: Newsreader, Manrope, IBM Plex Mono, self-hosted via `next/font`
+- Resend behind `/api/enquiry` (kept from the portfolio until the Advisory form replaces it)
 - Playwright + axe-core for end-to-end and accessibility tests
 - Hosted on Vercel
 
 ## Structure
 ```text
 app/
-  layout.tsx            minimal root layout (html/body only)
-  (portfolio)/          current live portfolio homepage, its layout and chrome
-  (platform)/           DamolaSavvy platform: layout, header, footer, routes
-    design-system/      component catalogue (not available in production)
-  api/enquiry/          current enquiry endpoint (Resend)
+  layout.tsx            platform frame: fonts, header, footer, site structured data
+  (platform)/           homepage, about, start-here, contact, policy pages, work,
+                        perspectives, insights, design-system (not in production)
+  api/enquiry/          enquiry endpoint (Resend), kept until Advisory
 components/
-  ds/                   DamolaSavvy design-system components (Board 10.20.17)
-  chrome, sections, ui  current portfolio components
-content/                current portfolio content (typed TS)
-lib/ds/                 platform navigation and editorial taxonomy
+  ds/                   design-system components (Board 10.20.17)
+  content/              publication, case-study and standalone-page templates
+  site/                 blocks for the launch pages
+content/                MDX content, validated at build time (see content/README.md)
+lib/content, lib/seo    content loader and schemas; metadata, JSON-LD, sitemap
+lib/ds/                 navigation, editorial taxonomy, live routes
 styles/ds/              platform tokens and component styles
-tests/e2e/              Playwright + axe tests
+tests/                  unit, e2e (real build) and e2e-fixtures (fixture build)
 ```
 
 ## Getting started
 ```bash
 npm install
-npm run dev          # http://localhost:3000  (portfolio at /, catalogue at /design-system)
+npm run dev          # http://localhost:3000  (drafts visible under a "Not published" banner)
 npm run typecheck
 npm run lint
 npm run build

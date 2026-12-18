@@ -3,7 +3,8 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
-import { PRIMARY_NAV, UTILITY_NAV, type NavGroup } from "@/lib/ds/navigation";
+import type { NavLink } from "@/lib/ds/navigation";
+import type { LiveGroup } from "@/lib/ds/live";
 import { Wordmark } from "./Logo";
 
 function Chevron() {
@@ -14,7 +15,11 @@ function Chevron() {
   );
 }
 
-const isCurrent = (pathname: string, href: string) => pathname === href || pathname.startsWith(`${href}/`);
+const trim = (p: string) => (p.length > 1 ? p.replace(/\/$/, "") : p);
+const isCurrent = (pathname: string, href: string) => {
+  const [p, h] = [trim(pathname), trim(href)];
+  return p === h || (h !== "/" && p.startsWith(`${h}/`));
+};
 
 /**
  * Site header (Board 17 header + Board 18 navigation rules).
@@ -24,14 +29,15 @@ const isCurrent = (pathname: string, href: string) => pathname === href || pathn
  *   focus to the Menu toggle.
  * - Clicking outside, or navigating, closes everything.
  * - Below 768px the navigation collapses behind a Menu toggle.
+ * - Only live destinations are passed in (lib/ds/live.ts, decision D9).
  */
-export function SiteHeader() {
+export function SiteHeader({ primary, utility }: { primary: LiveGroup[]; utility: NavLink[] }) {
   const pathname = usePathname();
-  const [openGroup, setOpenGroup] = useState<NavGroup["id"] | null>(null);
+  const [openGroup, setOpenGroup] = useState<LiveGroup["id"] | null>(null);
   const [compactOpen, setCompactOpen] = useState(false);
   const rootRef = useRef<HTMLElement>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
-  const groupRefs = useRef<Partial<Record<NavGroup["id"], HTMLButtonElement | null>>>({});
+  const groupRefs = useRef<Partial<Record<LiveGroup["id"], HTMLButtonElement | null>>>({});
   const navId = useId();
   const panelId = useId();
 
@@ -70,7 +76,7 @@ export function SiteHeader() {
     }
   }
 
-  const active = PRIMARY_NAV.find((g) => g.id === openGroup) ?? null;
+  const active = primary.find((g) => g.id === openGroup) ?? null;
 
   return (
     <header ref={rootRef} className="ds-header" onKeyDown={onKeyDown}>
@@ -93,7 +99,7 @@ export function SiteHeader() {
           </button>
 
           <nav id={navId} className="ds-nav" aria-label="Main" data-open={compactOpen}>
-            {PRIMARY_NAV.map((group) => (
+            {primary.map((group) => (
               <button
                 key={group.id}
                 ref={(el) => {
@@ -109,8 +115,8 @@ export function SiteHeader() {
                 <Chevron />
               </button>
             ))}
-            <span className="ds-nav-sep" aria-hidden="true" />
-            {UTILITY_NAV.map((link) => (
+            {utility.length ? <span className="ds-nav-sep" aria-hidden="true" /> : null}
+            {utility.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
@@ -130,13 +136,17 @@ export function SiteHeader() {
             <div className="ds-menu-grid">
               <div className="ds-menu-intro">
                 <p className="ds-meta">{active.label}</p>
-                <Link
-                  href={active.href}
-                  className="!border-0 !text-[22px] font-ds-display"
-                  aria-current={isCurrent(pathname, active.href) ? "page" : undefined}
-                >
-                  {active.label}: overview
-                </Link>
+                {active.href ? (
+                  <Link
+                    href={active.href}
+                    className="!border-0 !text-[22px] font-ds-display"
+                    aria-current={isCurrent(pathname, active.href) ? "page" : undefined}
+                  >
+                    {active.label}: overview
+                  </Link>
+                ) : (
+                  <p className="!text-[22px] font-ds-display">{active.label}</p>
+                )}
               </div>
               <ul className="ds-menu-links">
                 {active.links.map((link) => (

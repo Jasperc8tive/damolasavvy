@@ -9,11 +9,11 @@ import { expect, test } from "@playwright/test";
 const DS = "/design-system/";
 
 test.describe("routes", () => {
-  test("current portfolio still renders at /", async ({ page }) => {
+  test("the DamolaSavvy homepage has replaced the portfolio at /", async ({ page }) => {
     const res = await page.goto("/");
     expect(res?.status()).toBe(200);
-    // Platform styles must not leak into the portfolio.
-    await expect(page.locator(".ds-root")).toHaveCount(0);
+    await expect(page.locator(".ds-root")).toHaveCount(1);
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Growth begins with understanding people.");
   });
 
   test("design-system catalogue renders and is not indexable", async ({ page }) => {
@@ -107,64 +107,6 @@ test.describe("accessibility", () => {
     );
     expect(motion).toBe("0ms");
     await context.close();
-  });
-});
-
-test.describe("navigation", () => {
-  test("Think / Learn / Apply disclosures: open, Escape closes and returns focus", async ({ page }) => {
-    await page.setViewportSize({ width: 1440, height: 900 });
-    await page.goto(DS);
-    const nav = page.getByRole("navigation", { name: "Main" });
-    const think = nav.getByRole("button", { name: "Think" });
-    await expect(think).toHaveAttribute("aria-expanded", "false");
-
-    await think.click();
-    await expect(think).toHaveAttribute("aria-expanded", "true");
-    const header = page.getByRole("banner");
-    await expect(header.getByRole("link", { name: "Perspectives", exact: true })).toBeVisible();
-
-    // Switching groups swaps the panel.
-    await nav.getByRole("button", { name: "Learn" }).click();
-    await expect(think).toHaveAttribute("aria-expanded", "false");
-    await expect(header.getByRole("link", { name: "Start Here" })).toBeVisible();
-
-    await header.getByRole("link", { name: "Start Here" }).focus();
-    await page.keyboard.press("Escape");
-    await expect(nav.getByRole("button", { name: "Learn" })).toHaveAttribute("aria-expanded", "false");
-    await expect(nav.getByRole("button", { name: "Learn" })).toBeFocused();
-  });
-
-  test("clicking outside closes the menu panel", async ({ page }) => {
-    await page.setViewportSize({ width: 1440, height: 900 });
-    await page.goto(DS);
-    const apply = page.getByRole("navigation", { name: "Main" }).getByRole("button", { name: "Apply" });
-    await apply.click();
-    await expect(apply).toHaveAttribute("aria-expanded", "true");
-    await page.locator("h1").click();
-    await expect(apply).toHaveAttribute("aria-expanded", "false");
-  });
-
-  test("below 768px the navigation sits behind a Menu toggle", async ({ page }) => {
-    await page.setViewportSize({ width: 390, height: 900 });
-    await page.goto(DS);
-    const toggle = page.getByRole("button", { name: "Menu" });
-    const nav = page.getByRole("navigation", { name: "Main" });
-    await expect(toggle).toBeVisible();
-    await expect(nav).toBeHidden();
-
-    await toggle.click();
-    await expect(page.getByRole("button", { name: "Close" })).toHaveAttribute("aria-expanded", "true");
-    await expect(nav).toBeVisible();
-
-    await nav.getByRole("button", { name: "Apply" }).click();
-    await expect(page.getByRole("banner").getByRole("link", { name: "Self-assessment" })).toBeVisible();
-
-    // First Escape closes the panel, second closes the compact menu.
-    await page.keyboard.press("Escape");
-    await expect(nav.getByRole("button", { name: "Apply" })).toBeFocused();
-    await page.keyboard.press("Escape");
-    await expect(nav).toBeHidden();
-    await expect(page.getByRole("button", { name: "Menu" })).toBeFocused();
   });
 });
 

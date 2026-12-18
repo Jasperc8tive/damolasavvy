@@ -4,10 +4,16 @@
  */
 import type { MetadataRoute } from "next";
 import { getPublic, getPublicPublications, publicSeries, type LoadOptions } from "@/lib/content/loader";
+import { STANDARD_PAGES } from "@/lib/ds/live";
 import { absoluteUrl } from "./site";
 
 /** Live pages that are not content-driven. Add each new page when it launches. */
-export const STATIC_ROUTES: { path: string; priority: number }[] = [{ path: "/", priority: 1 }];
+export const STATIC_ROUTES: { path: string; priority: number }[] = [
+  { path: "/", priority: 1 },
+  { path: "/about/", priority: 0.8 },
+  { path: "/start-here/", priority: 0.8 },
+  { path: "/contact/", priority: 0.5 },
+];
 
 export function buildSitemap(opts: LoadOptions = {}): MetadataRoute.Sitemap {
   const out: MetadataRoute.Sitemap = STATIC_ROUTES.map((r) => ({ url: absoluteUrl(r.path), priority: r.priority }));
@@ -25,5 +31,12 @@ export function buildSitemap(opts: LoadOptions = {}): MetadataRoute.Sitemap {
     });
   }
   for (const s of publicSeries(opts)) out.push({ url: absoluteUrl(s.href), priority: 0.6 });
+
+  const work = getPublic("work", opts);
+  if (work.length) out.push({ url: absoluteUrl("/work/"), priority: 0.7 });
+  for (const e of work) out.push({ url: absoluteUrl(e.href), lastModified: e.data.updatedAt ?? e.data.publishedAt, priority: 0.6 });
+
+  const pages = getPublic("pages", opts).filter((e) => (STANDARD_PAGES as readonly string[]).includes(e.slug));
+  for (const e of pages) out.push({ url: absoluteUrl(e.href), lastModified: e.data.updatedAt ?? e.data.publishedAt, priority: 0.3 });
   return out;
 }

@@ -1,17 +1,23 @@
 import Link from "next/link";
-import { FOOTER_LEGAL, PRIMARY_NAV, UTILITY_NAV } from "@/lib/ds/navigation";
+import type { NavLink } from "@/lib/ds/navigation";
+import type { LiveGroup } from "@/lib/ds/live";
 import { BRAND } from "@/lib/ds/taxonomy";
 import { Wordmark } from "./Logo";
 
 /**
  * Site footer (Board 17 footer, Board 18: groups reflow without hiding any
- * destination; single column at 360px and below).
+ * destination; single column at 360px and below). Only live destinations
+ * are passed in (lib/ds/live.ts, decision D9).
  */
-export function SiteFooter() {
+export function SiteFooter({ primary, utility, legal }: { primary: LiveGroup[]; utility: NavLink[]; legal: NavLink[] }) {
   const year = new Date().getFullYear();
   const groups = [
-    ...PRIMARY_NAV.map((g) => ({ id: g.id, title: g.label, links: [{ label: "Overview", href: g.href }, ...g.links] })),
-    { id: "more", title: "DamolaSavvy", links: [...UTILITY_NAV, ...FOOTER_LEGAL] },
+    ...primary.map((g) => ({
+      id: g.id,
+      title: g.label,
+      links: g.href ? [{ label: "Overview", href: g.href }, ...g.links] : g.links,
+    })),
+    { id: "more", title: "DamolaSavvy", links: [...utility, ...legal] },
   ];
 
   return (

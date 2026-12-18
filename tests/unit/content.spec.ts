@@ -150,7 +150,9 @@ test.describe("publication gate", () => {
     }
     expect(loadAll("perspectives").map((e) => e.slug)).toContain("draft-gate-check");
     expect(getPublic("perspectives")).toEqual([]);
-    expect(buildSitemap().map((e) => e.url)).toEqual([absoluteUrl("/")]);
+    expect(buildSitemap().map((e) => e.url)).toEqual(
+      ["/", "/about/", "/start-here/", "/contact/"].map((p) => absoluteUrl(p)),
+    );
   });
 });
 

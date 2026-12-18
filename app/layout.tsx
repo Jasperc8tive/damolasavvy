@@ -1,25 +1,83 @@
-import type { Metadata } from "next";
-import { SITE } from "@/lib/constants";
-import { isIndexable } from "@/lib/seo/site";
+import type { Metadata, Viewport } from "next";
+import { IBM_Plex_Mono, Manrope, Newsreader } from "next/font/google";
+import "@/styles/ds/platform.css";
+import { SiteHeader } from "@/components/ds/SiteHeader";
+import { SiteFooter } from "@/components/ds/SiteFooter";
+import { BRAND } from "@/lib/ds/taxonomy";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { organizationLd, personLd, websiteLd } from "@/lib/seo/jsonld";
+import { DEFAULT_OG_IMAGE } from "@/lib/seo/metadata";
+import { SITE_URL, isIndexable } from "@/lib/seo/site";
+import { liveNav } from "@/lib/ds/live";
 
-/**
- * Minimal root layout shared by both route groups:
- * - app/(portfolio): the current live portfolio homepage (until Phase 3)
- * - app/(platform):  the DamolaSavvy platform
- * Each group's layout brings its own styles, fonts, chrome and metadata.
- */
-export const metadata: Metadata = {
-  metadataBase: new URL(SITE.url),
-  // Previews and local builds are never indexed; pages may only tighten this.
-  ...(isIndexable() ? {} : { robots: { index: false, follow: false } }),
+/* Self-hosted at build time by next/font (decision: no third-party font CDN). */
+const newsreader = Newsreader({
+  subsets: ["latin"],
+  style: ["normal", "italic"],
+  display: "swap",
+  variable: "--font-newsreader",
+});
+const manrope = Manrope({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-manrope",
+});
+const plexMono = IBM_Plex_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  display: "swap",
+  variable: "--font-plex-mono",
+});
+
+export const viewport: Viewport = {
+  themeColor: "#F1EEE5",
+  width: "device-width",
+  initialScale: 1,
 };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
+  title: { default: BRAND.name, template: `%s · ${BRAND.name}` },
+  description: `${BRAND.philosophy} ${BRAND.name} is the knowledge platform of ${BRAND.author}, ${BRAND.designation}.`,
+  authors: [{ name: BRAND.fullName }],
+  // Pages set their own robots through pageMetadata(); this is the default.
+  robots: isIndexable()
+    ? { index: true, follow: true }
+    : { index: false, follow: false },
+  openGraph: {
+    siteName: BRAND.name,
+    locale: "en_GB",
+    images: [DEFAULT_OG_IMAGE],
+  },
+};
+
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  const nav = liveNav();
   return (
-    /* `js` gates the portfolio's .pre-reveal animations; its layout re-shows
-       the copy in <noscript>. Harmless for platform routes. */
-    <html lang="en-GB" className="js">
-      <body>{children}</body>
+    <html lang="en-GB">
+      <body>
+        <div
+          className={`ds-root ${newsreader.variable} ${manrope.variable} ${plexMono.variable}`}
+        >
+          <JsonLd data={[websiteLd(), organizationLd(), personLd()]} />
+          <a href="#main" className="ds-skip">
+            Skip to content
+          </a>
+          <SiteHeader primary={nav.primary} utility={nav.utility} />
+          <main id="main" tabIndex={-1}>
+            {children}
+          </main>
+          <SiteFooter
+            primary={nav.primary}
+            utility={nav.utility}
+            legal={nav.legal}
+          />
+        </div>
+      </body>
     </html>
   );
 }

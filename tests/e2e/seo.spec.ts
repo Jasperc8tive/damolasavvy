@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 import { buildOutputContains, expectValidJsonLd } from "../helpers/seo";
 
 /**
- * Phase 2 checks on the real build. Nothing is published yet, and local
+ * Phase 2/3 checks on the real build. Nothing is published yet, and local
  * builds are not production, so everything must be closed to crawlers.
  */
 test.describe("real content build", () => {
@@ -10,6 +10,19 @@ test.describe("real content build", () => {
     expect((await request.get("/perspectives/draft-gate-check/")).status()).toBe(404);
     expect(buildOutputContains(".next", "DRAFT-GATE-SENTINEL-CONTENT")).toEqual([]);
     expect(buildOutputContains(".next", "Draft gate check")).toEqual([]);
+  });
+
+  test("the approved essay is not published yet", async ({ request }) => {
+    expect((await request.get("/perspectives/growth-begins-with-understanding-people/")).status()).toBe(404);
+    expect(buildOutputContains(".next", "A person does not wake up one morning")).toEqual([]);
+  });
+
+  test("case studies and policy pages in review or draft are not built", async ({ request }) => {
+    for (const p of ["/work/", "/work/rj4/", "/privacy/", "/terms/", "/editorial-policy/"]) {
+      expect((await request.get(p)).status(), p).toBe(404);
+    }
+    expect(buildOutputContains(".next", "Draft for Damola")).toEqual([]);
+    expect(buildOutputContains(".next", "Uche Ukpaka")).toEqual([]);
   });
 
   test("empty archives do not exist", async ({ request }) => {
@@ -21,6 +34,8 @@ test.describe("real content build", () => {
   test("sitemap and search index hold no unpublished content", async ({ request }) => {
     const xml = await (await request.get("/sitemap.xml")).text();
     expect(xml).toContain("<loc>https://damolasavvy.vercel.app/</loc>");
+    expect(xml).toContain("<loc>https://damolasavvy.vercel.app/about/</loc>");
+    expect(xml).not.toMatch(/work|privacy|growth-begins/);
     expect(xml).not.toContain("draft-gate-check");
     const json = await (await request.get("/search-index.json")).json();
     expect(json.items).toEqual([]);
@@ -30,7 +45,7 @@ test.describe("real content build", () => {
     const txt = await (await request.get("/robots.txt")).text();
     expect(txt).toContain("Disallow: /");
     expect(txt).not.toContain("Allow: /");
-    for (const p of ["/", "/design-system/"]) {
+    for (const p of ["/", "/about/", "/design-system/"]) {
       await page.goto(p);
       await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
     }
@@ -42,11 +57,11 @@ test.describe("real content build", () => {
     expect(nodes.map((n) => n["@type"]).sort()).toEqual(["Organization", "Person", "WebSite"]);
   });
 
-  test("platform pages use the DamolaSavvy social image, not the portfolio one", async ({ page }) => {
-    await page.goto("/design-system/");
-    await expect(page.locator('meta[property="og:image"]').first()).toHaveAttribute("content", /\/og\/default\.png$/);
-    await page.goto("/");
-    await expect(page.locator('meta[property="og:image"]').first()).toHaveAttribute("content", /opengraph-image/);
+  test("pages use the DamolaSavvy social image", async ({ page }) => {
+    for (const p of ["/", "/about/", "/design-system/"]) {
+      await page.goto(p);
+      await expect(page.locator('meta[property="og:image"]').first(), p).toHaveAttribute("content", /\/og\/default\.png$/);
+    }
   });
 
   test("trailing slash: page URLs redirect, files do not", async ({ request }) => {
@@ -57,7 +72,7 @@ test.describe("real content build", () => {
     expect((await request.get("/search-index.json", { maxRedirects: 0 })).status()).toBe(200);
   });
 
-  test("the portfolio enquiry API still answers at its old address", async ({ request }) => {
+  test("the old enquiry API still answers at its old address", async ({ request }) => {
     // Invalid body: the handler rejects it before any email is sent.
     const res = await request.post("/api/enquiry", { data: "not json", headers: { "content-type": "application/json" } });
     expect(res.status()).toBe(400);
