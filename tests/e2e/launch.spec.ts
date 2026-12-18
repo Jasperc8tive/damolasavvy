@@ -8,7 +8,7 @@ import { expectValidJsonLd } from "../helpers/seo";
  * unfinished pages (D9), keyboard and mobile critical paths, accessibility,
  * the platform 404, and the old portfolio anchors.
  */
-const LAUNCH_PAGES = ["/", "/about/", "/start-here/", "/contact/"];
+const LAUNCH_PAGES = ["/", "/about/", "/start-here/", "/contact/", "/work/"];
 
 async function internalLinks(page: Page): Promise<string[]> {
   const hrefs = await page.locator("a[href]").evaluateAll((as) => as.map((a) => (a as HTMLAnchorElement).href));
@@ -45,7 +45,8 @@ test.describe("launch pages", () => {
       await page.goto(path);
       for (const link of await internalLinks(page)) if (!seen.has(link)) queue.push(link);
     }
-    expect([...seen].sort()).toEqual([...LAUNCH_PAGES].sort());
+    const work = [...["rj4", "campusshelf", "rj4-medspa", "interior-specifics", "skirttique", "total-blinds"].map((s) => `/work/${s}/`)];
+    expect([...seen].sort()).toEqual([...LAUNCH_PAGES, ...work].sort());
   });
 
   test("navigation offers only live destinations", async ({ page }) => {
@@ -53,7 +54,9 @@ test.describe("launch pages", () => {
     const header = page.locator("header.ds-header");
     await header.getByRole("button", { name: "Learn" }).click();
     await expect(header.getByRole("link", { name: "Start Here" })).toBeVisible();
-    for (const missing of ["Frameworks", "Research", "Newsletter", "Search", "Selected Work", "Perspectives"]) {
+    await header.getByRole("button", { name: "Apply" }).click();
+    await expect(header.getByRole("link", { name: "Selected Work" })).toBeVisible();
+    for (const missing of ["Frameworks", "Research", "Newsletter", "Search", "Perspectives", "Advisory"]) {
       await expect(page.getByRole("link", { name: missing, exact: true })).toHaveCount(0);
     }
     await expect(header.getByRole("button", { name: "Think" })).toHaveCount(0);
@@ -64,6 +67,8 @@ test.describe("launch pages", () => {
     await expect(page).toHaveURL(/\/contact\/$/);
     await page.goto("/#contact");
     await expect(page).toHaveURL(/\/contact\/$/);
+    await page.goto("/#work");
+    await expect(page).toHaveURL(/\/work\/$/);
   });
 
   test("unknown pages return the platform 404", async ({ page }) => {
@@ -83,8 +88,9 @@ test.describe("launch pages", () => {
 test.describe("launch pages: accessibility and layout", () => {
   for (const width of [360, 768, 1280]) {
     test(`${width}px: no serious axe issues, no horizontal overflow`, async ({ page }) => {
+      test.setTimeout(120_000); // eight pages, each with a full axe scan
       await page.setViewportSize({ width, height: 900 });
-      for (const p of [...LAUNCH_PAGES, "/no-such-page/"]) {
+      for (const p of [...LAUNCH_PAGES, "/work/rj4/", "/work/total-blinds/", "/no-such-page/"]) {
         await page.goto(p);
         const results = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"]).analyze();
         const serious = results.violations.filter((v) => v.impact === "serious" || v.impact === "critical");

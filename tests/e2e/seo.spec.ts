@@ -17,12 +17,20 @@ test.describe("real content build", () => {
     expect(buildOutputContains(".next", "A person does not wake up one morning")).toEqual([]);
   });
 
-  test("case studies and policy pages in review or draft are not built", async ({ request }) => {
-    for (const p of ["/work/", "/work/rj4/", "/privacy/", "/terms/", "/editorial-policy/"]) {
+  test("draft policy pages are not built", async ({ request }) => {
+    for (const p of ["/privacy/", "/terms/", "/editorial-policy/"]) {
       expect((await request.get(p)).status(), p).toBe(404);
     }
     expect(buildOutputContains(".next", "Draft for Damola")).toEqual([]);
-    expect(buildOutputContains(".next", "Uche Ukpaka")).toEqual([]);
+  });
+
+  test("approved case studies are published, without percentage results", async ({ request, page }) => {
+    for (const slug of ["rj4", "campusshelf", "rj4-medspa", "interior-specifics", "skirttique", "total-blinds"]) {
+      expect((await request.get(`/work/${slug}/`)).status(), slug).toBe(200);
+    }
+    await page.goto("/work/rj4/");
+    await expect(page.locator("main")).not.toContainText("%");
+    await expect(page.getByRole("heading", { name: "Outcomes" })).toHaveCount(0);
   });
 
   test("empty archives do not exist", async ({ request }) => {
@@ -35,7 +43,8 @@ test.describe("real content build", () => {
     const xml = await (await request.get("/sitemap.xml")).text();
     expect(xml).toContain("<loc>https://damolasavvy.vercel.app/</loc>");
     expect(xml).toContain("<loc>https://damolasavvy.vercel.app/about/</loc>");
-    expect(xml).not.toMatch(/work|privacy|growth-begins/);
+    expect(xml).toContain("<loc>https://damolasavvy.vercel.app/work/rj4/</loc>");
+    expect(xml).not.toMatch(/privacy|growth-begins/);
     expect(xml).not.toContain("draft-gate-check");
     const json = await (await request.get("/search-index.json")).json();
     expect(json.items).toEqual([]);
