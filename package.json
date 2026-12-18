@@ -25,6 +25,7 @@
     "next-mdx-remote": "^6.0.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
+    "remark-gfm": "^4.0.1",
     "resend": "^6.26.0",
     "split-type": "^0.3.4",
     "zod": "^4.6.7"

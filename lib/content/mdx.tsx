@@ -4,6 +4,7 @@
  * anyway (next-mdx-remote default) so MDX holds text and components only.
  */
 import { compileMDX } from "next-mdx-remote/rsc";
+import remarkGfm from "remark-gfm";
 import type { ComponentProps } from "react";
 import { Alert, Quote } from "@/components/ds/Text";
 import { Accordion } from "@/components/ds/Feedback";
@@ -27,7 +28,12 @@ const components = {
 };
 
 export async function renderMdx(source: string) {
-  const { content } = await compileMDX({ source, components });
+  const { content } = await compileMDX({
+    source,
+    components,
+    // Tables, strikethrough and autolinks (GitHub-flavoured Markdown).
+    options: { mdxOptions: { remarkPlugins: [remarkGfm] } },
+  });
   return content;
 }
 
