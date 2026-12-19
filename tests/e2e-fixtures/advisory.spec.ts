@@ -37,12 +37,14 @@ test.beforeAll(async () => {
 });
 test.afterAll(() => new Promise<void>((resolve) => void service.close(() => resolve())));
 
-let visitor = 0;
+/** New visitor addresses for every run, so a retry is not held back by the limit its first try used up. */
+const network = `10.${Math.floor(Math.random() * 256)}.${Math.floor(Math.random() * 256)}`;
+let visitor = 100;
 test.beforeEach(async ({ page }) => {
   mails = [];
   mode = "accept";
   // A different address per test, so the per-connection limit applies to each alone.
-  await page.setExtraHTTPHeaders({ "x-forwarded-for": `192.0.2.${++visitor}` });
+  await page.setExtraHTTPHeaders({ "x-forwarded-for": `${network}.${++visitor}` });
 });
 
 const form = (page: Page) => page.locator("main form").filter({ has: page.getByRole("button", { name: /Continue|Review enquiry|Send/ }) });
@@ -184,22 +186,24 @@ test("the server checks everything again and limits repeated attempts", async ({
     ["another website", valid, { "sec-fetch-site": "cross-site" }],
   ];
   for (const [i, [name, data, headers]] of cases.entries()) {
-    const res = await post(data, `198.51.100.${i + 1}`, headers);
+    const res = await post(data, `${network}.${i + 1}`, headers);
     expect(res.status(), name).toBeGreaterThanOrEqual(400);
     expect(await res.json(), name).toMatchObject({ sent: false });
   }
   expect(mails).toHaveLength(0);
 
   // Line breaks cannot add email headers through the subject.
-  await post({ ...valid, answers: { ...answers, business: "Floors\r\nBcc: x@example.com" } }, "198.51.100.50");
+  await post({ ...valid, answers: { ...answers, business: "Floors\r\nBcc: x@example.com" } }, `${network}.50`);
   expect(mails[0].body.subject).toBe("Savvy Advisory enquiry: Floors Bcc: x@example.com");
-  for (let i = 0; i < 4; i++) expect((await post(valid, "198.51.100.50")).status()).toBe(200);
-  expect((await post(valid, "198.51.100.50")).status()).toBe(429);
+  for (let i = 0; i < 4; i++) expect((await post(valid, `${network}.50`)).status()).toBe(200);
+  expect((await post(valid, `${network}.50`)).status()).toBe(429);
 });
 
 for (const width of [320, 768, 1280]) {
   test(`${width}px: no axe issues and no overflow at any step`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
+    // Measure settled colours, not a button caught halfway through its hover fade.
+    await page.emulateMedia({ reducedMotion: "reduce" });
     const check = async (name: string) => {
       const results = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"]).analyze();
       expect(results.violations.map((v) => `${name}: ${v.id} ${v.nodes[0]?.target}`)).toEqual([]);
