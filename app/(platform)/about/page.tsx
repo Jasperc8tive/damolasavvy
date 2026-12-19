@@ -5,6 +5,7 @@
  * The board's project plates are not used: /work/ carries the verified set.
  */
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Button } from "@/components/ds/Button";
 import { Section, Wrap } from "@/components/ds/Layout";
 import { Lead, Meta, Note, Quote } from "@/components/ds/Text";
@@ -217,6 +218,13 @@ export default function AboutPage() {
               The Nigerian Digital Disconnect Study is currently a proposed programme. Its objective is to investigate
               the theory rigorously, including evidence that might challenge it.
             </p>
+            {live.has("/research/") ? (
+              <p>
+                <Link href="/research/" className="ds-action-link">
+                  Explore the research direction
+                </Link>
+              </p>
+            ) : null}
           </div>
         </Wrap>
       </Section>

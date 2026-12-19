@@ -59,6 +59,17 @@ test.describe("real content build", () => {
     await expect(page.getByRole("heading", { name: "Outcomes" })).toHaveCount(0);
   });
 
+  test("the research pages are published, and describe planned work only", async ({ request, page }) => {
+    const xml = await (await request.get("/sitemap.xml")).text();
+    for (const p of ["/research/", "/research/nigerian-digital-disconnect-study/"]) {
+      expect((await page.goto(p))?.status(), p).toBe(200);
+      await expect(page.locator("main"), p).not.toContainText(/Not published|prototype/i);
+      await expect(page.locator("main .ds-chip").first(), p).toHaveText("Proposed");
+      expect(xml).toContain(`<loc>https://damolasavvy.vercel.app${p}</loc>`);
+    }
+    await expect(page.locator("main")).toContainText("Recruitment not open");
+  });
+
   test("empty archives do not exist", async ({ request }) => {
     for (const p of ["/perspectives/", "/insights/", "/insights/series/the-savvy-perspective/"]) {
       expect((await request.get(p)).status(), p).toBe(404);

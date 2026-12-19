@@ -3,7 +3,7 @@ import os from "node:os";
 import path from "node:path";
 import { expect, test } from "@playwright/test";
 import { getPublic, loadAll, publicSeries, showUnpublished } from "@/lib/content/loader";
-import { caseStudySchema, frameworkSchema, publicationSchema, type Methodology, type Theory } from "@/lib/content/schemas";
+import { caseStudySchema, frameworkSchema, programmeSchema, publicationSchema, type Methodology, type ResearchOverview, type ResearchStudy, type Theory } from "@/lib/content/schemas";
 import { buildSearchIndex } from "@/lib/content/search-index";
 import { articleLd, breadcrumbLd, personLd } from "@/lib/seo/jsonld";
 import { absoluteUrl, canonicalPath } from "@/lib/seo/site";
@@ -145,7 +145,7 @@ test.describe("publication gate", () => {
   });
 
   test("the real content folder is valid; only approved items are public", () => {
-    for (const type of ["perspectives", "insights", "research", "work", "resources", "conversations", "frameworks", "tools", "advisory", "pages"] as const) {
+    for (const type of ["perspectives", "insights", "research", "work", "resources", "conversations", "frameworks", "tools", "advisory", "programme", "pages"] as const) {
       expect(() => loadAll(type)).not.toThrow();
     }
     expect(loadAll("perspectives").map((e) => e.slug)).toContain("draft-gate-check");
@@ -154,6 +154,8 @@ test.describe("publication gate", () => {
     expect(getPublic("frameworks")).toHaveLength(2);
     expect(getPublic("tools")).toHaveLength(1);
     expect(getPublic("advisory")).toHaveLength(1);
+    expect(loadAll("programme").map((e) => e.href).sort()).toEqual(["/research/", "/research/nigerian-digital-disconnect-study/"]);
+    expect(getPublic("programme")).toHaveLength(2);
     const urls = buildSitemap().map((e) => e.url);
     expect(urls.slice(0, 4)).toEqual(["/", "/about/", "/start-here/", "/contact/"].map((p) => absoluteUrl(p)));
     expect(urls).toContain(absoluteUrl("/work/rj4/"));
@@ -185,6 +187,25 @@ test.describe("framework schema", () => {
 
   test("a published framework needs a publication date", () => {
     expect(frameworkSchema.safeParse({ ...theory(), status: "published", publishedAt: undefined }).success).toBe(false);
+  });
+});
+
+test.describe("research programme schema", () => {
+  const entry = (slug: string) => structuredClone(loadAll("programme").find((e) => e.slug === slug)!.data);
+
+  test("the study is proposed only, and there is no field for findings", () => {
+    const study = entry("nigerian-digital-disconnect-study") as ResearchStudy;
+    expect(study.researchStatus).toBe("proposed");
+    expect(programmeSchema.safeParse(study).success).toBe(true);
+    expect(programmeSchema.safeParse({ ...study, findings: "Example" }).success).toBe(false);
+    expect(programmeSchema.safeParse({ ...study, researchStatus: "complete" }).success).toBe(false);
+  });
+
+  test("research assets can only be proposed or in development", () => {
+    const overview = entry("overview") as ResearchOverview;
+    expect(programmeSchema.safeParse(overview).success).toBe(true);
+    (overview.library.items[0] as { status: string }).status = "Published";
+    expect(programmeSchema.safeParse(overview).success).toBe(false);
   });
 });
 
