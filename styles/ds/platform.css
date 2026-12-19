@@ -18,9 +18,9 @@
   /* Self-hosted faces from next/font (see app/(platform)/layout.tsx). Declared
      on .ds-root because the next/font variables live on that element. */
   .ds-root {
-    --ds-display: var(--font-newsreader), "Noto Serif Display", Georgia, serif;
-    --ds-body: var(--font-manrope), Lato, Arial, sans-serif;
-    --ds-mono: var(--font-plex-mono), "DejaVu Sans Mono", monospace;
+    --ds-display: var(--font-newsreader), serif;
+    --ds-body: var(--font-manrope), sans-serif;
+    --ds-mono: var(--font-plex-mono), monospace;
 
     display: flex;
     flex-direction: column;
@@ -1472,6 +1472,15 @@
   .ds-root {
     /* The package's hairline (#b9c5b7), mixed from a token so it also works on dark. */
     --ds-hairline: color-mix(in srgb, var(--ds-sage) 42%, transparent);
+  }
+
+  /* Long pages: leave the sections after the opening undrawn until they come
+     near the screen, so a phone shows the headline sooner. They stay in the
+     page for search, find-in-page and screen readers. A jump link draws the
+     whole page first, so it lands in the right place. */
+  main:not(:has(:target)) > .ds-section:nth-of-type(n + 2) {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 900px;
   }
 
   .ds-ruled {
