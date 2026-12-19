@@ -17,6 +17,19 @@ test.describe("real content build", () => {
     expect(buildOutputContains(".next", "A person does not wake up one morning")).toEqual([]);
   });
 
+  test("the self-assessment is published, and the Terms and theory pages refer to it", async ({ request, page }) => {
+    const tool = "/tools/digital-alignment-self-assessment/";
+    expect((await page.goto(tool))?.status()).toBe(200);
+    await expect(page.locator("main")).toContainText("not the research-grade Digital Disconnect Index");
+    await expect(page.locator("main")).not.toContainText("Not published");
+    expect(await (await request.get("/sitemap.xml")).text()).toContain(`<loc>https://damolasavvy.vercel.app${tool}</loc>`);
+    await page.goto("/terms/");
+    await expect(page.locator("main")).toContainText("We do not store them or receive them.");
+    await page.goto("/research/digital-disconnect/");
+    await expect(page.locator("main")).not.toContainText("future educational self-assessment");
+    await expect(page.locator(`main a[href="${tool}"]`)).toHaveCount(1);
+  });
+
   test("the framework pages are published and labelled as unproven", async ({ request, page }) => {
     const xml = await (await request.get("/sitemap.xml")).text();
     for (const p of ["/frameworks/", "/frameworks/connected-growth/", "/research/digital-disconnect/"]) {

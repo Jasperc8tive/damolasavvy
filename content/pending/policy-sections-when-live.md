@@ -23,11 +23,3 @@ Also add to "Who we share it with":
 - **Mailchimp** (newsletter)
 
 Also add to "How long we keep it": Newsletter subscriptions: until you unsubscribe. We then keep only your email address on a suppression list, so we do not contact you again.
-
----
-
-## Terms: add when the self-assessment launches
-
-## The self-assessment
-
-The Digital Alignment Self-Assessment is an educational reflection tool. It produces no score, diagnosis or prediction, and it is not the Digital Disconnect Index. Your answers describe your own view of your business at that moment. **[To confirm when the tool is built: whether answers are stored at all. The current plan is that they stay in your browser and are never sent to us.]**

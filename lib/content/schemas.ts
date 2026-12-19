@@ -338,6 +338,55 @@ const methodologySchema = z
 
 export const frameworkSchema = z.union([theorySchema, methodologySchema]).superRefine(requirePublishedDate);
 
+/* ------------------------------------------------------------------- tools */
+
+/** Educational self-assessment DS-T001 (Board 10.20.12). It never holds a score. */
+const notice = { noticeTitle: text, notice: text };
+export const toolSchema = z
+  .object({
+    ...base,
+    intro: z.object({ heading: text, facts: text, steps: z.array(step).length(3), ...notice }).strict(),
+    about: z.object({ title: text, text }).strict(),
+    context: z
+      .object({
+        title: text,
+        lead: text,
+        fields: z.array(z.object({ id: text, label: text, options: z.array(text).min(2) }).strict()),
+        ...notice,
+      })
+      .strict(),
+    interfaces: canonical(
+      z
+        .object({
+          name: text,
+          intro: text,
+          prompts: z.array(z.object({ text, hint: text }).strict()).length(2),
+          example: text,
+          operations: z.array(z.enum(CGF_OPERATIONS)).min(1),
+          tools: z.array(text).min(1),
+          action: text,
+        })
+        .strict(),
+      DDT_INTERFACES,
+    ),
+    review: z.object({ title: text, lead: text, notice: text }).strict(),
+    results: z
+      .object({
+        title: text,
+        lead: text,
+        boundariesTitle: text,
+        boundaries: text,
+        profile: z.object({ title: text, text }).strict(),
+        priorities: z.object({ title: text, text, none: text }).strict(),
+        uncertainty: z.object({ title: text, none: text, note: text }).strict(),
+        next: z.object({ title: text, theory: text, framework: text }).strict(),
+      })
+      .strict(),
+  })
+  .strict()
+  .superRefine(requirePublishedDate);
+
+export type Assessment = z.infer<typeof toolSchema>;
 export type Theory = z.infer<typeof theorySchema>;
 export type Methodology = z.infer<typeof methodologySchema>;
 export type Publication = z.infer<typeof publicationSchema>;

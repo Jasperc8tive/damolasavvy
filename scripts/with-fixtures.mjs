@@ -1,6 +1,6 @@
 /**
  * Runs `next <args>` against the test fixtures in tests/fixtures/content plus
- * the real framework pages, which are marked published in this test copy only
+ * the real frameworks and tools, which are marked published in this test copy only
  * (.fixtures-content) so their templates can be tested before launch. It uses
  * its own output folder (.next-fixtures) and production SEO switched on.
  * Used by `npm run build:fixtures` / `start:fixtures` and the e2e tests.
@@ -18,13 +18,15 @@ const ROOT = ".fixtures-content";
 if (process.argv[2] === "build") {
   fs.rmSync(ROOT, { recursive: true, force: true });
   fs.cpSync("tests/fixtures/content", ROOT, { recursive: true });
-  fs.mkdirSync(path.join(ROOT, "frameworks"), { recursive: true });
-  for (const name of fs.readdirSync("content/frameworks").filter((n) => n.endsWith(".mdx"))) {
-    const source = fs.readFileSync(path.join("content/frameworks", name), "utf8");
-    const published = source
-      .replace(/^publishedAt:.*\r?\n/m, "")
-      .replace(/^status:.*$/m, "status: published\npublishedAt: 2026-01-01");
-    fs.writeFileSync(path.join(ROOT, "frameworks", name), published);
+  for (const type of ["frameworks", "tools"]) {
+    fs.mkdirSync(path.join(ROOT, type), { recursive: true });
+    for (const name of fs.readdirSync(path.join("content", type)).filter((n) => n.endsWith(".mdx"))) {
+      const source = fs.readFileSync(path.join("content", type, name), "utf8");
+      const published = source
+        .replace(/^publishedAt:.*\r?\n/m, "")
+        .replace(/^status:.*$/m, "status: published\npublishedAt: 2026-01-01");
+      fs.writeFileSync(path.join(ROOT, type, name), published);
+    }
   }
 }
 

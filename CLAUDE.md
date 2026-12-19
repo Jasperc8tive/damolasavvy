@@ -26,6 +26,7 @@ This repo is being rebuilt from Damola's portfolio into the **DamolaSavvy** know
 - `app/(platform)/`: the DamolaSavvy routes (homepage, About, Start Here, Contact, policy pages, work, perspectives, insights).
 - `components/site/`: blocks for the launch pages. `components/content/`: content templates (publication, case study, standalone page).
 - `components/frameworks/`: the Digital Disconnect Theory and Connected Growth Framework pages. All their copy is front-matter in `content/frameworks/`, behind the same publication gate; schemas enforce the canonical order.
+- `components/assessment/`: the educational self-assessment. Its rules are in `lib/assessment.ts`, its copy in `content/tools/`. Answers stay in page memory: never store, send or score them.
 - `components/ds/`: typed design-system components (Board 10.20.17).
 - `styles/ds/`: tokens and component styles for the platform.
 - `lib/ds/`: navigation config, editorial taxonomy, and `live.ts` (which routes exist right now).
