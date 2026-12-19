@@ -4,11 +4,12 @@
  * content/programme/nigerian-digital-disconnect-study.mdx. It claims no
  * findings, and collects nothing: recruitment is not open.
  */
-import Link from "next/link";
 import { Button } from "@/components/ds/Button";
 import { Section, Wrap } from "@/components/ds/Layout";
 import { Alert, Lead, Meta, Note } from "@/components/ds/Text";
 import { SectionHeading, numberer } from "@/components/site/Blocks";
+import { Arrow, ArrowLink, Eyebrow, SectionIndex } from "@/components/site/Editorial";
+import { TitleWithEmphasis } from "@/components/site/SystemPlate";
 import type { Entry } from "@/lib/content/loader";
 import type { ResearchStudy } from "@/lib/content/schemas";
 import { isLive } from "@/lib/ds/live";
@@ -28,14 +29,14 @@ export function StudyView({ entry, data }: { entry: Entry<"programme">; data: Re
 
   return (
     <>
-      <Section aria-labelledby="study-title">
+      <Section aria-labelledby="study-title" className="!pb-0 !pt-8">
         <Wrap>
           <PageTop entry={entry} trail={trail} />
-          <div className="grid gap-12 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
+          <div className="ds-opening">
             <div>
-              <Meta>Savvy Research / {data.id}</Meta>
-              <h1 id="study-title" className="mt-4">
-                {data.title}.
+              <Eyebrow>Savvy Research / {data.id}</Eyebrow>
+              <h1 id="study-title" className="ds-hero-title mt-6">
+                <TitleWithEmphasis>{`${data.title}.`}</TitleWithEmphasis>
               </h1>
               <p className="mt-5">
                 <ResearchStatusChip>{RESEARCH_STATUSES[data.researchStatus]}</ResearchStatusChip>
@@ -43,13 +44,15 @@ export function StudyView({ entry, data }: { entry: Entry<"programme">; data: Re
               <Lead className="mt-6">{data.description}</Lead>
               <p className="mt-4">{data.intro}</p>
               <div className="ds-row mt-8">
-                <Button href="#method">See the proposed method</Button>
+                <Button href="#method">
+                  See the proposed method <Arrow to="down" />
+                </Button>
                 <Button href="#participation" variant="outline">
                   Participant information
                 </Button>
               </div>
             </div>
-            <div className="ds-panel self-center">
+            <div className="ds-quiet p-6 md:p-8">
               <Meta>Full title</Meta>
               <p className="mt-2">{data.fullTitle}</p>
               <dl className="ds-review mt-5">
@@ -62,10 +65,20 @@ export function StudyView({ entry, data }: { entry: Entry<"programme">; data: Re
               </dl>
             </div>
           </div>
+          <SectionIndex
+            className="mt-14"
+            items={[
+              ["model", "The model"],
+              ["method", "Methodology"],
+              ["sample", "Planned sample"],
+              ["standing", "Scope and limits"],
+              ["participation", "Participation"],
+            ]}
+          />
         </Wrap>
       </Section>
 
-      <Section tone="quiet" aria-labelledby="model">
+      <Section aria-labelledby="model" className="ds-ruled">
         <Wrap>
           <SectionHeading id="model" number={next()} eyebrow="Conceptual model / Eight interfaces" title={model.title} />
           <ol className="ds-cells" data-cols="4">
@@ -79,9 +92,9 @@ export function StudyView({ entry, data }: { entry: Entry<"programme">; data: Re
           <Note className="mt-5">{model.note}</Note>
           {isLive(THEORY_HREF) ? (
             <p className="mt-4">
-              <Link href={THEORY_HREF} className="ds-action-link">
+              <ArrowLink href={THEORY_HREF}>
                 Explore the Digital Disconnect Theory
-              </Link>
+              </ArrowLink>
             </p>
           ) : null}
         </Wrap>

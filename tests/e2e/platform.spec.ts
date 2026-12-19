@@ -1,4 +1,4 @@
-import AxeBuilder from "@axe-core/playwright";
+import { axe } from "../helpers/axe";
 import { expect, test } from "@playwright/test";
 
 /**
@@ -67,7 +67,7 @@ test.describe("accessibility", () => {
     test(`axe: no serious or critical issues at ${width}px`, async ({ page }) => {
       await page.setViewportSize({ width, height: 900 });
       await page.goto(DS);
-      const results = await new AxeBuilder({ page })
+      const results = await (await axe(page))
         .withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"])
         .analyze();
       const blocking = results.violations.filter((v) => v.impact === "serious" || v.impact === "critical");

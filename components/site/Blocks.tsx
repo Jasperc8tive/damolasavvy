@@ -6,9 +6,14 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { Meta } from "@/components/ds/Text";
+import { Eyebrow, SplitHeading } from "@/components/site/Editorial";
 import { cn } from "@/lib/cn";
 
-/** Numbered section heading: "01 / Eyebrow", a heading and an optional lead. */
+/**
+ * Numbered section heading: "01 / Eyebrow", a heading and an optional lead.
+ * Full-width sections set the lead beside the heading; inside a column
+ * (`className` given) it sits below.
+ */
 export function SectionHeading({
   id,
   number,
@@ -24,10 +29,14 @@ export function SectionHeading({
   lead?: ReactNode;
   className?: string;
 }) {
+  const label = number ? `${number} / ${eyebrow}` : eyebrow;
+  if (className === undefined) return <SplitHeading id={id} eyebrow={label} title={title} lead={lead} />;
   return (
-    <div className={cn("mb-10 grid max-w-[46rem] gap-3", className)}>
-      <Meta>{number ? `${number} / ${eyebrow}` : eyebrow}</Meta>
-      <h2 id={id}>{title}</h2>
+    <div className={cn("mb-10 grid max-w-[46rem] gap-4", className)}>
+      <Eyebrow>{label}</Eyebrow>
+      <h2 id={id} className="ds-title">
+        {title}
+      </h2>
       {lead ? <p className="ds-lead">{lead}</p> : null}
     </div>
   );
