@@ -8,7 +8,7 @@ import { getRenderable, getRenderableBySlug } from "@/lib/content/loader";
 import { FOOTER_LEGAL, PRIMARY_NAV, UTILITY_NAV, type NavGroup, type NavLink } from "./navigation";
 
 /** Pages built in code. Add each one here when it launches. */
-const STATIC_PAGES = ["/", "/about/", "/start-here/", "/contact/"];
+const STATIC_PAGES = ["/", "/about/", "/start-here/", "/contact/", "/think/", "/learn/", "/apply/", "/search/"];
 
 /** Standalone MDX pages (content/pages) and the route each one serves. */
 export const STANDARD_PAGES = ["privacy", "terms", "editorial-policy"] as const;

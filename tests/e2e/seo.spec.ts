@@ -86,6 +86,10 @@ test.describe("real content build", () => {
     expect(xml).not.toContain("draft-gate-check");
     const json = await (await request.get("/search-index.json")).json();
     expect(json.items).toEqual([]);
+    // Words that occur only in the unpublished essay.
+    expect(JSON.stringify(json.words)).not.toMatch(/neighbourhood|disclosing|commissioning/);
+    expect(xml).toContain("<loc>https://damolasavvy.vercel.app/think/</loc>");
+    expect(xml).not.toContain("/search/");
   });
 
   test("outside production, robots and pages are noindex", async ({ request, page }) => {

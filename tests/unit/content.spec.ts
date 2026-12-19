@@ -4,7 +4,7 @@ import path from "node:path";
 import { expect, test } from "@playwright/test";
 import { getPublic, loadAll, publicSeries, showUnpublished } from "@/lib/content/loader";
 import { caseStudySchema, frameworkSchema, programmeSchema, publicationSchema, type Methodology, type ResearchOverview, type ResearchStudy, type Theory } from "@/lib/content/schemas";
-import { buildSearchIndex } from "@/lib/content/search-index";
+import { buildPageIndex, buildPageWords, buildSearchIndex } from "@/lib/content/search-index";
 import { articleLd, breadcrumbLd, personLd } from "@/lib/seo/jsonld";
 import { absoluteUrl, canonicalPath } from "@/lib/seo/site";
 import { buildSitemap } from "@/lib/seo/sitemap";
@@ -129,6 +129,15 @@ test.describe("publication gate", () => {
     expect(sp.items.map((e) => e.slug)).toEqual(["fixture-published-essay"]);
   });
 
+  test("the search page lists public entries only, each with its own words", () => {
+    const pages = buildPageIndex(FIXTURES);
+    const words = buildPageWords(FIXTURES);
+    expect(words).toHaveLength(pages.length);
+    expect(pages.map((p) => p.title)).toContain("Fixture: published essay");
+    expect(`${JSON.stringify(pages)} ${words.join(" ")}`).not.toMatch(/draft|scheduled|sentinel|in review/i);
+    expect(words[pages.findIndex((p) => p.title === "Fixture: published essay")]).toContain("published-fixture-body".split("-")[1]);
+  });
+
   test("search index holds public items only", () => {
     expect(buildSearchIndex(FIXTURES).map((r) => r.id)).toEqual(["DS-PS-900", "DS-SP-900"]);
     const r = buildSearchIndex(FIXTURES).find((x) => x.id === "DS-SP-900")!;
@@ -157,7 +166,7 @@ test.describe("publication gate", () => {
     expect(loadAll("programme").map((e) => e.href).sort()).toEqual(["/research/", "/research/nigerian-digital-disconnect-study/"]);
     expect(getPublic("programme")).toHaveLength(2);
     const urls = buildSitemap().map((e) => e.url);
-    expect(urls.slice(0, 4)).toEqual(["/", "/about/", "/start-here/", "/contact/"].map((p) => absoluteUrl(p)));
+    expect(urls.slice(0, 7)).toEqual(["/", "/think/", "/learn/", "/apply/", "/about/", "/start-here/", "/contact/"].map((p) => absoluteUrl(p)));
     expect(urls).toContain(absoluteUrl("/work/rj4/"));
     for (const p of ["/privacy/", "/terms/", "/editorial-policy/"]) expect(urls).toContain(absoluteUrl(p));
     expect(urls.join(" ")).not.toMatch(/perspectives|draft-gate/);

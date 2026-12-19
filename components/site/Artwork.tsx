@@ -466,3 +466,95 @@ export function ToolGlyph({ index }: { index: number }) {
     </Art>
   );
 }
+
+/* ---------------------------------------------- Think, Learn, Apply and cards */
+
+export type HubMotif = "field" | "layers" | "plan" | "gap" | "overlap" | "loop";
+
+const layerBox = (name: string, i: number) => {
+  const x = 84 + (i % 3) * 164;
+  const y = 96 + Math.floor(i / 3) * 124;
+  const light = i === 0 || i === 5;
+  return (
+    <g key={name}>
+      <rect x={x} y={y} width={144} height={74} rx={3} className={light ? "fa" : "a fb"} />
+      <text x={x + 72} y={y + 42} textAnchor="middle" className={light ? "t on-light" : "t"}>
+        {name}
+      </text>
+    </g>
+  );
+};
+
+const MOTIF_DRAWINGS: Record<HubMotif, ReactNode> = {
+  field: (
+    <>
+      {range(17).map((i) => (
+        <path
+          key={i}
+          d={`M0 ${48 + i * 19}C170 ${48 + i * 19} 210 200 320 200S470 ${352 - i * 19} 640 ${352 - i * 19}`}
+          className={i % 4 ? "b" : "a"}
+          strokeWidth={1.2}
+        />
+      ))}
+      <circle cx={320} cy={200} r={50} className="a bg" />
+      <circle cx={320} cy={200} r={9} className="fc" />
+    </>
+  ),
+  layers: (
+    <>
+      <path d="M228 133H248M392 133H412M228 257H248M392 257H412M156 170V220M484 170V220" className="c" strokeDasharray="5 5" />
+      {["PEOPLE", "VALUE", "STORY", "CONTENT", "SEARCH", "EXPERIENCE"].map(layerBox)}
+    </>
+  ),
+  plan: (
+    <>
+      <path d="M280 150H330M280 284H330M430 180V214" className="a" />
+      <rect x={100} y={90} width={180} height={124} className="a fb" />
+      <rect x={330} y={90} width={210} height={90} className="fa" />
+      <rect x={100} y={254} width={180} height={56} className="fc" />
+      <rect x={330} y={214} width={210} height={96} className="a fb" />
+      <circle cx={305} cy={150} r={7} className="fc" />
+    </>
+  ),
+  gap: (
+    <>
+      <path d="M50 210H270M370 210H590" className="a" strokeWidth={2} />
+      <path d="M270 210Q320 70 370 210" className="c" strokeDasharray="5 6" strokeWidth={1.6} />
+      <circle cx={270} cy={210} r={9} className="fe" />
+      <circle cx={370} cy={210} r={9} className="fe" />
+    </>
+  ),
+  overlap: (
+    <>
+      <circle cx={255} cy={200} r={122} className="a" />
+      <circle cx={385} cy={200} r={122} className="a" />
+      <circle cx={255} cy={200} r={96} className="b" />
+      <circle cx={385} cy={200} r={96} className="b" />
+      <circle cx={320} cy={200} r={9} className="fc" />
+    </>
+  ),
+  loop: (
+    <>
+      <circle cx={320} cy={200} r={118} className="a" />
+      <circle cx={320} cy={200} r={64} className="b" strokeDasharray="4 6" />
+      {[
+        [320, 82],
+        [438, 200],
+        [320, 318],
+        [202, 200],
+      ].map(([x, y]) => (
+        <circle key={`${x}-${y}`} cx={x} cy={y} r={12} className="fa" />
+      ))}
+      <circle cx={320} cy={200} r={9} className="fc" />
+    </>
+  ),
+};
+
+/** Dark drawing for a pathway page or card. */
+export function HubDrawing({ motif }: { motif: HubMotif }) {
+  return (
+    <Art box={[640, 400]} tone="dark" grid={motif === "plan" ? 40 : 0}>
+      {MOTIF_DRAWINGS[motif]}
+    </Art>
+  );
+}
