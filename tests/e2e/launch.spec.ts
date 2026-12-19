@@ -74,6 +74,39 @@ test.describe("launch pages", () => {
     await expect(header.getByRole("link", { name: "Research", exact: true })).toBeVisible();
   });
 
+  test("each menu opens its own panel, one at a time", async ({ page }) => {
+    await page.goto("/");
+    const header = page.locator("header.ds-header");
+    await header.getByRole("button", { name: "Learn" }).click();
+    await expect(header.locator(".ds-menu:visible")).toHaveCount(1);
+    await header.getByRole("button", { name: "Apply" }).click();
+    await expect(header.locator(".ds-menu:visible")).toHaveCount(1);
+    await expect(header.getByRole("link", { name: "Start Here" })).toBeHidden();
+    await expect(header.getByRole("link", { name: "Work with me" })).toHaveAttribute("href", "/advisory/");
+  });
+
+  test("the project directory searches and filters the approved case studies", async ({ page }) => {
+    await page.goto("/work/");
+    const cards = page.locator(".ds-projects > li");
+    await expect(cards).toHaveCount(6);
+    await page.getByLabel("Search projects").fill("skirt");
+    await expect(cards).toHaveCount(1);
+    await expect(page.getByRole("status")).toHaveText("1 of 6 projects");
+    await page.getByRole("button", { name: "Clear filters" }).click();
+    await page.getByLabel("Practice area").selectOption("Information Architecture");
+    await expect(cards).toHaveCount(2);
+    await page.getByLabel("Sector").selectOption("Education Technology");
+    await expect(page.getByText("No matching projects.")).toBeVisible();
+  });
+
+  test("the author portrait is a signature plate until a photograph is approved", async ({ page }) => {
+    for (const p of ["/", "/about/"]) {
+      await page.goto(p);
+      await expect(page.locator(".ds-portrait")).toHaveCount(1);
+      await expect(page.locator(".ds-portrait img")).toHaveCount(0);
+    }
+  });
+
   test("old portfolio anchors forward to their new pages", async ({ page }) => {
     await page.goto("/#enquiry");
     await expect(page).toHaveURL(/\/advisory\/#enquiry$/);

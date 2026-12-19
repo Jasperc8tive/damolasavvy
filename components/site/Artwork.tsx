@@ -1,0 +1,355 @@
+/**
+ * Line artwork from Damola's website source package (homepage, About and
+ * Selected Work), redrawn as components. Every drawing is a conceptual
+ * illustration: it never shows client work, data or results, so it is hidden
+ * from assistive technology and its caption says what it is.
+ *
+ * Colours come from the tokens through the .ds-art classes in platform.css:
+ * a = main line, b = quiet line, c = brass line; fills carry an "f" prefix.
+ */
+import type { ReactNode } from "react";
+import { useId } from "react";
+import { cn } from "@/lib/cn";
+
+const range = (n: number) => Array.from({ length: n }, (_, i) => i);
+
+function Art({
+  box,
+  tone,
+  grid = 0,
+  className,
+  children,
+}: {
+  box: [width: number, height: number];
+  /** Omit for a drawing that takes its background from the page. */
+  tone?: "dark" | "light";
+  /** Size of the faint background grid; 0 for none. */
+  grid?: number;
+  className?: string;
+  children: ReactNode;
+}) {
+  const id = useId();
+  const [w, h] = box;
+  return (
+    <svg viewBox={`0 0 ${w} ${h}`} className={cn("ds-art", className)} data-tone={tone} aria-hidden="true" focusable="false">
+      {tone ? <rect width={w} height={h} className="bg" /> : null}
+      {grid ? (
+        <>
+          <defs>
+            <pattern id={id} width={grid} height={grid} patternUnits="userSpaceOnUse">
+              <path d={`M${grid} 0H0V${grid}`} className="grid" />
+            </pattern>
+          </defs>
+          <rect width={w} height={h} fill={`url(#${id})`} />
+        </>
+      ) : null}
+      {children}
+    </svg>
+  );
+}
+
+/** Figure 001: many paths meeting at one point of understanding. */
+export function ConnectedField({ tone = "dark", className }: { tone?: "dark" | "light"; className?: string }) {
+  return (
+    <Art box={[640, 510]} tone={tone} grid={40} className={className}>
+      {range(23).map((i) => {
+        const y = 42 + i * 19;
+        return (
+          <path
+            key={i}
+            d={`M-18 ${y}C178 ${y} 205 255 320 255S496 ${508 - y} 658 ${508 - y}`}
+            className={i % 5 ? "b" : "a"}
+            strokeWidth={i % 5 ? 0.75 : 1.3}
+            opacity={i % 5 ? 0.74 : 0.85}
+          />
+        );
+      })}
+      {[57, 83, 125, 171].map((r) => (
+        <circle key={r} cx={320} cy={255} r={r} className="a" strokeWidth={0.7} strokeDasharray="3 6" opacity={0.32} />
+      ))}
+      <path d="M75 385Q220 40 495 145T627 384" className="c" strokeWidth={1.5} />
+      <path d="M60 105Q330 20 544 405" className="c" strokeDasharray="4 5" opacity={0.8} />
+      {[
+        [75, 385],
+        [155, 162],
+        [495, 145],
+        [544, 405],
+      ].map(([x, y]) => (
+        <circle key={x} cx={x} cy={y} r={5} className="fc" />
+      ))}
+      <circle cx={320} cy={255} r={42} className="a bg" />
+      <circle cx={320} cy={255} r={10} className="fc" />
+      <path d="M320 211V188M320 299V322M276 255H253M364 255H387" className="a" opacity={0.7} />
+    </Art>
+  );
+}
+
+/** Background of the author plate while there is no approved photograph. */
+export function AuthorField() {
+  return (
+    <Art box={[500, 600]} tone="dark" grid={40}>
+      {range(9).map((i) => (
+        <circle key={i} cx={250} cy={255} r={36 + i * 27} className={i % 4 ? "b" : "a"} strokeWidth={i % 4 ? 0.75 : 1.1} opacity={0.75} />
+      ))}
+      <path d="M20 470Q150 60 480 180" className="c" strokeWidth={1.5} />
+      <path d="M40 110Q330 40 440 430" className="c" strokeDasharray="4 5" opacity={0.8} />
+      <circle cx={250} cy={255} r={36} className="a bg" />
+      <circle cx={250} cy={255} r={9} className="fc" />
+    </Art>
+  );
+}
+
+/** The same field drawn as one wide band. */
+export function FieldBand({ className }: { className?: string }) {
+  return (
+    <Art box={[500, 220]} className={className}>
+      {range(17).map((i) => {
+        const y = 14 + i * 12;
+        return <path key={i} d={`M0 ${y}C150 ${y} 170 110 250 110S350 ${220 - y} 500 ${220 - y}`} className="b" />;
+      })}
+      <circle cx={250} cy={110} r={30} className="b bg" />
+      <circle cx={250} cy={110} r={5} className="fc" />
+    </Art>
+  );
+}
+
+/** Selected Work opening: many signals, one human decision. */
+export function DecisionField() {
+  return (
+    <Art box={[640, 400]} tone="dark" grid={40}>
+      {range(23).map((i) => (
+        <path key={i} d={`M0 ${15 + i * 17}C150 ${15 + i * 17} 200 200 320 200S490 ${389 - i * 17} 640 ${389 - i * 17}`} className="b" />
+      ))}
+      <circle cx={320} cy={200} r={68} className="a bg" />
+      <circle cx={320} cy={200} r={45} className="b" />
+      <circle cx={320} cy={200} r={9} className="fc" />
+      <path d="M320 132V70H510" className="c" />
+      <text x={510} y={60} textAnchor="end" className="t">
+        HUMAN DECISION
+      </text>
+    </Art>
+  );
+}
+
+/** A connection with a possible gap (Digital Disconnect Theory). */
+export function GapDrawing() {
+  return (
+    <Art box={[640, 112]}>
+      <path d="M28 75H270M370 75H612" className="a" strokeWidth={1.2} />
+      <path d="M270 75Q320 -10 370 75" className="c" strokeDasharray="4 5" strokeWidth={1.2} />
+      <path d="M28 95H612" className="a" opacity={0.15} />
+      <circle cx={270} cy={75} r={6} className="fe" />
+      <circle cx={370} cy={75} r={6} className="fe" />
+      <circle cx={28} cy={75} r={4} className="fa" />
+      <circle cx={612} cy={75} r={4} className="fa" />
+      <text x={320} y={20} textAnchor="middle" className="t">
+        POTENTIAL GAP
+      </text>
+    </Art>
+  );
+}
+
+/** Six layers around one centre (Connected Growth Framework). Labels sit clear of their lines. */
+export function LayersDrawing() {
+  const layers = ["PEOPLE", "VALUE", "STORY", "CONTENT", "SEARCH", "EXPERIENCE"];
+  return (
+    <Art box={[640, 150]}>
+      {layers.map((name, i) => {
+        const left = i < 3;
+        const x = left ? 55 : 585;
+        const y = 30 + (i % 3) * 45;
+        return (
+          <g key={name}>
+            <path d={`M${x} ${y}L320 75`} className="b" />
+            <circle cx={x} cy={y} r={5} className="fa" />
+            <text x={left ? 67 : 573} y={i % 3 === 2 ? y + 20 : y - 8} textAnchor={left ? "start" : "end"} className="t">
+              {name}
+            </text>
+          </g>
+        );
+      })}
+      <circle cx={320} cy={75} r={31} className="a bg" />
+      <circle cx={320} cy={75} r={8} className="fc" />
+    </Art>
+  );
+}
+
+/** One icon per intellectual territory, in their canonical order. */
+export function TerritoryIcon({ name }: { name: string }) {
+  const icons: Record<string, ReactNode> = {
+    People: (
+      <>
+        <circle cx={30} cy={30} r={24} className="b" />
+        <circle cx={30} cy={30} r={15} className="b" />
+        <circle cx={30} cy={30} r={5} className="fc" />
+      </>
+    ),
+    Value: <path d="M5 12H55M12 24H48M19 36H41M26 48H34" className="b" />,
+    Story: (
+      <>
+        <circle cx={22} cy={30} r={17} className="b" />
+        <circle cx={38} cy={30} r={17} className="b" />
+        <circle cx={30} cy={30} r={3} className="fc" />
+      </>
+    ),
+    Content: (
+      <>
+        <path d="M5 10H20L36 30H55M5 50H20L36 30" className="b" />
+        <circle cx={36} cy={30} r={3} className="fc" />
+      </>
+    ),
+    Search: (
+      <>
+        <circle cx={25} cy={25} r={17} className="b" />
+        <path d="M37 37L54 54M8 25H42M25 8V42" className="b" />
+      </>
+    ),
+    Experience: (
+      <>
+        <rect x={5} y={8} width={50} height={44} className="b" />
+        <path d="M5 19H55M25 19V52M25 36H55" className="b" />
+      </>
+    ),
+  };
+  return (
+    <Art box={[60, 60]} className="ds-territory-icon">
+      <g strokeWidth={1.4}>{icons[name]}</g>
+    </Art>
+  );
+}
+
+/* ------------------------------------------------------- Selected Work plates */
+
+const blinds = (
+  <>
+    <rect x={115} y={45} width={410} height={300} className="a" />
+    <rect x={131} y={61} width={378} height={268} className="a" />
+    <path d="M320 61V329M540 62V255" className="a" />
+    {range(13).map((i) => (
+      <path key={i} d={`M131 ${70 + i * 20}H509`} className="a" strokeWidth={i % 2 ? 2 : 9} opacity={i % 2 ? 0.55 : 0.85} />
+    ))}
+    <circle cx={540} cy={260} r={6} className="fc" />
+    <path d="M90 358H550M90 354V362M550 354V362" className="c" strokeWidth={1} />
+  </>
+);
+
+const skirt = (
+  <>
+    <path d="M235 72Q320 88 405 72L415 112Q320 126 225 112Z" className="a fb" />
+    <path d="M225 112L130 325Q320 375 510 325L415 112Z" className="a" />
+    {range(9).map((i) => (
+      <path key={i} d={`M${235 + i * 21} 117Q${235 + i * 21} 225 ${155 + i * 41} 330`} className="a" opacity={0.7} />
+    ))}
+    <path d="M420 90H493M510 325H550" className="c" />
+  </>
+);
+
+const medspa = (
+  <>
+    {range(3).map((i) => (
+      <g key={i}>
+        <rect x={85} y={55 + i * 105} width={185} height={76} className="a" />
+        <path d={`M105 ${78 + i * 105}H245M105 ${99 + i * 105}H220M270 ${93 + i * 105}H320`} className="a" />
+      </g>
+    ))}
+    <path d="M320 93V303M320 198H365" className="a" />
+    <rect x={365} y={145} width={195} height={106} className="a" />
+    <circle cx={462} cy={198} r={25} className="a" />
+    <path d="M450 198L459 208 476 185" className="c" strokeWidth={4} />
+  </>
+);
+
+/* The package has no drawing for the next three projects. They follow the same line style. */
+const bottle = (
+  <>
+    <rect x={278} y={50} width={84} height={52} className="a fb" />
+    <path d="M292 102V124H348V102M232 124H408Q424 124 424 140V332Q424 348 408 348H232Q216 348 216 332V140Q216 124 232 124Z" className="a" />
+    <path d="M234 190H406M234 330H406M234 190V330M406 190V330" className="a" opacity={0.6} />
+    {range(6).map((i) => (
+      <path key={i} d={`M234 ${212 + i * 20}H406`} className="a" strokeWidth={1} opacity={0.45} />
+    ))}
+    <circle cx={320} cy={260} r={30} className="a bg" />
+    <circle cx={320} cy={260} r={6} className="fc" />
+    <path d="M450 124V348M442 124H458M442 348H458" className="c" strokeWidth={1} />
+  </>
+);
+
+const shelves = (
+  <>
+    <rect x={100} y={50} width={440} height={300} className="a" />
+    <path d="M100 150H540M100 250H540" className="a" />
+    {range(3).flatMap((row) =>
+      range(12).map((i) => {
+        const h = [72, 60, 80, 66][(i + row * 3) % 4];
+        const gap = (i + row) % 7 === 5;
+        return gap ? null : (
+          <rect
+            key={`${row}-${i}`}
+            x={118 + i * 34}
+            y={150 + row * 100 - h}
+            width={24}
+            height={h}
+            className={(i + row) % 3 ? "a" : "a fb"}
+          />
+        );
+      }),
+    )}
+    <path d="M300 92Q420 10 478 176" className="c" strokeDasharray="4 5" />
+    <circle cx={300} cy={92} r={5} className="fc" />
+    <circle cx={478} cy={176} r={5} className="fc" />
+  </>
+);
+
+const room = (
+  <>
+    <path d="M110 60H530V340H110ZM330 60V190M330 250V340M110 230H210M270 230H330" className="a" strokeWidth={3} />
+    <path d="M330 190A60 60 0 0 1 390 250H330" className="a" strokeWidth={1} opacity={0.7} />
+    <rect x={136} y={86} width={120} height={44} className="a fb" />
+    <rect x={160} y={152} width={72} height={40} className="a" />
+    <rect x={392} y={92} width={108} height={76} className="a fb" />
+    <path d="M392 116H500" className="a" />
+    <circle cx={446} cy={284} r={30} className="a" />
+    {[
+      [446, 240],
+      [446, 328],
+      [402, 284],
+      [490, 284],
+    ].map(([x, y]) => (
+      <circle key={`${x}-${y}`} cx={x} cy={y} r={7} className="a" />
+    ))}
+    <rect x={136} y={262} width={150} height={52} className="a" />
+    <path d="M110 364H530M110 358V370M530 358V370" className="c" strokeWidth={1} />
+    <circle cx={330} cy={220} r={5} className="fc" />
+  </>
+);
+
+type Plate = { tone: "dark" | "light"; drawing: ReactNode };
+
+/** Keyed by case-study slug, in the order the work is shown. */
+const PLATES: Record<string, Plate> = {
+  "total-blinds": { tone: "dark", drawing: blinds },
+  skirttique: { tone: "light", drawing: skirt },
+  rj4: { tone: "dark", drawing: bottle },
+  campusshelf: { tone: "light", drawing: shelves },
+  "interior-specifics": { tone: "dark", drawing: room },
+  "rj4-medspa": { tone: "light", drawing: medspa },
+};
+
+const ORDER = Object.keys(PLATES);
+
+/** Puts case studies in display order; any without a plate go last. */
+export function byPlate<T extends { slug: string }>(items: T[]): T[] {
+  const place = (slug: string) => (ORDER.includes(slug) ? ORDER.indexOf(slug) : ORDER.length);
+  return [...items].sort((a, b) => place(a.slug) - place(b.slug));
+}
+
+/** The drawing for one case study. A project without its own gets the field. */
+export function WorkPlate({ slug }: { slug: string }) {
+  const plate = PLATES[slug];
+  if (!plate) return <DecisionField />;
+  return (
+    <Art box={[640, 400]} tone={plate.tone} grid={40}>
+      <g strokeWidth={2}>{plate.drawing}</g>
+    </Art>
+  );
+}

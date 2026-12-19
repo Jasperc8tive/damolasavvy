@@ -757,58 +757,62 @@
     text-underline-offset: 6px;
   }
 
-  .ds-nav-sep {
-    width: 1px;
-    height: 20px;
-    margin-inline: 8px;
-    background: var(--ds-border);
-  }
-
   .ds-mobile-toggle {
     display: none;
   }
 
+  .ds-nav-group {
+    position: relative;
+  }
+
   .ds-menu {
-    border-top: 1px solid var(--ds-border);
-    padding-block: 20px 28px;
-  }
-
-  .ds-menu-grid {
-    display: grid;
-    gap: 8px var(--ds-gutter);
-    grid-template-columns: repeat(var(--ds-columns), minmax(0, 1fr));
-  }
-
-  .ds-menu-intro {
-    grid-column: span 4;
-    display: grid;
-    gap: 8px;
-    align-content: start;
-  }
-
-  .ds-menu-links {
-    grid-column: span 8;
-    list-style: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    z-index: 30;
+    width: 272px;
     margin: 0;
-    padding: 0;
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0 var(--ds-gutter);
+    padding: 8px;
+    list-style: none;
+    background: var(--ds-bg);
+    border: 1px solid var(--ds-border);
+    box-shadow: 0 8px 18px color-mix(in srgb, var(--ds-forest) 10%, transparent);
+  }
+
+  .ds-menu li + li {
+    border-top: 1px solid var(--ds-quiet);
   }
 
   .ds-root .ds-menu a {
     display: flex;
     align-items: center;
     min-height: 44px;
+    padding: 8px 10px;
     color: var(--ds-heading);
-    font-size: 17px;
+    font-size: 15px;
     text-decoration: none;
-    border-bottom: 1px solid color-mix(in srgb, var(--ds-border) 40%, transparent);
   }
 
-  .ds-root .ds-menu a:hover,
+  .ds-root .ds-menu a:hover {
+    background: var(--ds-quiet);
+  }
+
   .ds-root .ds-menu a[aria-current="page"] {
     text-decoration: underline;
+    text-underline-offset: 5px;
+  }
+
+  .ds-nav-action {
+    margin-left: 12px;
+  }
+
+  .ds-context {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding-block: 9px;
+    border-top: 1px solid var(--ds-quiet);
+    font-size: 11px;
   }
 
   /* A standalone text link (a tile's action): 44px tall to tap, still read as a link. */
@@ -1462,17 +1466,773 @@
   }
 }
 
+/* ------------------------------------------------------------- editorial -- */
+/* Homepage, About and Selected Work, after Damola's website source package. */
+@layer components {
+  .ds-root {
+    /* The package's hairline (#b9c5b7), mixed from a token so it also works on dark. */
+    --ds-hairline: color-mix(in srgb, var(--ds-sage) 42%, transparent);
+  }
+
+  .ds-ruled {
+    border-bottom: 1px solid var(--ds-hairline);
+  }
+
+  .ds-hero-title {
+    font-size: clamp(44px, 6.35vw, 92px) !important;
+    line-height: 0.99 !important;
+    letter-spacing: -0.044em !important;
+    text-wrap: wrap;
+  }
+
+  /* These blocks space their own children. */
+  :is(.ds-between, .ds-opening > .grid, .ds-reading.grid, .ds-idea, .ds-idea-foot, .ds-joined > li, .ds-journal-lead) > p {
+    margin-top: 0;
+  }
+
+  .ds-title {
+    font-size: clamp(34px, 4vw, 58px) !important;
+    line-height: 1.04 !important;
+  }
+
+  .ds-hero-title em {
+    color: var(--ds-muted);
+  }
+
+  .ds-hero-title > span {
+    display: block;
+  }
+
+  .ds-eyebrow::before {
+    content: "";
+    display: inline-block;
+    width: 20px;
+    height: 1px;
+    margin-right: 10px;
+    vertical-align: middle;
+    background: var(--ds-brass);
+  }
+
+  .ds-arrow {
+    flex: none;
+    width: 14px;
+    height: 14px;
+  }
+
+  .ds-root a.ds-arrow-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: var(--ds-touch);
+    color: var(--ds-heading);
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .ds-root a.ds-arrow-link:hover {
+    text-decoration: underline;
+    text-underline-offset: 5px;
+  }
+
+  /* Line artwork (components/site/Artwork.tsx). */
+  .ds-art {
+    --art-a: var(--ds-muted);
+    --art-b: var(--ds-sage);
+    --art-bg: var(--ds-bg);
+    display: block;
+    width: 100%;
+    height: auto;
+    fill: none;
+  }
+
+  .ds-art[data-tone="dark"] {
+    --art-a: var(--ds-quiet);
+    --art-bg: var(--ds-forest);
+  }
+
+  .ds-art[data-tone="light"] {
+    --art-a: var(--ds-green);
+    --art-bg: var(--ds-quiet);
+  }
+
+  .ds-art .a {
+    stroke: var(--art-a);
+  }
+  .ds-art .b {
+    stroke: var(--art-b);
+  }
+  .ds-art .c {
+    stroke: var(--ds-brass);
+  }
+  .ds-art .bg {
+    fill: var(--art-bg);
+  }
+  .ds-art .fa {
+    fill: var(--art-a);
+  }
+  .ds-art .fb {
+    fill: var(--ds-sage);
+    fill-opacity: 0.4;
+  }
+  .ds-art .fc {
+    fill: var(--ds-brass);
+  }
+  .ds-art .fe {
+    fill: var(--ds-earth);
+  }
+  .ds-art .grid {
+    stroke: var(--ds-sage);
+    stroke-width: 0.6;
+    opacity: 0.3;
+  }
+  .ds-art .t {
+    fill: var(--art-a);
+    font: 11px var(--ds-mono);
+    letter-spacing: 0.06em;
+  }
+
+  /* Opening: words on one side, a drawn plate on the other. */
+  .ds-opening {
+    display: grid;
+    gap: 40px;
+    align-items: center;
+  }
+
+  .ds-plate {
+    margin: 0;
+  }
+
+  .ds-plate-art {
+    position: relative;
+    background: var(--ds-forest);
+    color: var(--ds-paper);
+  }
+
+  .ds-plate-labels {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 16px 20px 0;
+  }
+
+  .ds-plate-labels + .ds-art {
+    margin-block: -4px;
+  }
+
+  .ds-plate-foot {
+    display: grid;
+    gap: 4px;
+    padding: 0 20px 18px;
+  }
+
+  .ds-plate-foot p:first-child {
+    font-family: var(--ds-display);
+    font-size: clamp(22px, 2vw, 28px);
+    line-height: 1.15;
+  }
+
+  .ds-plate .ds-plate-art .ds-meta {
+    color: var(--ds-quiet);
+    margin: 0;
+    font-size: 11px;
+  }
+
+  .ds-plate figcaption {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 2px 16px;
+    margin-top: 12px;
+  }
+
+  /* Manifesto strip between two rules. */
+  .ds-strip {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px 32px;
+    padding-block: 24px;
+    border-block: 1px solid var(--ds-hairline);
+  }
+
+  .ds-strip p {
+    margin: 0;
+  }
+
+  .ds-strip p:first-child {
+    font-family: var(--ds-display);
+    font-size: clamp(22px, 2.3vw, 32px);
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    color: var(--ds-heading);
+  }
+
+  .ds-split-head {
+    display: grid;
+    gap: 18px;
+    margin-bottom: 36px;
+  }
+
+  .ds-split-head h2 {
+    margin-top: 14px;
+  }
+
+  .ds-split-head > p {
+    max-width: 46ch;
+    color: var(--ds-muted);
+  }
+
+  /* Three joined panels. */
+  .ds-joined {
+    display: grid;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border: 1px solid var(--ds-hairline);
+  }
+
+  .ds-joined > li {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    min-width: 0;
+    padding: clamp(22px, 2.4vw, 32px);
+    background: var(--ds-bg);
+    color: var(--ds-text);
+  }
+
+  .ds-joined h3 {
+    font-size: clamp(38px, 4vw, 54px) !important;
+    line-height: 1 !important;
+  }
+
+  .ds-joined .ds-arrow-link {
+    margin-top: auto;
+  }
+
+  /* Journal: one leading essay, the others beside it. */
+  .ds-journal {
+    display: grid;
+    gap: 24px;
+  }
+
+  .ds-journal-lead {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 14px;
+    min-height: 340px;
+    padding: clamp(22px, 3vw, 40px);
+    overflow: hidden;
+  }
+
+  .ds-journal-lead > .ds-art {
+    position: absolute;
+    top: 50%;
+    right: -40px;
+    width: max(62%, 520px);
+    transform: translateY(-50%);
+    opacity: 0.3;
+  }
+
+  .ds-journal-lead > :not(.ds-art) {
+    position: relative;
+    max-width: 34rem;
+  }
+
+  .ds-journal-lead h3 {
+    font-size: clamp(32px, 3.6vw, 50px) !important;
+    line-height: 1.04 !important;
+  }
+
+  .ds-journal-rest {
+    display: grid;
+    align-content: start;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .ds-journal-rest > li {
+    display: grid;
+    gap: 8px;
+    padding-block: 20px;
+    border-top: 1px solid var(--ds-hairline);
+  }
+
+  /* Framework cards with their diagram. */
+  .ds-idea {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    min-width: 0;
+    height: 100%;
+    padding: clamp(22px, 2.8vw, 36px);
+    background: var(--ds-bg);
+    color: var(--ds-text);
+  }
+
+  .ds-idea--green {
+    --ds-bg: var(--ds-green);
+    background: var(--ds-green);
+  }
+
+  .ds-idea h3 {
+    font-size: clamp(30px, 3.1vw, 43px) !important;
+    line-height: 1.05 !important;
+  }
+
+  .ds-idea-foot {
+    display: grid;
+    gap: 6px;
+    margin-top: auto;
+    padding-top: 14px;
+    border-top: 1px solid var(--ds-hairline);
+  }
+
+  /* Text inside a block that is already light again, on a dark section. */
+  .ds-relight {
+    --ds-text: var(--ds-ink);
+    --ds-heading: var(--ds-forest);
+    --ds-muted: var(--ds-green);
+    --ds-border: var(--ds-sage);
+    --ds-action: var(--ds-forest);
+    --ds-on-action: var(--ds-paper);
+    --ds-focus: var(--ds-forest);
+    color: var(--ds-text);
+  }
+
+  /* Territories: a ruled grid with an icon each. */
+  .ds-territories {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--ds-hairline);
+    border-left: 1px solid var(--ds-hairline);
+  }
+
+  .ds-territories > li {
+    display: grid;
+    align-content: start;
+    gap: 10px;
+    min-width: 0;
+    padding: clamp(20px, 2vw, 28px);
+    border-right: 1px solid var(--ds-hairline);
+    border-bottom: 1px solid var(--ds-hairline);
+  }
+
+  .ds-territories h3 {
+    font-size: clamp(28px, 2.6vw, 36px) !important;
+  }
+
+  .ds-territories p {
+    margin: 0;
+  }
+
+  .ds-art.ds-territory-icon {
+    width: 58px;
+    margin-block: 8px;
+  }
+
+  .ds-cover-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    min-height: 420px;
+    padding: clamp(22px, 2.8vw, 36px);
+    border: 1px solid var(--ds-sage);
+    overflow: hidden;
+  }
+
+  .ds-cover-card > .ds-art {
+    margin-block: auto;
+    opacity: 0.75;
+  }
+
+  .ds-cover-card h3 {
+    font-size: clamp(30px, 3.3vw, 46px) !important;
+    line-height: 1.02 !important;
+  }
+
+  .ds-status-line {
+    padding-left: 14px;
+    border-left: 2px solid var(--ds-brass);
+    font-size: 14px;
+    color: var(--ds-muted);
+  }
+
+  /* Selected Work cards. */
+  .ds-projects {
+    display: grid;
+    gap: 40px var(--ds-gutter);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .ds-project {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 0;
+    height: 100%;
+  }
+
+  .ds-project p {
+    margin: 0;
+  }
+
+  .ds-project-art {
+    margin-bottom: 8px;
+    border: 1px solid var(--ds-hairline);
+  }
+
+  .ds-project h3 {
+    font-size: clamp(26px, 2.4vw, 32px) !important;
+  }
+
+  .ds-project .ds-arrow-link {
+    margin-top: auto;
+  }
+
+  /* Author portrait, or its signature plate until a photograph is approved. */
+  .ds-portrait {
+    margin: 0;
+    padding: 16px 16px 0;
+    background: var(--ds-forest);
+  }
+
+  .ds-portrait > img {
+    width: 100%;
+    aspect-ratio: 5 / 6;
+    object-fit: cover;
+  }
+
+  .ds-portrait-plate {
+    position: relative;
+    display: grid;
+    place-items: center;
+    aspect-ratio: 5 / 6;
+    overflow: hidden;
+    border: 1px solid var(--ds-green);
+    color: var(--ds-paper);
+  }
+
+  .ds-portrait-plate > .ds-art {
+    position: absolute;
+    inset: 0;
+    height: 100%;
+  }
+
+  .ds-portrait-plate > p {
+    position: absolute;
+    left: 20px;
+    bottom: 16px;
+    font: italic 400 clamp(28px, 3vw, 40px) / 1 var(--ds-display);
+    letter-spacing: -0.03em;
+  }
+
+  .ds-portrait figcaption {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 2px 12px;
+    padding-block: 12px;
+    font-size: 11px;
+    color: var(--ds-quiet);
+  }
+
+  /* About. */
+  .ds-index {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 24px;
+    padding-block: 6px;
+    border-block: 1px solid var(--ds-hairline);
+  }
+
+  .ds-root .ds-index a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--ds-touch);
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .ds-root .ds-index a:hover {
+    text-decoration: underline;
+    text-underline-offset: 5px;
+  }
+
+  .ds-quote-card {
+    align-self: start;
+    margin: 0;
+    padding: clamp(24px, 2.6vw, 34px);
+    border-top: 3px solid var(--ds-sage);
+    background: var(--ds-quiet);
+  }
+
+  .ds-quote-card blockquote {
+    margin: 0;
+    font: italic 400 clamp(27px, 2.6vw, 36px) / 1.22 var(--ds-display);
+    letter-spacing: -0.02em;
+    color: var(--ds-forest);
+  }
+
+  .ds-quote-card figcaption {
+    margin-top: 22px;
+    color: var(--ds-green);
+  }
+
+  .ds-columns {
+    display: grid;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--ds-sage);
+  }
+
+  .ds-columns > li {
+    display: grid;
+    align-content: start;
+    gap: 12px;
+    min-width: 0;
+    padding: 24px 0;
+    border-bottom: 1px solid var(--ds-hairline);
+  }
+
+  .ds-columns h3 {
+    font-size: clamp(24px, 2.1vw, 28px) !important;
+  }
+
+  .ds-columns p {
+    margin: 0;
+  }
+
+  .ds-field-frame {
+    padding: clamp(18px, 2vw, 26px);
+    border: 1px solid var(--ds-sage);
+  }
+
+  .ds-field-frame > .ds-art {
+    margin-block: 16px;
+  }
+
+  .ds-field-frame > p:last-child {
+    margin: 0;
+    padding-top: 14px;
+    border-top: 1px solid var(--ds-hairline);
+    font-size: 13px;
+    color: var(--ds-muted);
+  }
+
+  .ds-worklist {
+    display: grid;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--ds-hairline);
+  }
+
+  .ds-worklist > li {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    min-width: 0;
+    padding: 24px 0 12px;
+    border-bottom: 1px solid var(--ds-hairline);
+  }
+
+  .ds-worklist p {
+    margin: 0;
+  }
+
+  .ds-worklist .ds-arrow-link {
+    margin-top: auto;
+  }
+
+  /* Selected Work: counts and the project finder. */
+  .ds-counts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 36px;
+    margin: 32px 0 0;
+    padding-top: 18px;
+    border-top: 1px solid var(--ds-hairline);
+  }
+
+  .ds-counts > div {
+    display: flex;
+    flex-direction: column-reverse;
+  }
+
+  .ds-counts dd {
+    margin: 0;
+    font-family: var(--ds-display);
+    font-size: 34px;
+    line-height: 1.15;
+    color: var(--ds-heading);
+  }
+
+  .ds-counts dt {
+    font-size: 13px;
+    color: var(--ds-muted);
+  }
+
+  .ds-finder {
+    display: grid;
+    gap: 14px;
+    margin-bottom: 24px;
+  }
+
+  .ds-finder-count {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px 16px;
+    min-height: 56px;
+    margin-bottom: 32px;
+    border-block: 1px solid var(--ds-hairline);
+    font-size: 14px;
+  }
+
+  @media (max-width: 1023px) {
+    .ds-art .t {
+      font-size: 17px;
+    }
+
+    .ds-portrait {
+      max-width: 440px;
+    }
+  }
+
+  @media (max-width: 767px) {
+
+    .ds-territories > li {
+      padding: 16px 14px;
+    }
+
+    .ds-territories h3 {
+      font-size: 25px !important;
+    }
+
+    .ds-territories p:not(.ds-meta) {
+      font-size: 15px;
+      line-height: 1.5;
+    }
+  }
+
+  @media (min-width: 640px) {
+    .ds-projects,
+    .ds-worklist,
+    .ds-columns {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .ds-columns,
+    .ds-worklist {
+      column-gap: var(--ds-gutter);
+    }
+
+    .ds-finder {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .ds-finder > :first-child {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (min-width: 768px) {
+    .ds-index {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+    }
+
+    .ds-joined {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .ds-joined > li {
+      min-height: 300px;
+    }
+
+    .ds-split-head {
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+      gap: 48px;
+      align-items: end;
+      margin-bottom: 44px;
+    }
+
+    .ds-split-head > p {
+      justify-self: end;
+      max-width: 420px;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .ds-opening {
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+      gap: 60px;
+    }
+
+    .ds-opening--portrait {
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr);
+      gap: 76px;
+    }
+
+    .ds-opening--author {
+      grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.25fr);
+      gap: 76px;
+    }
+
+    .ds-journal[data-rest="true"] {
+      grid-template-columns: minmax(0, 1.16fr) minmax(0, 0.84fr);
+      gap: 40px;
+    }
+
+    .ds-projects,
+    .ds-territories,
+    .ds-worklist {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .ds-columns {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .ds-columns > li {
+      border-bottom: 0;
+    }
+
+    .ds-columns > li + li {
+      padding-left: 24px;
+      border-left: 1px solid var(--ds-hairline);
+    }
+
+    .ds-finder {
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr);
+    }
+
+    .ds-finder > :first-child {
+      grid-column: auto;
+    }
+  }
+}
+
 /* ----------------------------------------------------- responsive rules -- */
 /* Tablet: 8 columns (tokens). Menu and footer re-span. */
 @media (max-width: 1023px) {
-  .ds-menu-intro {
-    grid-column: span 3;
-  }
-
-  .ds-menu-links {
-    grid-column: span 5;
-  }
-
   .ds-footer-brand {
     grid-column: 1 / -1;
   }
@@ -1521,20 +2281,28 @@
     text-align: left;
   }
 
-  .ds-nav-sep {
+  .ds-nav-button {
     width: 100%;
-    height: 1px;
-    margin: 4px 0;
   }
 
-  .ds-menu-intro,
-  .ds-menu-links {
-    grid-column: 1 / -1;
+  .ds-menu {
+    position: static;
+    width: 100%;
+    padding: 0 0 0 8px;
+    border: 0;
+    border-left: 2px solid var(--ds-border);
+    box-shadow: none;
   }
 
-  .ds-menu-links {
-    grid-template-columns: minmax(0, 1fr);
+  .ds-nav-action {
+    justify-self: start;
+    margin: 8px 0 0;
   }
+
+  .ds-context > :last-child {
+    display: none;
+  }
+
 }
 
 /* Mobile: 4 columns (tokens). */
