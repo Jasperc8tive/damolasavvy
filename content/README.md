@@ -12,6 +12,7 @@ MDX files with validated front-matter (decision D3). Schemas: `lib/content/schem
 | `conversations/` | `/conversations/<slug>/` (Phase 7) | conversation |
 | `frameworks/` | `/research/digital-disconnect/`, `/frameworks/connected-growth/` | framework (all copy is front-matter) |
 | `tools/` | `/tools/<slug>/` (the self-assessment) | tool (all copy is front-matter) |
+| `programme/` | `/research/` (`overview.mdx`) and `/research/<slug>/` (studies) | programme (all copy is front-matter; planned work only, no findings) |
 | `advisory/` | `/advisory/` (Savvy Advisory) | advisory (all copy is front-matter) |
 | `pages/` | standalone pages (Phase 3) | page |
 | `registry/series.json` | the 12 series | — |

@@ -21,7 +21,7 @@ export function liveRoutes(): Set<string> {
   const frameworks = getRenderable("frameworks");
   if (frameworks.length) live.add("/frameworks/");
   for (const e of frameworks) live.add(e.href);
-  for (const type of ["tools", "advisory"] as const) for (const e of getRenderable(type)) live.add(e.href);
+  for (const type of ["tools", "advisory", "programme"] as const) for (const e of getRenderable(type)) live.add(e.href);
   for (const slug of STANDARD_PAGES) if (getRenderableBySlug("pages", slug)) live.add(`/${slug}/`);
   return live;
 }

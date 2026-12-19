@@ -410,6 +410,75 @@ export const advisorySchema = z
   .strict()
   .superRefine(requirePublishedDate);
 
+/* ------------------------------------------------------ research programme */
+
+/** Savvy Research overview (Board 10.20.09). Planned work only; it has no findings field. */
+const overviewSchema = z
+  .object({
+    ...base,
+    kind: z.literal("overview"),
+    heading: text,
+    emphasis: text,
+    note: text,
+    roadmap: z.object({ title: text, lead: text, items: z.array(step).length(4), note: text }).strict(),
+    report: z
+      .object({ title: text, edition: text, cover: text, body: paragraphs, structureTitle: text, structure: text })
+      .strict(),
+    library: z
+      .object({
+        title: text,
+        lead: text,
+        items: z
+          .array(
+            z
+              .object({
+                code: text,
+                name: text,
+                format: text,
+                status: z.enum(["Proposed", "In development"]),
+                text,
+                href: z.string().startsWith("/"),
+              })
+              .strict(),
+          )
+          .min(1),
+      })
+      .strict(),
+    transparency: z.object({ title: text, body: paragraphs, items: z.array(named).min(1) }).strict(),
+  })
+  .strict();
+
+/** A study page (Board 10.20.09). Targets are plans, never counts of what was done. */
+const studySchema = z
+  .object({
+    ...base,
+    kind: z.literal("study"),
+    id: z.string().regex(/^SR-[A-Z0-9-]+$/, "Use a research id such as SR-NDDS-001"),
+    researchStatus: z.enum(keys(RESEARCH_STATUSES)),
+    fullTitle: text,
+    intro: text,
+    facts: z.array(named).min(1),
+    model: z.object({ title: text, note: text }).strict(),
+    method: z.object({ title: text, lead: text, items: z.array(named).length(4) }).strict(),
+    sample: z
+      .object({
+        title: text,
+        lead: text,
+        targets: z.array(z.object({ count: z.number().int().positive(), name: text }).strict()).length(4),
+        note: text,
+      })
+      .strict(),
+    standing: z.object({ title: text, items: paragraphs }).strict(),
+    participation: z
+      .object({ title: text, lead: text, closed: text, roles: z.array(step).length(3), note: text })
+      .strict(),
+  })
+  .strict();
+
+export const programmeSchema = z.discriminatedUnion("kind", [overviewSchema, studySchema]).superRefine(requirePublishedDate);
+
+export type ResearchOverview = z.infer<typeof overviewSchema>;
+export type ResearchStudy = z.infer<typeof studySchema>;
 export type Advisory = z.infer<typeof advisorySchema>;
 export type Assessment = z.infer<typeof toolSchema>;
 export type Theory = z.infer<typeof theorySchema>;

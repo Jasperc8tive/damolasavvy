@@ -23,6 +23,7 @@ import {
   conversationSchema,
   frameworkSchema,
   pageSchema,
+  programmeSchema,
   publicationSchema,
   researchSchema,
   resourceSchema,
@@ -40,6 +41,7 @@ export const CONTENT_TYPES = {
   frameworks: { dir: "frameworks", schema: frameworkSchema, route: "/frameworks" },
   tools: { dir: "tools", schema: toolSchema, route: "/tools" },
   advisory: { dir: "advisory", schema: advisorySchema, route: "" },
+  programme: { dir: "programme", schema: programmeSchema, route: "/research" },
   pages: { dir: "pages", schema: pageSchema, route: "" },
 } as const;
 
@@ -91,6 +93,7 @@ const today = (now?: Date) => (now ?? new Date()).toISOString().slice(0, 10);
 
 function hrefFor(type: ContentType, slug: string): string {
   if (type === "frameworks" && FRAMEWORK_ROUTES[slug]) return FRAMEWORK_ROUTES[slug];
+  if (type === "programme" && slug === "overview") return "/research/";
   const base = CONTENT_TYPES[type].route;
   return `${base}/${slug}/`;
 }

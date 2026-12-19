@@ -19,6 +19,7 @@ import { BreakGlyph, Facts, FrameworkHero } from "./shared";
 
 const two = (n: number) => String(n).padStart(2, "0");
 const FRAMEWORK_HREF = "/frameworks/connected-growth/";
+const STUDY_HREF = "/research/nigerian-digital-disconnect-study/";
 const ASSESSMENT_HREF = "/tools/digital-alignment-self-assessment/";
 
 export function TheoryView({ entry, data }: { entry: Entry<"frameworks">; data: Theory }) {
@@ -292,6 +293,13 @@ export function TheoryView({ entry, data }: { entry: Entry<"frameworks">; data: 
           <div className="mt-10 max-w-[46rem]">
             <Meta>Savvy Research / Proposed study</Meta>
             <p className="mt-3">{system.research}</p>
+            {isLive(STUDY_HREF) ? (
+              <p className="mt-4">
+                <Link href={STUDY_HREF} className="ds-action-link">
+                  Explore the proposed study
+                </Link>
+              </p>
+            ) : null}
           </div>
         </Wrap>
       </Section>

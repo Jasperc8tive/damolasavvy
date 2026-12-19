@@ -27,6 +27,7 @@ This repo is being rebuilt from Damola's portfolio into the **DamolaSavvy** know
 - `components/site/`: blocks for the launch pages. `components/content/`: content templates (publication, case study, standalone page).
 - `components/frameworks/`: the Digital Disconnect Theory and Connected Growth Framework pages. All their copy is front-matter in `content/frameworks/`, behind the same publication gate; schemas enforce the canonical order.
 - `components/advisory/`: the Savvy Advisory enquiry form and suitability reflection. Fields and rules are in `lib/enquiry.ts` (shared with `app/api/enquiry/`), page copy in `content/advisory/`. Never log what a person wrote.
+- `components/research/`: the Savvy Research overview and the proposed study, copy in `content/programme/`. Planned work is described as planned: never add findings, participant details or budgets, and change `researchStatus` only when the real work does.
 - `components/assessment/`: the educational self-assessment. Its rules are in `lib/assessment.ts`, its copy in `content/tools/`. Answers stay in page memory: never store, send or score them.
 - `components/ds/`: typed design-system components (Board 10.20.17).
 - `styles/ds/`: tokens and component styles for the platform.

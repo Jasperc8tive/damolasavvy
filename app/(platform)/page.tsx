@@ -1,8 +1,8 @@
 /**
  * Homepage. Copy: Board 10.20.02 (desktop homepage) and Board 10.20.05
  * ("Start the learning path"). Sections without approved, live content are
- * omitted, not faked: research, selected-work plates and the newsletter
- * arrive with their own pages. Every link goes to a live page (D9).
+ * omitted, not faked: selected-work plates and the newsletter arrive with
+ * their own pages, and research shows only while its page is live. Every link goes to a live page (D9).
  */
 import type { Metadata } from "next";
 import { Button } from "@/components/ds/Button";
@@ -200,6 +200,32 @@ export default function HomePage() {
           </ol>
         </Wrap>
       </Section>
+
+      {live.has("/research/") ? (
+        <Section tone="dark" aria-labelledby="research">
+          <Wrap>
+            <SectionHeading
+              id="research"
+              number={next()}
+              eyebrow="Savvy Research"
+              title="Understanding African business from within."
+              lead="Savvy Research is a research initiative investigating how Nigerian and African businesses understand customers, use digital capabilities and connect strategic decisions."
+              className="!mb-6"
+            />
+            <div className="ds-stack max-w-[46rem]">
+              <p>
+                The proposed Nigerian Digital Disconnect Study will investigate strategic alignment. Original findings
+                have not yet been established.
+              </p>
+              <div className="ds-row">
+                <Button href="/research/" variant="outline">
+                  Explore the research
+                </Button>
+              </div>
+            </div>
+          </Wrap>
+        </Section>
+      ) : null}
 
       <Section tone="quiet" aria-labelledby="author">
         <Wrap>
