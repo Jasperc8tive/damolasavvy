@@ -40,6 +40,10 @@ export function buildSitemap(opts: LoadOptions = {}): MetadataRoute.Sitemap {
   if (frameworks.length) out.push({ url: absoluteUrl("/frameworks/"), priority: 0.8 });
   for (const e of frameworks) out.push({ url: absoluteUrl(e.href), lastModified: e.data.updatedAt ?? e.data.publishedAt, priority: 0.8 });
 
+  for (const e of getPublic("tools", opts)) {
+    out.push({ url: absoluteUrl(e.href), lastModified: e.data.updatedAt ?? e.data.publishedAt, priority: 0.7 });
+  }
+
   const pages = getPublic("pages", opts).filter((e) => (STANDARD_PAGES as readonly string[]).includes(e.slug));
   for (const e of pages) out.push({ url: absoluteUrl(e.href), lastModified: e.data.updatedAt ?? e.data.publishedAt, priority: 0.3 });
   return out;

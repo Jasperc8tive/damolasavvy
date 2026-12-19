@@ -25,6 +25,7 @@ import {
   publicationSchema,
   researchSchema,
   resourceSchema,
+  toolSchema,
 } from "./schemas";
 import { SERIES, seriesById, type SeriesEntry } from "@/lib/ds/taxonomy";
 
@@ -36,6 +37,7 @@ export const CONTENT_TYPES = {
   resources: { dir: "resources", schema: resourceSchema, route: "/resources" },
   conversations: { dir: "conversations", schema: conversationSchema, route: "/conversations" },
   frameworks: { dir: "frameworks", schema: frameworkSchema, route: "/frameworks" },
+  tools: { dir: "tools", schema: toolSchema, route: "/tools" },
   pages: { dir: "pages", schema: pageSchema, route: "" },
 } as const;
 

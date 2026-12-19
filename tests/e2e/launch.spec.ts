@@ -11,6 +11,8 @@ import { expectValidJsonLd } from "../helpers/seo";
 const LAUNCH_PAGES = ["/", "/about/", "/start-here/", "/contact/", "/work/"];
 /** Layout and accessibility of these three: tests/e2e-fixtures/frameworks.spec.ts. */
 const FRAMEWORK_PAGES = ["/frameworks/", "/frameworks/connected-growth/", "/research/digital-disconnect/"];
+/** Full journey: tests/e2e-fixtures/assessment.spec.ts. */
+const TOOL_PAGES = ["/tools/digital-alignment-self-assessment/"];
 
 async function internalLinks(page: Page): Promise<string[]> {
   const hrefs = await page.locator("a[href]").evaluateAll((as) => as.map((a) => (a as HTMLAnchorElement).href));
@@ -26,7 +28,7 @@ async function internalLinks(page: Page): Promise<string[]> {
 }
 
 test.describe("launch pages", () => {
-  for (const p of [...LAUNCH_PAGES, ...FRAMEWORK_PAGES]) {
+  for (const p of [...LAUNCH_PAGES, ...FRAMEWORK_PAGES, ...TOOL_PAGES]) {
     test(`${p} renders with one h1 and valid structured data`, async ({ page }) => {
       const res = await page.goto(p);
       expect(res?.status()).toBe(200);
@@ -49,7 +51,7 @@ test.describe("launch pages", () => {
     }
     const work = [...["rj4", "campusshelf", "rj4-medspa", "interior-specifics", "skirttique", "total-blinds"].map((s) => `/work/${s}/`)];
     const policies = ["/privacy/", "/terms/", "/editorial-policy/"];
-    expect([...seen].sort()).toEqual([...LAUNCH_PAGES, ...FRAMEWORK_PAGES, ...work, ...policies].sort());
+    expect([...seen].sort()).toEqual([...LAUNCH_PAGES, ...FRAMEWORK_PAGES, ...TOOL_PAGES, ...work, ...policies].sort());
   });
 
   test("navigation offers only live destinations", async ({ page }) => {
@@ -61,6 +63,7 @@ test.describe("launch pages", () => {
     }
     await header.getByRole("button", { name: "Apply" }).click();
     await expect(header.getByRole("link", { name: "Selected Work" })).toBeVisible();
+    await expect(header.getByRole("link", { name: "Self-assessment" })).toBeVisible();
     for (const missing of ["Research", "Newsletter", "Search", "Perspectives", "Advisory"]) {
       await expect(page.getByRole("link", { name: missing, exact: true })).toHaveCount(0);
     }

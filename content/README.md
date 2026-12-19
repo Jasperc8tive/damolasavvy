@@ -11,6 +11,7 @@ MDX files with validated front-matter (decision D3). Schemas: `lib/content/schem
 | `resources/` | `/resources/<slug>/` (Phase 5) | resource |
 | `conversations/` | `/conversations/<slug>/` (Phase 7) | conversation |
 | `frameworks/` | `/research/digital-disconnect/`, `/frameworks/connected-growth/` | framework (all copy is front-matter) |
+| `tools/` | `/tools/<slug>/` (the self-assessment) | tool (all copy is front-matter) |
 | `pages/` | standalone pages (Phase 3) | page |
 | `registry/series.json` | the 12 series | — |
 
@@ -25,4 +26,4 @@ MDX files with validated front-matter (decision D3). Schemas: `lib/content/schem
 - `perspectives/draft-gate-check.mdx` is a test entry. Leave it in draft.
 
 ## Pending policy text
-`content/pending/` holds approved policy wording for features that are not live yet (Advisory form, newsletter, self-assessment). The site never loads it. Move each part into its page when the feature launches.
+`content/pending/` holds approved policy wording for features that are not live yet (Advisory form, newsletter). The site never loads it. Move each part into its page when the feature launches.

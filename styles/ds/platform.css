@@ -972,6 +972,101 @@
     border-left: 3px solid var(--ds-brass);
   }
 
+  /* Self-assessment (Board 10.20.12). */
+  .ds-choices {
+    display: grid;
+    gap: 8px;
+  }
+
+  .ds-choice {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 48px;
+    padding: 10px 14px;
+    border: 1px solid var(--ds-border);
+    border-radius: var(--ds-radius);
+    cursor: pointer;
+  }
+
+  .ds-choice input {
+    accent-color: var(--ds-forest);
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+  }
+
+  .ds-choice:hover {
+    border-color: var(--ds-heading);
+  }
+
+  .ds-choice:has(input:checked) {
+    background: var(--ds-quiet);
+    border-color: var(--ds-heading);
+    box-shadow: inset 3px 0 0 var(--ds-heading);
+  }
+
+  .ds-choice:has(input:focus-visible) {
+    outline: 3px solid var(--ds-focus);
+    outline-offset: 2px;
+  }
+
+  .ds-step {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    min-height: 44px;
+    padding: 8px 10px;
+    text-align: left;
+    font-size: 14px;
+    line-height: 1.35;
+    color: var(--ds-text);
+    background: transparent;
+    border: 0;
+    border-bottom: 1px solid var(--ds-border);
+  }
+
+  .ds-step[aria-current="step"] {
+    background: var(--ds-quiet);
+    font-weight: 700;
+  }
+
+  .ds-step:hover:not(:disabled) {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  .ds-step:disabled {
+    opacity: 0.6;
+    cursor: default;
+  }
+
+  .ds-profile-row {
+    display: grid;
+    gap: 8px;
+    padding: 16px 0;
+    border-top: 1px solid var(--ds-border);
+  }
+
+  .ds-profile-row:last-child {
+    border-bottom: 1px solid var(--ds-border);
+  }
+
+  @media (min-width: 640px) {
+    .ds-choices {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 900px) {
+    .ds-profile-row {
+      grid-template-columns: minmax(0, 4fr) minmax(0, 3fr) minmax(0, 3fr) minmax(0, 3fr);
+      align-items: center;
+      gap: 16px;
+    }
+  }
+
   /* Framework pages (Boards 10.20.10 and 10.20.11).
      Explorer: one ordered list. Each item holds its button and its panel, so
      the panel opens directly below its button on small screens; wider screens

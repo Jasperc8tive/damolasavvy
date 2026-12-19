@@ -19,6 +19,7 @@ import { BreakGlyph, Facts, FrameworkHero } from "./shared";
 
 const two = (n: number) => String(n).padStart(2, "0");
 const FRAMEWORK_HREF = "/frameworks/connected-growth/";
+const ASSESSMENT_HREF = "/tools/digital-alignment-self-assessment/";
 
 export function TheoryView({ entry, data }: { entry: Entry<"frameworks">; data: Theory }) {
   const next = numberer();
@@ -198,6 +199,13 @@ export function TheoryView({ entry, data }: { entry: Entry<"frameworks">; data: 
                   <p key={p}>{p}</p>
                 ))}
                 <p className="font-bold">{index.caution}</p>
+                {isLive(ASSESSMENT_HREF) ? (
+                  <p>
+                    <Link href={ASSESSMENT_HREF} className="ds-action-link">
+                      Open the educational self-assessment
+                    </Link>
+                  </p>
+                ) : null}
                 <Accordion summary={index.notesTitle}>
                   <p>{index.notes}</p>
                 </Accordion>
