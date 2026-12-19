@@ -102,6 +102,20 @@ test.describe("launch pages: accessibility and layout", () => {
     });
   }
 
+  test("360px: tables stay inside the text column and scroll in their own box", async ({ page }) => {
+    await page.setViewportSize({ width: 360, height: 900 });
+    await page.goto("/privacy/");
+    const boxes = page.locator("main .ds-table-scroll");
+    await expect(boxes).toHaveCount(1);
+    const fit = await boxes.first().evaluate((el) => {
+      const box = el.getBoundingClientRect();
+      const column = el.parentElement!.getBoundingClientRect();
+      return { overColumn: Math.round(box.right - column.right), focusable: (el as HTMLElement).tabIndex === 0 };
+    });
+    expect(fit.overColumn).toBeLessThanOrEqual(0);
+    expect(fit.focusable).toBe(true);
+  });
+
   test("keyboard: skip link, then the first action on the homepage", async ({ page }) => {
     await page.goto("/");
     await page.keyboard.press("Tab");

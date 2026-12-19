@@ -21,6 +21,14 @@ const components = {
       {children}
     </h2>
   ),
+  // Tables keep the page from scrolling sideways on narrow phones: a table
+  // wider than the text column scrolls inside its own box. The box is
+  // focusable so keyboard users can scroll it too.
+  table: (props: ComponentProps<"table">) => (
+    <div className="ds-table-scroll" role="region" aria-label="Table" tabIndex={0}>
+      <table {...props} />
+    </div>
+  ),
   a: (props: ComponentProps<"a">) => {
     const external = typeof props.href === "string" && /^https?:\/\//.test(props.href);
     return <a {...props} {...(external ? { rel: "noopener noreferrer" } : {})} />;
