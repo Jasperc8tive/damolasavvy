@@ -1,0 +1,156 @@
+/**
+ * Apply. Layout and copy: Damola's website source package (Board 10.20.05).
+ * Selected work shows approved case studies only.
+ */
+import type { Metadata } from "next";
+import { Button } from "@/components/ds/Button";
+import { Section, Wrap } from "@/components/ds/Layout";
+import { Meta } from "@/components/ds/Text";
+import { WorkPlate, byPlate } from "@/components/site/Artwork";
+import { numberer } from "@/components/site/Blocks";
+import { Arrow, ArrowLink, SplitHeading } from "@/components/site/Editorial";
+import { ContinueExploring, HubCard, HubOpening } from "@/components/site/Hub";
+import { getRenderable, getRenderableBySlug } from "@/lib/content/loader";
+import { liveRoutes } from "@/lib/ds/live";
+import { pageMetadata } from "@/lib/seo/metadata";
+
+const LEAD =
+  "Translate customer understanding into practical business decisions. Explore educational tools, strategic demonstrations and opportunities for professional collaboration.";
+
+export const metadata: Metadata = pageMetadata({ title: "Apply", description: LEAD, path: "/apply/" });
+
+export default function ApplyPage() {
+  const live = liveRoutes();
+  const [tool] = getRenderable("tools");
+  const method = getRenderableBySlug("frameworks", "connected-growth");
+  const work = byPlate(getRenderable("work")).slice(0, 3);
+  const next = numberer();
+
+  return (
+    <>
+      <HubOpening id="apply" title="Build with" emphasis="intention." lead={LEAD}>
+        {tool && method ? (
+          <Button href="#tools">
+            Explore practical tools <Arrow to="down" />
+          </Button>
+        ) : null}
+        {work.length ? (
+          <Button href="/work/" variant="outline">
+            View selected work
+          </Button>
+        ) : null}
+      </HubOpening>
+
+      {tool && method ? (
+        <Section aria-labelledby="tools" className="ds-ruled">
+          <Wrap>
+            <SplitHeading
+              id="tools"
+              eyebrow={`${next()} / Practical resources`}
+              title="Start with a better question."
+              lead="Educational resources to help you investigate your business before choosing a solution."
+            />
+            <ul className="ds-thirds m-0 list-none p-0">
+              <li>
+                <HubCard
+                  motif="gap"
+                  meta="Self-assessment"
+                  title={tool.data.title}
+                  href={tool.href}
+                  action="Open the self-assessment"
+                >
+                  Reflect on the connections between eight strategic business interfaces.
+                </HubCard>
+              </li>
+              <li>
+                <HubCard
+                  motif="overlap"
+                  meta="Worksheet"
+                  title="Customer Intelligence Canvas"
+                  href={`${method.href}#tools`}
+                  action="Go to the worksheets"
+                >
+                  Organise what you know, what you assume and what you still need to investigate.
+                </HubCard>
+              </li>
+              <li>
+                <HubCard
+                  motif="loop"
+                  meta="Worksheet"
+                  title="Customer Question–Content Matrix"
+                  href={`${method.href}#tools`}
+                  action="Go to the worksheets"
+                >
+                  Connect recurring customer questions to useful content and website information.
+                </HubCard>
+              </li>
+            </ul>
+          </Wrap>
+        </Section>
+      ) : null}
+
+      {work.length ? (
+        <Section aria-labelledby="work" className="ds-ruled">
+          <Wrap>
+            <SplitHeading
+              id="work"
+              eyebrow={`${next()} / Selected work`}
+              title="Professional thinking in context."
+              lead="Selected projects across industries, framed around customer understanding, communication and digital experiences."
+            />
+            <ul className="ds-rows">
+              {work.map((e) => (
+                <li key={e.slug}>
+                  <WorkPlate slug={e.slug} />
+                  <div>
+                    <Meta>{e.data.industry}</Meta>
+                    <h3>{e.data.title}</h3>
+                    <p>{e.data.role}</p>
+                    <ArrowLink href={e.href} about={e.data.title}>
+                      Explore project
+                    </ArrowLink>
+                  </div>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-6">
+              <ArrowLink href="/work/">View all selected work</ArrowLink>
+            </p>
+          </Wrap>
+        </Section>
+      ) : null}
+
+      {live.has("/advisory/") ? (
+        <Section aria-labelledby="advisory" className="ds-ruled">
+          <Wrap>
+            <SplitHeading
+              id="advisory"
+              eyebrow={`${next()} / Strategic Advisory`}
+              title="Let’s investigate what your business needs."
+              lead="Begin with the commercial challenge, not a predetermined digital solution."
+            />
+            <article className="ds-band ds-dark">
+              <Meta>Customer intelligence / Connected growth</Meta>
+              <h3>Make the next decision a more informed one.</h3>
+              <p>
+                Customer research, positioning, search strategy, content and website architecture, connected where
+                appropriate.
+              </p>
+              <ArrowLink href="/advisory/">Explore Savvy Advisory</ArrowLink>
+            </article>
+          </Wrap>
+        </Section>
+      ) : null}
+
+      <ContinueExploring
+        eyebrow={`${next()} / Continue exploring`}
+        title="Keep learning as you build."
+        lead="Practical application should lead to further investigation."
+        items={[
+          ["learn", "Return to the structured methodology."],
+          ["think", "Explore new perspectives and research."],
+        ]}
+      />
+    </>
+  );
+}

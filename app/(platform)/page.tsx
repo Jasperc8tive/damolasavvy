@@ -125,23 +125,19 @@ export default function HomePage() {
               <Meta>{lead ? "Perspectives" : "Frameworks and research"}</Meta>
               <h3>Think.</h3>
               <p>Reconsider familiar assumptions about people, brands and business growth.</p>
-              {lead ? (
-                <ArrowLink href="/perspectives/">Explore perspectives</ArrowLink>
-              ) : href("/frameworks/") ? (
-                <ArrowLink href="/frameworks/">Explore the frameworks</ArrowLink>
-              ) : null}
+              <ArrowLink href="/think/">Explore Think</ArrowLink>
             </li>
             <li className="ds-quiet">
               <Meta>Knowledge</Meta>
               <h3>Learn.</h3>
               <p>Understand the principles and frameworks behind connected business thinking.</p>
-              <ArrowLink href="/start-here/">Start the learning path</ArrowLink>
+              <ArrowLink href="/learn/">Explore Learn</ArrowLink>
             </li>
             <li>
               <Meta>Application</Meta>
               <h3>Apply.</h3>
               <p>Translate understanding into better business decisions through practical examples.</p>
-              {href("/work/") ? <ArrowLink href="/work/">Explore selected work</ArrowLink> : null}
+              <ArrowLink href="/apply/">Explore Apply</ArrowLink>
             </li>
           </ul>
         </Wrap>

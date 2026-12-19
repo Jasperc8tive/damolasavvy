@@ -10,7 +10,7 @@ export type NavLink = { label: string; href: string };
 export type NavGroup = {
   id: "think" | "learn" | "apply";
   label: string;
-  /** Hub page for the pathway (later phase). */
+  /** Hub page for the pathway. */
   href: string;
   links: NavLink[];
 };

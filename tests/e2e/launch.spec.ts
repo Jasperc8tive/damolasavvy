@@ -8,7 +8,7 @@ import { expectValidJsonLd } from "../helpers/seo";
  * unfinished pages (D9), keyboard and mobile critical paths, accessibility,
  * the platform 404, and the old portfolio anchors.
  */
-const LAUNCH_PAGES = ["/", "/about/", "/start-here/", "/contact/", "/work/", "/advisory/"];
+const LAUNCH_PAGES = ["/", "/think/", "/learn/", "/apply/", "/search/", "/about/", "/start-here/", "/contact/", "/work/", "/advisory/"];
 /** Layout and accessibility of these three: tests/e2e-fixtures/frameworks.spec.ts. */
 const FRAMEWORK_PAGES = ["/frameworks/", "/frameworks/connected-growth/", "/research/digital-disconnect/"];
 /** Layout and accessibility: tests/e2e-fixtures/research.spec.ts. */
@@ -67,7 +67,7 @@ test.describe("launch pages", () => {
     await expect(header.getByRole("link", { name: "Selected Work" })).toBeVisible();
     await expect(header.getByRole("link", { name: "Self-assessment" })).toBeVisible();
     await expect(header.getByRole("link", { name: "Advisory" })).toBeVisible();
-    for (const missing of ["Newsletter", "Search", "Perspectives"]) {
+    for (const missing of ["Newsletter", "Knowledge Library", "Perspectives", "Conversations", "Resources"]) {
       await expect(page.getByRole("link", { name: missing, exact: true })).toHaveCount(0);
     }
     await header.getByRole("button", { name: "Think" }).click();
@@ -123,6 +123,44 @@ test.describe("launch pages", () => {
         await expect(page.locator(href), `${path}${href}`).toHaveCount(1);
       }
     }
+  });
+
+  test("Think, Learn and Apply link only to live pages and mention no unpublished essay", async ({ page, request }) => {
+    test.setTimeout(60_000);
+    for (const path of ["/think/", "/learn/", "/apply/"]) {
+      await page.goto(path);
+      await expect(page.getByRole("navigation", { name: "Pathways" }).locator('[aria-current="page"]')).toHaveCount(1);
+      await expect(page.locator("main")).not.toContainText(/growth begins with understanding|planned|preview|prototype/i);
+      const hrefs = await page.locator("main a").evaluateAll((all) => [...new Set(all.map((a) => a.getAttribute("href")!))]);
+      for (const href of hrefs) {
+        const [to, id] = href.split("#");
+        const res = await request.get(to || path);
+        expect(res.status(), `${path} → ${href}`).toBe(200);
+        if (id) expect(await res.text(), `${path} → ${href}`).toContain(`id="${id}"`);
+      }
+    }
+  });
+
+  test("search finds pages by title, by words deep in the page and by type", async ({ page }) => {
+    await page.goto("/search/");
+    const results = page.locator(".ds-results > li");
+    const all = await results.count();
+    expect(all).toBeGreaterThan(25);
+    await expect(page.getByRole("status")).toHaveText(`${all} of ${all} entries`);
+    await expect(page.locator("main")).not.toContainText("Growth begins with understanding people");
+
+    const box = page.getByLabel("Search the website");
+    await box.fill("skirttique");
+    await expect(results).toHaveCount(1);
+    await expect(results.getByRole("link")).toHaveAttribute("href", "/work/skirttique/");
+    // "Semi-structured interviews" appears only inside the study.
+    await box.fill("interviews");
+    await expect(results.getByRole("link", { name: "The Nigerian Digital Disconnect Study" })).toBeVisible();
+    await box.fill("zzzz");
+    await expect(page.getByText("Nothing matches yet.")).toBeVisible();
+    await page.getByRole("button", { name: "Reset" }).click();
+    await page.getByLabel("Content type").selectOption("Worksheet");
+    await expect(results).toHaveCount(9);
   });
 
   test("the author portrait is a signature plate until a photograph is approved", async ({ page }) => {
