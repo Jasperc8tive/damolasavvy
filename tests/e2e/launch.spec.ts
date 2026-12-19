@@ -1,4 +1,4 @@
-import AxeBuilder from "@axe-core/playwright";
+import { axe } from "../helpers/axe";
 import { expect, test, type Page } from "@playwright/test";
 import { expectValidJsonLd } from "../helpers/seo";
 
@@ -105,7 +105,23 @@ test.describe("launch pages", () => {
       await page.goto(`/about/#${id}`);
       await expect
         .poll(() => page.locator(`#${id}`).evaluate((el) => Math.abs(el.getBoundingClientRect().top - 24)))
-        .toBeLessThanOrEqual(8);
+        .toBeLessThanOrEqual(40); // one line of text: fonts can arrive after the jump
+    }
+  });
+
+  test("the section links under each long opening lead to a section on that page", async ({ page }) => {
+    for (const path of [
+      "/research/",
+      "/research/nigerian-digital-disconnect-study/",
+      "/research/digital-disconnect/",
+      "/frameworks/connected-growth/",
+    ]) {
+      await page.goto(path);
+      const links = page.getByRole("navigation", { name: "On this page" }).getByRole("link");
+      await expect(links).toHaveCount(5);
+      for (const href of await links.evaluateAll((all) => all.map((a) => a.getAttribute("href")!))) {
+        await expect(page.locator(href), `${path}${href}`).toHaveCount(1);
+      }
     }
   });
 
@@ -147,7 +163,7 @@ test.describe("launch pages: accessibility and layout", () => {
       await page.setViewportSize({ width, height: 900 });
       for (const p of [...LAUNCH_PAGES, "/work/rj4/", "/work/total-blinds/", "/privacy/", "/no-such-page/"]) {
         await page.goto(p);
-        const results = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"]).analyze();
+        const results = await (await axe(page)).withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"]).analyze();
         const serious = results.violations.filter((v) => v.impact === "serious" || v.impact === "critical");
         expect(serious.map((v) => `${p}: ${v.id}`)).toEqual([]);
         const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);

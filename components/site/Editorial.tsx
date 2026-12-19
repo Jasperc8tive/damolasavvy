@@ -38,6 +38,19 @@ export function Eyebrow({ children, className }: { children: ReactNode; classNam
   return <p className={cn("ds-meta ds-eyebrow", className)}>{children}</p>;
 }
 
+/** Links to the sections of a long page, under its opening. */
+export function SectionIndex({ items, className }: { items: [id: string, label: string][]; className?: string }) {
+  return (
+    <nav className={cn("ds-index", className)} aria-label="On this page">
+      {items.map(([id, label]) => (
+        <a key={id} href={`#${id}`}>
+          {label}
+        </a>
+      ))}
+    </nav>
+  );
+}
+
 /** Section heading on the left, its introduction on the right. */
 export function SplitHeading({
   id,

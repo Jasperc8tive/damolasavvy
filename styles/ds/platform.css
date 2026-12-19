@@ -1295,6 +1295,7 @@
   }
 
   .ds-report-cover {
+    box-shadow: 14px 14px 0 var(--ds-sage);
     display: grid;
     gap: 20px;
     padding: clamp(22px, 3vw, 34px);
@@ -2066,6 +2067,88 @@
 
   .ds-worklist .ds-arrow-link {
     margin-top: auto;
+  }
+
+  /* Research, frameworks and Advisory. */
+  .ds-masthead {
+    margin: 0 0 20px;
+    font-family: var(--ds-display);
+    font-size: clamp(50px, 8vw, 112px);
+    line-height: 1;
+    letter-spacing: -0.05em;
+    color: var(--ds-heading);
+  }
+
+  .ds-masthead em {
+    color: var(--ds-muted);
+  }
+
+  .ds-interfaces {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .ds-interfaces > li {
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr) 7px;
+    align-items: center;
+    padding-block: 11px;
+    border-top: 1px solid var(--ds-border);
+  }
+
+  .ds-interfaces > li::after {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--ds-heading);
+  }
+
+  .ds-fact-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 24px;
+    margin-bottom: 0;
+  }
+
+  .ds-fact-grid > div {
+    padding-block: 14px;
+    border-top: 1px solid var(--ds-hairline);
+  }
+
+  .ds-fact-grid dd {
+    margin: 4px 0 0;
+    font-weight: 700;
+  }
+
+  .ds-thumb {
+    display: grid;
+    align-content: space-between;
+    gap: 8px;
+    width: 100%;
+    max-width: 150px;
+    padding: 12px;
+  }
+
+  .ds-thumb .ds-meta {
+    font-size: 10px;
+  }
+
+  .ds-art.ds-tool-glyph {
+    width: 150px;
+    margin-block: 6px 2px;
+  }
+
+  .ds-connected {
+    background-image:
+      linear-gradient(color-mix(in srgb, var(--ds-sage) 22%, transparent) 1px, transparent 1px),
+      linear-gradient(90deg, color-mix(in srgb, var(--ds-sage) 22%, transparent) 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+
+  .ds-connected li {
+    background: var(--ds-green);
   }
 
   /* Selected Work: counts and the project finder. */

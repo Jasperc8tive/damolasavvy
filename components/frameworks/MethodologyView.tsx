@@ -3,11 +3,12 @@
  * content/frameworks/connected-growth.mdx; only interface labels live here.
  * Always labelled as a proposed methodology: no claim of efficacy (knowledge/04).
  */
-import Link from "next/link";
 import { Button } from "@/components/ds/Button";
 import { Section, Wrap } from "@/components/ds/Layout";
 import { Alert, Meta, Note } from "@/components/ds/Text";
+import { ToolGlyph } from "@/components/site/Artwork";
 import { SectionHeading, numberer } from "@/components/site/Blocks";
+import { Arrow, ArrowLink } from "@/components/site/Editorial";
 import type { Entry } from "@/lib/content/loader";
 import type { Methodology } from "@/lib/content/schemas";
 import { isLive } from "@/lib/ds/live";
@@ -50,17 +51,27 @@ export function MethodologyView({ entry, data }: { entry: Entry<"frameworks">; d
     <WorksheetProvider tools={tools.items}>
       <FrameworkHero
         entry={entry}
-        motif="field"
-        figure="CGF / System 01"
+        state="restored"
+        callout="RESTORED CONNECTION"
+        labels={["CGF / System 01", "Understand / Connect / Build"]}
+        sections={[
+          ["layers", "Six layers"],
+          ["operations", "Operations"],
+          ["tools", "Tools"],
+          ["application", "Application"],
+          ["learning", "Learning"],
+        ]}
         caption="Fig. 01: The Reconstructed Connection. Conceptual illustration."
       >
-        <Button href="#layers">Explore the methodology</Button>
+        <Button href="#layers">
+          Explore the methodology <Arrow to="down" />
+        </Button>
         <Button href="#application" variant="outline">
           See an application
         </Button>
       </FrameworkHero>
 
-      <Section tone="quiet" aria-labelledby="idea">
+      <Section aria-labelledby="idea" className="ds-ruled">
         <Wrap>
           <div className="grid gap-12 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
             <div>
@@ -94,7 +105,13 @@ export function MethodologyView({ entry, data }: { entry: Entry<"frameworks">; d
 
       <Section aria-labelledby="layers">
         <Wrap>
-          <SectionHeading id="layers" number={next()} eyebrow="Six connected layers" title={layers.title} lead={layers.lead} />
+          <SectionHeading
+            id="layers"
+            number={next()}
+            eyebrow="Six connected layers"
+            title={layers.title}
+            lead={layers.lead}
+          />
           <Explorer
             layout="strip"
             items={layers.items.map((l, i) => ({
@@ -170,7 +187,13 @@ export function MethodologyView({ entry, data }: { entry: Entry<"frameworks">; d
 
       <Section aria-labelledby="tools">
         <Wrap>
-          <SectionHeading id="tools" number={next()} eyebrow="Practical strategic tools" title={tools.title} lead={tools.lead} />
+          <SectionHeading
+            id="tools"
+            number={next()}
+            eyebrow="Practical strategic tools"
+            title={tools.title}
+            lead={tools.lead}
+          />
           <ol className="ds-cells" data-cols="3">
             {tools.items.map((t, i) => (
               <li key={t.name} className="!content-between">
@@ -178,6 +201,7 @@ export function MethodologyView({ entry, data }: { entry: Entry<"frameworks">; d
                   <Meta>
                     CGF-T{two(i + 1)} / {t.operation}
                   </Meta>
+                  <ToolGlyph index={i} />
                   <h3 className="!text-[26px]">{t.name}</h3>
                   <ul className="m-0 grid list-none gap-1 p-0">
                     {t.fields.map((f) => (
@@ -231,7 +255,7 @@ export function MethodologyView({ entry, data }: { entry: Entry<"frameworks">; d
         </Wrap>
       </Section>
 
-      <Section aria-labelledby="learning">
+      <Section aria-labelledby="learning" className="ds-ruled">
         <Wrap>
           <SectionHeading
             id="learning"
@@ -259,7 +283,7 @@ export function MethodologyView({ entry, data }: { entry: Entry<"frameworks">; d
         </Wrap>
       </Section>
 
-      <Section tone="dark" aria-labelledby="system">
+      <Section aria-labelledby="system">
         <Wrap>
           <SectionHeading
             id="system"
@@ -270,7 +294,7 @@ export function MethodologyView({ entry, data }: { entry: Entry<"frameworks">; d
           />
           <ol className="ds-cells" data-cols="5">
             {system.items.map((s, i) => (
-              <li key={s.step}>
+              <li key={s.step} className={s.step === "Intervene" ? "ds-dark" : "ds-quiet"}>
                 <Meta>{two(i + 1)}</Meta>
                 <h3 className="!text-[26px]">{s.step}.</h3>
                 <p>
@@ -278,17 +302,15 @@ export function MethodologyView({ entry, data }: { entry: Entry<"frameworks">; d
                 </p>
                 {s.step === "Explain" && isLive(THEORY_HREF) ? (
                   <p>
-                    <Link href={THEORY_HREF} className="ds-action-link">
-                      Explore the theory
-                    </Link>
+                    <ArrowLink href={THEORY_HREF}>Explore the theory</ArrowLink>
                   </p>
                 ) : null}
               </li>
             ))}
           </ol>
-          <div className="mt-10 max-w-[46rem]">
+          <div className="ds-alert mt-8">
             <Meta>Research and intellectual integrity</Meta>
-            <p className="mt-3">{system.integrity}</p>
+            <p className="mt-3 max-w-[60rem]">{system.integrity}</p>
           </div>
         </Wrap>
       </Section>

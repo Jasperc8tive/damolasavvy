@@ -19,6 +19,7 @@ import { Section, Wrap } from "@/components/ds/Layout";
 import { Alert, Lead, Meta, Note } from "@/components/ds/Text";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { SectionHeading, numberer } from "@/components/site/Blocks";
+import { Arrow, Eyebrow } from "@/components/site/Editorial";
 import { SITE } from "@/lib/constants";
 import { getRenderableBySlug } from "@/lib/content/loader";
 import { isLive } from "@/lib/ds/live";
@@ -51,7 +52,7 @@ export default function AdvisoryPage() {
   return (
     <>
       {entry.isPublic ? <JsonLd data={breadcrumbLd(trail)} /> : null}
-      <Section aria-labelledby="advisory-title">
+      <Section aria-labelledby="advisory-title" className="ds-ruled !pt-8">
         <Wrap>
           <Breadcrumbs trail={trail} />
           {!entry.isPublic ? (
@@ -59,15 +60,17 @@ export default function AdvisoryPage() {
               Status: {PUBLICATION_STATUSES[data.status]}. This page is visible only on a local development server.
             </Alert>
           ) : null}
-          <div className="grid items-center gap-12 lg:grid-cols-2">
+          <div className="ds-opening">
             <div>
-              <Meta>Savvy Advisory / Professional practice</Meta>
-              <h1 id="advisory-title" className="mt-4">
+              <Eyebrow>Savvy Advisory / Professional practice</Eyebrow>
+              <h1 id="advisory-title" className="ds-hero-title mt-6">
                 {hero.heading} <em>{hero.emphasis}</em>
               </h1>
               <Lead className="mt-6">{data.description}</Lead>
               <div className="ds-row mt-8">
-                <Button href="#enquiry">Discuss your business</Button>
+                <Button href="#enquiry">
+                  Discuss your business <Arrow to="down" />
+                </Button>
                 <Button href="#fit" variant="outline">
                   Explore suitability
                 </Button>
@@ -88,7 +91,7 @@ export default function AdvisoryPage() {
         </Wrap>
       </Section>
 
-      <Section tone="quiet" aria-labelledby="pathways">
+      <Section aria-labelledby="pathways">
         <Wrap>
           <SectionHeading id="pathways" number={next()} eyebrow="Engagement architecture" title={pathways.title} lead={pathways.lead} />
           <Steps items={pathways.items} columns="3" />
@@ -120,7 +123,7 @@ export default function AdvisoryPage() {
         </Wrap>
       </Section>
 
-      <Section aria-labelledby="enquiry" className="border-t border-[var(--ds-border)]">
+      <Section aria-labelledby="enquiry" className="border-t border-[var(--ds-hairline)]">
         <Wrap>
           <div className="grid items-start gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
             <div>

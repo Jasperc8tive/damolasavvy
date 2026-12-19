@@ -31,7 +31,13 @@ function Art({
   const id = useId();
   const [w, h] = box;
   return (
-    <svg viewBox={`0 0 ${w} ${h}`} className={cn("ds-art", className)} data-tone={tone} aria-hidden="true" focusable="false">
+    <svg
+      viewBox={`0 0 ${w} ${h}`}
+      className={cn("ds-art", className)}
+      data-tone={tone}
+      aria-hidden="true"
+      focusable="false"
+    >
       {tone ? <rect width={w} height={h} className="bg" /> : null}
       {grid ? (
         <>
@@ -89,7 +95,15 @@ export function AuthorField() {
   return (
     <Art box={[500, 600]} tone="dark" grid={40}>
       {range(9).map((i) => (
-        <circle key={i} cx={250} cy={255} r={36 + i * 27} className={i % 4 ? "b" : "a"} strokeWidth={i % 4 ? 0.75 : 1.1} opacity={0.75} />
+        <circle
+          key={i}
+          cx={250}
+          cy={255}
+          r={36 + i * 27}
+          className={i % 4 ? "b" : "a"}
+          strokeWidth={i % 4 ? 0.75 : 1.1}
+          opacity={0.75}
+        />
       ))}
       <path d="M20 470Q150 60 480 180" className="c" strokeWidth={1.5} />
       <path d="M40 110Q330 40 440 430" className="c" strokeDasharray="4 5" opacity={0.8} />
@@ -118,7 +132,11 @@ export function DecisionField() {
   return (
     <Art box={[640, 400]} tone="dark" grid={40}>
       {range(23).map((i) => (
-        <path key={i} d={`M0 ${15 + i * 17}C150 ${15 + i * 17} 200 200 320 200S490 ${389 - i * 17} 640 ${389 - i * 17}`} className="b" />
+        <path
+          key={i}
+          d={`M0 ${15 + i * 17}C150 ${15 + i * 17} 200 200 320 200S490 ${389 - i * 17} 640 ${389 - i * 17}`}
+          className="b"
+        />
       ))}
       <circle cx={320} cy={200} r={68} className="a bg" />
       <circle cx={320} cy={200} r={45} className="b" />
@@ -162,7 +180,12 @@ export function LayersDrawing() {
           <g key={name}>
             <path d={`M${x} ${y}L320 75`} className="b" />
             <circle cx={x} cy={y} r={5} className="fa" />
-            <text x={left ? 67 : 573} y={i % 3 === 2 ? y + 20 : y - 8} textAnchor={left ? "start" : "end"} className="t">
+            <text
+              x={left ? 67 : 573}
+              y={i % 3 === 2 ? y + 20 : y - 8}
+              textAnchor={left ? "start" : "end"}
+              className="t"
+            >
               {name}
             </text>
           </g>
@@ -226,7 +249,13 @@ const blinds = (
     <rect x={131} y={61} width={378} height={268} className="a" />
     <path d="M320 61V329M540 62V255" className="a" />
     {range(13).map((i) => (
-      <path key={i} d={`M131 ${70 + i * 20}H509`} className="a" strokeWidth={i % 2 ? 2 : 9} opacity={i % 2 ? 0.55 : 0.85} />
+      <path
+        key={i}
+        d={`M131 ${70 + i * 20}H509`}
+        className="a"
+        strokeWidth={i % 2 ? 2 : 9}
+        opacity={i % 2 ? 0.55 : 0.85}
+      />
     ))}
     <circle cx={540} cy={260} r={6} className="fc" />
     <path d="M90 358H550M90 354V362M550 354V362" className="c" strokeWidth={1} />
@@ -263,7 +292,10 @@ const medspa = (
 const bottle = (
   <>
     <rect x={278} y={50} width={84} height={52} className="a fb" />
-    <path d="M292 102V124H348V102M232 124H408Q424 124 424 140V332Q424 348 408 348H232Q216 348 216 332V140Q216 124 232 124Z" className="a" />
+    <path
+      d="M292 102V124H348V102M232 124H408Q424 124 424 140V332Q424 348 408 348H232Q216 348 216 332V140Q216 124 232 124Z"
+      className="a"
+    />
     <path d="M234 190H406M234 330H406M234 190V330M406 190V330" className="a" opacity={0.6} />
     {range(6).map((i) => (
       <path key={i} d={`M234 ${212 + i * 20}H406`} className="a" strokeWidth={1} opacity={0.45} />
@@ -350,6 +382,87 @@ export function WorkPlate({ slug }: { slug: string }) {
   return (
     <Art box={[640, 400]} tone={plate.tone} grid={40}>
       <g strokeWidth={2}>{plate.drawing}</g>
+    </Art>
+  );
+}
+
+/**
+ * Openings of the Research, theory, framework and self-assessment pages: the
+ * same field converging, interrupted or reconnected. `callout` names the point.
+ */
+export function SystemField({ state, callout }: { state: "open" | "broken" | "restored"; callout?: string }) {
+  const broken = state === "broken";
+  return (
+    <Art box={[640, 420]} tone="dark" grid={32}>
+      {range(21).map((i) => {
+        const y = 20 + i * 19;
+        const end = 420 - y;
+        const d = broken
+          ? `M0 ${y}C150 ${y} 205 210 288 210M352 210C435 210 490 ${end} 640 ${end}`
+          : `M0 ${y}C160 ${y} 200 210 320 210S480 ${end} 640 ${end}`;
+        return <path key={i} d={d} className={i % 5 ? "b" : "a"} strokeWidth={i % 5 ? 0.8 : 1.1} opacity={0.8} />;
+      })}
+      {broken ? (
+        <>
+          <circle cx={320} cy={210} r={72} className="a" strokeDasharray="4 5" />
+          <path d="M288 210H352" className="c" strokeDasharray="3 5" />
+          <circle cx={288} cy={210} r={7} className="fe" />
+          <circle cx={352} cy={210} r={7} className="fe" />
+        </>
+      ) : (
+        <>
+          <circle cx={320} cy={210} r={72} className="a bg" />
+          <circle cx={320} cy={210} r={48} className="b" />
+          <circle cx={320} cy={210} r={24} className={state === "restored" ? "c" : "b"} />
+          <circle cx={320} cy={210} r={8} className="fc" />
+        </>
+      )}
+      {callout ? (
+        <>
+          <path d="M320 138V72H500" className="c" />
+          <text x={500} y={60} textAnchor="end" className="t">
+            {callout}
+          </text>
+        </>
+      ) : null}
+    </Art>
+  );
+}
+
+/** A hypothetical situation: what the customer needs and what the business answers. */
+export function ScenarioDrawing() {
+  return (
+    <Art box={[480, 290]} tone="dark" grid={24}>
+      <rect x={28} y={72} width={160} height={146} className="a bg" />
+      <rect x={292} y={72} width={160} height={146} className="a bg" />
+      <path d="M188 145H216M264 145H292" className="a" />
+      <path d="M216 145Q240 108 264 145" className="c" strokeDasharray="4 5" />
+      <circle cx={216} cy={145} r={5} className="fe" />
+      <circle cx={264} cy={145} r={5} className="fe" />
+      {[
+        [108, "CUSTOMER", "NEED"],
+        [372, "BUSINESS", "RESPONSE"],
+      ].map(([x, first, second]) => (
+        <text key={x} x={x} y={140} textAnchor="middle" className="t">
+          {first}
+          <tspan x={x} dy={22}>
+            {second}
+          </tspan>
+        </text>
+      ))}
+    </Art>
+  );
+}
+
+/** Four blocks on a line; the brass point moves along with the worksheet's place in the set. */
+export function ToolGlyph({ index }: { index: number }) {
+  return (
+    <Art box={[190, 62]} className="ds-tool-glyph">
+      {[6, 14, 20, 8].map((y, i) => (
+        <rect key={i} x={10 + i * 44} y={y} width={34} height={34} className="a" />
+      ))}
+      <path d="M2 56H188" className="b" />
+      <circle cx={14 + index * 20} cy={56} r={4} className="fc" />
     </Art>
   );
 }

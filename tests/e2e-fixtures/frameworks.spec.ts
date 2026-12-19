@@ -1,5 +1,5 @@
 import fs from "node:fs";
-import AxeBuilder from "@axe-core/playwright";
+import { axe } from "../helpers/axe";
 import { expect, test } from "@playwright/test";
 import { CGF_LAYERS, CGF_OPERATIONS, DDT_INTERFACES } from "@/lib/ds/taxonomy";
 import { expectValidJsonLd } from "../helpers/seo";
@@ -129,12 +129,12 @@ test.describe("framework pages", () => {
       for (const p of PAGES) {
         await page.goto(p);
         if (p === FRAMEWORK) await page.getByRole("button", { name: "Open worksheet Business Reality Brief" }).click();
-        const results = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"]).analyze();
+        const results = await (await axe(page)).withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"]).analyze();
         const serious = results.violations.filter((v) => v.impact === "serious" || v.impact === "critical");
         expect(serious.map((v) => `${p}: ${v.id} ${v.nodes[0]?.target}`)).toEqual([]);
         if (p === FRAMEWORK) {
           await page.keyboard.press("Escape");
-          const behind = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"]).analyze();
+          const behind = await (await axe(page)).withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"]).analyze();
           expect(behind.violations.map((v) => `${p}: ${v.id} ${v.nodes[0]?.target}`)).toEqual([]);
         }
         const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);

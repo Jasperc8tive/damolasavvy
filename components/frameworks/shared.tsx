@@ -1,10 +1,11 @@
 /** Shared parts of the two framework pages (Boards 10.20.10 and 10.20.11). */
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import { Cover, type CoverMotif } from "@/components/ds/Cover";
 import { Section, Wrap } from "@/components/ds/Layout";
-import { Alert, Chip, Lead, Meta } from "@/components/ds/Text";
+import { Alert, Chip, Lead } from "@/components/ds/Text";
 import { Breadcrumbs, formatDate } from "@/components/content/PublicationView";
+import { Eyebrow, SectionIndex } from "@/components/site/Editorial";
+import { SystemPlate, TitleWithEmphasis } from "@/components/site/SystemPlate";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { getRenderableBySlug, type Entry } from "@/lib/content/loader";
 import { BRAND, PUBLICATION_STATUSES } from "@/lib/ds/taxonomy";
@@ -26,15 +27,20 @@ export function frameworkMetadata(slug: string): Metadata {
 
 export function FrameworkHero({
   entry,
-  motif,
-  figure,
+  state,
+  callout,
+  labels,
   caption,
+  sections,
   children,
 }: {
   entry: Entry<"frameworks">;
-  motif: CoverMotif;
-  figure: string;
+  state: "broken" | "restored";
+  callout: string;
+  labels: [left: string, right: string];
   caption: string;
+  /** Sections offered under the opening. */
+  sections: [id: string, label: string][];
   /** Page actions. */
   children: ReactNode;
 }) {
@@ -46,7 +52,7 @@ export function FrameworkHero({
   ];
   const updated = data.updatedAt ?? data.publishedAt;
   return (
-    <Section aria-labelledby="framework-title">
+    <Section aria-labelledby="framework-title" className="!pb-0 !pt-8">
       {entry.isPublic ? <JsonLd data={breadcrumbLd(trail)} /> : null}
       <Wrap>
         <Breadcrumbs trail={trail} />
@@ -55,11 +61,11 @@ export function FrameworkHero({
             Status: {PUBLICATION_STATUSES[data.status]}. This page is visible only on a local development server.
           </Alert>
         ) : null}
-        <div className="grid items-center gap-12 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
+        <div className="ds-opening">
           <div>
-            <Meta>{data.statusLine}</Meta>
-            <h1 id="framework-title" className="mt-4">
-              {data.title}.
+            <Eyebrow>{data.statusLine}</Eyebrow>
+            <h1 id="framework-title" className="ds-hero-title mt-6">
+              <TitleWithEmphasis>{`${data.title}.`}</TitleWithEmphasis>
             </h1>
             <p className="mt-5">
               <Chip>{data.label}</Chip>
@@ -76,11 +82,9 @@ export function FrameworkHero({
               ) : null}
             </p>
           </div>
-          <figure className="m-0">
-            <Cover motif={motif} meta={figure} />
-            <figcaption className="ds-note mt-3">{caption}</figcaption>
-          </figure>
+          <SystemPlate state={state} callout={callout} labels={labels} caption={caption} />
         </div>
+        <SectionIndex items={sections} className="mt-14" />
       </Wrap>
     </Section>
   );

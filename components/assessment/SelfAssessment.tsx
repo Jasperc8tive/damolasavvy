@@ -12,12 +12,13 @@
 import Link from "next/link";
 import { useCallback, useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { Button } from "@/components/ds/Button";
-import { Cover } from "@/components/ds/Cover";
 import { Dialog } from "@/components/ds/Dialog";
 import { Accordion, Progress, Status } from "@/components/ds/Feedback";
 import { SelectField } from "@/components/ds/Field";
 import { Section, Wrap } from "@/components/ds/Layout";
 import { Alert, Chip, Lead, Meta, Note } from "@/components/ds/Text";
+import { Arrow, Eyebrow } from "@/components/site/Editorial";
+import { SystemPlate, TitleWithEmphasis } from "@/components/site/SystemPlate";
 import { coverage, priorities, profile, uncertain, type Answer, type ProfileRow } from "@/lib/assessment";
 import type { Assessment } from "@/lib/content/schemas";
 import { ALIGNMENT_RESPONSES, type AlignmentResponse } from "@/lib/ds/taxonomy";
@@ -194,8 +195,8 @@ export function SelfAssessment({ data, links }: { data: Assessment; links: Asses
   );
 
   const title = (text: string, large = false) => (
-    <h1 ref={heading} tabIndex={-1} className={large ? "mt-4 outline-none" : "mt-3 !text-[length:var(--ds-h2)] outline-none"}>
-      {text}
+    <h1 ref={heading} tabIndex={-1} className={large ? "ds-hero-title mt-6 outline-none" : "mt-3 !text-[length:var(--ds-h2)] outline-none"}>
+      {large ? <TitleWithEmphasis>{text}</TitleWithEmphasis> : text}
     </h1>
   );
 
@@ -203,13 +204,15 @@ export function SelfAssessment({ data, links }: { data: Assessment; links: Asses
   if (stage === INTRO) {
     screen = (
       <>
-        <div className="grid items-center gap-12 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
+        <div className="ds-opening">
           <div>
-            <Meta>DS / Tool 001 · Strategic reflection</Meta>
+            <Eyebrow>DS / Tool 001 · Strategic reflection</Eyebrow>
             {title(data.intro.heading, true)}
             <Lead className="mt-6">{data.description}</Lead>
             <div className="ds-row mt-8">
-              <Button onClick={() => go(CONTEXT)}>{counts.answered ? "Continue self-assessment" : "Begin self-assessment"}</Button>
+              <Button onClick={() => go(CONTEXT)}>
+                {counts.answered ? "Continue self-assessment" : "Begin self-assessment"} <Arrow to="right" />
+              </Button>
               {about}
             </div>
             <Note className="mt-5">{data.intro.facts}</Note>
@@ -217,12 +220,12 @@ export function SelfAssessment({ data, links }: { data: Assessment; links: Asses
               <p className="ds-alert mt-5">This tool needs JavaScript, because your answers never leave your browser.</p>
             </noscript>
           </div>
-          <figure className="m-0">
-            <Cover motif="broken" meta="DDT / Field tool" />
-            <figcaption className="ds-note mt-3">
-              The Broken Connection: a conceptual illustration of strategic misalignment.
-            </figcaption>
-          </figure>
+          <SystemPlate
+            state="broken"
+            callout="INVESTIGATE THE GAP"
+            labels={["DDT / Field tool", "Observe / Reflect / Connect"]}
+            caption="The Broken Connection: a conceptual illustration of strategic misalignment."
+          />
         </div>
         <ol className="ds-cells mt-14" data-cols="3">
           {data.intro.steps.map((s, i) => (

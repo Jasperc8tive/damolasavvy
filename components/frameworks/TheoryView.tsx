@@ -4,13 +4,14 @@
  * The theory is always labelled as developing, and the Digital Disconnect
  * Index is described, never offered as a score (knowledge/03).
  */
-import Link from "next/link";
 import { Button } from "@/components/ds/Button";
 import { Accordion } from "@/components/ds/Feedback";
 import { Section, Wrap } from "@/components/ds/Layout";
 import { Tabs } from "@/components/ds/Tabs";
 import { Alert, Chip, Meta, Note } from "@/components/ds/Text";
+import { ScenarioDrawing } from "@/components/site/Artwork";
 import { SectionHeading, numberer } from "@/components/site/Blocks";
+import { Arrow, ArrowLink } from "@/components/site/Editorial";
 import type { Entry } from "@/lib/content/loader";
 import type { Theory } from "@/lib/content/schemas";
 import { isLive } from "@/lib/ds/live";
@@ -35,17 +36,27 @@ export function TheoryView({ entry, data }: { entry: Entry<"frameworks">; data: 
     <>
       <FrameworkHero
         entry={entry}
-        motif="broken"
-        figure="DDT / Fig. 01"
+        state="broken"
+        callout="MISALIGNMENT"
+        labels={["DDT / Fig. 01", "Connection / Interruption"]}
+        sections={[
+          ["model", "The model"],
+          ["mechanisms", "Mechanisms"],
+          ["applications", "Applications"],
+          ["index", "The index"],
+          ["boundaries", "Boundaries"],
+        ]}
         caption="Fig. 01: The Broken Connection. Conceptual illustration, not research data."
       >
-        <Button href="#model">Explore the model</Button>
+        <Button href="#model">
+          Explore the model <Arrow to="down" />
+        </Button>
         <Button href="#boundaries" variant="outline">
           Read the boundaries
         </Button>
       </FrameworkHero>
 
-      <Section tone="quiet" aria-labelledby="proposition">
+      <Section aria-labelledby="proposition" className="ds-ruled">
         <Wrap>
           <div className="grid gap-12 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
             <div>
@@ -63,12 +74,12 @@ export function TheoryView({ entry, data }: { entry: Entry<"frameworks">; data: 
                 ))}
               </div>
             </div>
-            <div>
+            <div className="ds-quiet self-start p-6 md:p-8">
               <Meta>Theoretical distinctions</Meta>
               <h3 className="mb-5 mt-3">{proposition.distinctionsTitle}</h3>
               <dl className="m-0">
                 {proposition.distinctions.map((d) => (
-                  <div key={d.name} className="border-t border-[var(--ds-border)] py-5">
+                  <div key={d.name} className="border-t border-[var(--ds-border)] pb-2 pt-4 [&+&]:mt-4">
                     <dt className="font-bold">{d.name}</dt>
                     <dd className="m-0 mt-1">{d.text}</dd>
                   </div>
@@ -81,7 +92,13 @@ export function TheoryView({ entry, data }: { entry: Entry<"frameworks">; data: 
 
       <Section aria-labelledby="model">
         <Wrap>
-          <SectionHeading id="model" number={next()} eyebrow="Domain architecture" title={model.title} lead={model.lead} />
+          <SectionHeading
+            id="model"
+            number={next()}
+            eyebrow="Domain architecture"
+            title={model.title}
+            lead={model.lead}
+          />
           <ol className="ds-cells" data-cols="7" aria-label="The seven domains">
             {model.domains.map((d, i) => (
               <li key={d.name}>
@@ -144,7 +161,7 @@ export function TheoryView({ entry, data }: { entry: Entry<"frameworks">; data: 
         </Wrap>
       </Section>
 
-      <Section aria-labelledby="applications">
+      <Section aria-labelledby="applications" className="ds-ruled">
         <Wrap>
           <SectionHeading
             id="applications"
@@ -159,7 +176,8 @@ export function TheoryView({ entry, data }: { entry: Entry<"frameworks">; data: 
               id: `scenario-${i + 1}`,
               label: s.sector,
               content: (
-                <div className="ds-panel ds-quiet grid gap-8 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+                <div className="ds-panel ds-quiet grid items-start gap-8 md:!p-8 lg:grid-cols-2 lg:gap-12">
+                  <ScenarioDrawing />
                   <div className="grid content-start gap-4">
                     <Meta>
                       Scenario {two(i + 1)} / {s.sector}
@@ -168,14 +186,13 @@ export function TheoryView({ entry, data }: { entry: Entry<"frameworks">; data: 
                     <p>
                       <Chip>{s.interface}</Chip>
                     </p>
-                    <BreakGlyph />
+                    <Facts
+                      items={[
+                        ["Potential disconnect", s.disconnect],
+                        ["Possible investigation", s.investigation],
+                      ]}
+                    />
                   </div>
-                  <Facts
-                    items={[
-                      ["Potential disconnect", s.disconnect],
-                      ["Possible investigation", s.investigation],
-                    ]}
-                  />
                 </div>
               ),
             }))}
@@ -183,7 +200,7 @@ export function TheoryView({ entry, data }: { entry: Entry<"frameworks">; data: 
         </Wrap>
       </Section>
 
-      <Section tone="quiet" aria-labelledby="index">
+      <Section aria-labelledby="index" className="ds-ruled">
         <Wrap>
           <div className="grid gap-12 lg:grid-cols-2">
             <div>
@@ -202,9 +219,7 @@ export function TheoryView({ entry, data }: { entry: Entry<"frameworks">; data: 
                 <p className="font-bold">{index.caution}</p>
                 {isLive(ASSESSMENT_HREF) ? (
                   <p>
-                    <Link href={ASSESSMENT_HREF} className="ds-action-link">
-                      Open the educational self-assessment
-                    </Link>
+                    <ArrowLink href={ASSESSMENT_HREF}>Open the educational self-assessment</ArrowLink>
                   </p>
                 ) : null}
                 <Accordion summary={index.notesTitle}>
@@ -212,14 +227,12 @@ export function TheoryView({ entry, data }: { entry: Entry<"frameworks">; data: 
                 </Accordion>
               </div>
             </div>
-            <div className="ds-panel !bg-[var(--ds-paper)]">
+            <div className="ds-quiet self-start p-6 md:p-8">
               <Meta>Instrument structure / 8 × 4</Meta>
               <h3 className="mb-5 mt-3">{index.structureTitle}</h3>
               <div aria-hidden="true" className="ds-meta grid grid-cols-4 gap-y-3 text-center">
                 {model.interfaces.flatMap((f, i) =>
-                  [1, 2, 3, 4].map((n) => (
-                    <span key={`${f.name}-${n}`}>{`I${i + 1}.${n}`}</span>
-                  )),
+                  [1, 2, 3, 4].map((n) => <span key={`${f.name}-${n}`}>{`I${i + 1}.${n}`}</span>),
                 )}
               </div>
               <div className="ds-panel ds-dark mt-6">
@@ -260,7 +273,7 @@ export function TheoryView({ entry, data }: { entry: Entry<"frameworks">; data: 
         </Wrap>
       </Section>
 
-      <Section tone="dark" aria-labelledby="system">
+      <Section aria-labelledby="system" className="border-t border-[var(--ds-hairline)]">
         <Wrap>
           <SectionHeading
             id="system"
@@ -281,23 +294,19 @@ export function TheoryView({ entry, data }: { entry: Entry<"frameworks">; data: 
                   <p>{s.text}</p>
                   {link ? (
                     <p>
-                      <Link href={link.href} className="ds-action-link">
-                        {link.action}
-                      </Link>
+                      <ArrowLink href={link.href}>{link.action}</ArrowLink>
                     </p>
                   ) : null}
                 </li>
               );
             })}
           </ol>
-          <div className="mt-10 max-w-[46rem]">
+          <div className="ds-alert mt-8">
             <Meta>Savvy Research / Proposed study</Meta>
-            <p className="mt-3">{system.research}</p>
+            <p className="mt-3 max-w-[60rem]">{system.research}</p>
             {isLive(STUDY_HREF) ? (
               <p className="mt-4">
-                <Link href={STUDY_HREF} className="ds-action-link">
-                  Explore the proposed study
-                </Link>
+                <ArrowLink href={STUDY_HREF}>Explore the proposed study</ArrowLink>
               </p>
             ) : null}
           </div>

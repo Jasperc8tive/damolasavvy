@@ -1,6 +1,6 @@
 import fs from "node:fs";
 import http from "node:http";
-import AxeBuilder from "@axe-core/playwright";
+import { axe } from "../helpers/axe";
 import { expect, test, type Page } from "@playwright/test";
 import { expectValidJsonLd } from "../helpers/seo";
 
@@ -205,7 +205,7 @@ for (const width of [320, 768, 1280]) {
     // Measure settled colours, not a button caught halfway through its hover fade.
     await page.emulateMedia({ reducedMotion: "reduce" });
     const check = async (name: string) => {
-      const results = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"]).analyze();
+      const results = await (await axe(page)).withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"]).analyze();
       expect(results.violations.map((v) => `${name}: ${v.id} ${v.nodes[0]?.target}`)).toEqual([]);
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
       expect(overflow, name).toBeLessThanOrEqual(0);

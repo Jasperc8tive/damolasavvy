@@ -1,4 +1,4 @@
-import AxeBuilder from "@axe-core/playwright";
+import { axe } from "../helpers/axe";
 import { expect, test } from "@playwright/test";
 import { buildOutputContains, expectValidJsonLd } from "../helpers/seo";
 
@@ -64,7 +64,7 @@ test.describe("published template", () => {
   test("no serious or critical accessibility issues", async ({ page }) => {
     for (const p of [ESSAY, "/insights/series/the-savvy-perspective/"]) {
       await page.goto(p);
-      const results = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"]).analyze();
+      const results = await (await axe(page)).withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"]).analyze();
       const blocking = results.violations.filter((v) => v.impact === "serious" || v.impact === "critical");
       expect(blocking.map((v) => `${p} ${v.id}: ${v.help}`)).toEqual([]);
     }
@@ -185,7 +185,7 @@ test.describe("work and standalone pages", () => {
   test("no serious accessibility issues on work and page templates", async ({ page }) => {
     for (const p of ["/work/", "/work/fixture-published-case/", "/privacy/", "/"]) {
       await page.goto(p);
-      const results = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21aa"]).analyze();
+      const results = await (await axe(page)).withTags(["wcag2a", "wcag2aa", "wcag21aa"]).analyze();
       const serious = results.violations.filter((v) => v.impact === "serious" || v.impact === "critical");
       expect(serious.map((v) => `${p}: ${v.id}`)).toEqual([]);
     }
