@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
 import type { NavLink } from "@/lib/ds/navigation";
 import type { LiveGroup } from "@/lib/ds/live";
+import { BRAND } from "@/lib/ds/taxonomy";
 import { Wordmark } from "./Logo";
 
 function Chevron() {
@@ -23,7 +24,8 @@ const isCurrent = (pathname: string, href: string) => {
 
 /**
  * Site header (Board 17 header + Board 18 navigation rules).
- * - Think / Learn / Apply are disclosure buttons controlling one menu panel.
+ * - Think / Learn / Apply are disclosure buttons, each with its own panel
+ *   directly below it (Damola's website source package). One opens at a time.
  * - Escape closes the open panel and returns focus to its button; a second
  *   Escape (or Escape with no panel) closes the compact menu and returns
  *   focus to the Menu toggle.
@@ -31,7 +33,16 @@ const isCurrent = (pathname: string, href: string) => {
  * - Below 768px the navigation collapses behind a Menu toggle.
  * - Only live destinations are passed in (lib/ds/live.ts, decision D9).
  */
-export function SiteHeader({ primary, utility }: { primary: LiveGroup[]; utility: NavLink[] }) {
+export function SiteHeader({
+  primary,
+  utility,
+  action,
+}: {
+  primary: LiveGroup[];
+  utility: NavLink[];
+  /** The one button at the end of the menu. */
+  action?: NavLink;
+}) {
   const pathname = usePathname();
   const [openGroup, setOpenGroup] = useState<LiveGroup["id"] | null>(null);
   const [compactOpen, setCompactOpen] = useState(false);
@@ -76,8 +87,6 @@ export function SiteHeader({ primary, utility }: { primary: LiveGroup[]; utility
     }
   }
 
-  const active = primary.find((g) => g.id === openGroup) ?? null;
-
   return (
     <header ref={rootRef} className="ds-header" onKeyDown={onKeyDown}>
       <div className="ds-wrap">
@@ -99,23 +108,36 @@ export function SiteHeader({ primary, utility }: { primary: LiveGroup[]; utility
           </button>
 
           <nav id={navId} className="ds-nav" aria-label="Main" data-open={compactOpen}>
-            {primary.map((group) => (
-              <button
-                key={group.id}
-                ref={(el) => {
-                  groupRefs.current[group.id] = el;
-                }}
-                type="button"
-                className="ds-nav-button"
-                aria-expanded={openGroup === group.id}
-                aria-controls={panelId}
-                onClick={() => setOpenGroup((current) => (current === group.id ? null : group.id))}
-              >
-                {group.label}
-                <Chevron />
-              </button>
-            ))}
-            {utility.length ? <span className="ds-nav-sep" aria-hidden="true" /> : null}
+            {primary.map((group) => {
+              const open = openGroup === group.id;
+              const links = group.href ? [{ label: `${group.label}: overview`, href: group.href }, ...group.links] : group.links;
+              return (
+                <div key={group.id} className="ds-nav-group">
+                  <button
+                    ref={(el) => {
+                      groupRefs.current[group.id] = el;
+                    }}
+                    type="button"
+                    className="ds-nav-button"
+                    aria-expanded={open}
+                    aria-controls={`${panelId}-${group.id}`}
+                    onClick={() => setOpenGroup((current) => (current === group.id ? null : group.id))}
+                  >
+                    {group.label}
+                    <Chevron />
+                  </button>
+                  <ul id={`${panelId}-${group.id}`} className="ds-menu" hidden={!open}>
+                    {links.map((link) => (
+                      <li key={link.href}>
+                        <Link href={link.href} aria-current={isCurrent(pathname, link.href) ? "page" : undefined}>
+                          {link.label}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              );
+            })}
             {utility.map((link) => (
               <Link
                 key={link.href}
@@ -126,40 +148,20 @@ export function SiteHeader({ primary, utility }: { primary: LiveGroup[]; utility
                 {link.label}
               </Link>
             ))}
+            {action ? (
+              <Link href={action.href} className="ds-btn ds-nav-action">
+                {action.label}
+                <svg className="ds-arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+                  <path d="M4 12L12 4M5 4h7v7" fill="none" stroke="currentColor" strokeWidth="1.5" />
+                </svg>
+              </Link>
+            ) : null}
           </nav>
         </div>
       </div>
-
-      <div id={panelId} className="ds-menu" hidden={!active}>
-        {active ? (
-          <div className="ds-wrap">
-            <div className="ds-menu-grid">
-              <div className="ds-menu-intro">
-                <p className="ds-meta">{active.label}</p>
-                {active.href ? (
-                  <Link
-                    href={active.href}
-                    className="!border-0 !text-[22px] font-ds-display"
-                    aria-current={isCurrent(pathname, active.href) ? "page" : undefined}
-                  >
-                    {active.label}: overview
-                  </Link>
-                ) : (
-                  <p className="!text-[22px] font-ds-display">{active.label}</p>
-                )}
-              </div>
-              <ul className="ds-menu-links">
-                {active.links.map((link) => (
-                  <li key={link.href}>
-                    <Link href={link.href} aria-current={isCurrent(pathname, link.href) ? "page" : undefined}>
-                      {link.label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-        ) : null}
+      <div className="ds-wrap ds-context ds-meta" aria-hidden="true">
+        <span>By {BRAND.fullName}</span>
+        <span>Nigeria first, Africa in view</span>
       </div>
     </header>
   );

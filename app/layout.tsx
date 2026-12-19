@@ -67,7 +67,7 @@ export default function RootLayout({
           <a href="#main" className="ds-skip">
             Skip to content
           </a>
-          <SiteHeader primary={nav.primary} utility={nav.utility} />
+          <SiteHeader primary={nav.primary} utility={nav.utility} action={nav.action} />
           <main id="main" tabIndex={-1}>
             {children}
           </main>

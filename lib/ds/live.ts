@@ -33,7 +33,7 @@ export function isLive(href: string): boolean {
 /** A navigation group whose hub page may not exist yet (href null). */
 export type LiveGroup = Omit<NavGroup, "href"> & { href: string | null };
 
-export type LiveNav = { primary: LiveGroup[]; utility: NavLink[]; legal: NavLink[] };
+export type LiveNav = { primary: LiveGroup[]; utility: NavLink[]; legal: NavLink[]; action: NavLink };
 
 /** Navigation with every link to a missing page removed; empty groups go too. */
 export function liveNav(): LiveNav {
@@ -45,5 +45,6 @@ export function liveNav(): LiveNav {
     ),
     utility: UTILITY_NAV.filter(keep),
     legal: FOOTER_LEGAL.filter(keep),
+    action: { label: "Work with me", href: live.has("/advisory/") ? "/advisory/" : "/contact/" },
   };
 }

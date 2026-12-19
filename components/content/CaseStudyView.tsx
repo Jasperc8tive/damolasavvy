@@ -5,10 +5,11 @@
  */
 import Link from "next/link";
 import { Reading, Section, Wrap } from "@/components/ds/Layout";
-import { Alert, Chip, Lead, Meta, Note, Quote } from "@/components/ds/Text";
-import { Card } from "@/components/ds/Card";
+import { Alert, Chip, Lead, Note, Quote } from "@/components/ds/Text";
 import { Breadcrumbs } from "@/components/content/PublicationView";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { WorkPlate } from "@/components/site/Artwork";
+import { Eyebrow } from "@/components/site/Editorial";
 import type { Entry } from "@/lib/content/loader";
 import { renderMdx } from "@/lib/content/mdx";
 import { PUBLICATION_STATUSES } from "@/lib/ds/taxonomy";
@@ -62,7 +63,7 @@ export async function CaseStudyView({ entry }: { entry: Case }) {
   return (
     <article>
       {entry.isPublic ? <JsonLd data={breadcrumbLd(trail)} /> : null}
-      <Section>
+      <Section className="!pt-8">
         <Wrap>
           <Breadcrumbs trail={trail} />
           {!entry.isPublic ? (
@@ -70,11 +71,17 @@ export async function CaseStudyView({ entry }: { entry: Case }) {
               Status: {PUBLICATION_STATUSES[data.status]}. This page is visible only on a local development server.
             </Alert>
           ) : null}
-          <Reading className="!mx-0">
-            <Meta>Selected work · {data.industry}</Meta>
-            <h1 className="mt-4">{data.title}</h1>
-            <Lead className="mt-6">{data.description}</Lead>
-          </Reading>
+          <div className="ds-opening">
+            <div>
+              <Eyebrow>Selected work / {data.industry}</Eyebrow>
+              <h1 className="ds-hero-title mt-6">{data.title}</h1>
+              <Lead className="mt-6">{data.description}</Lead>
+            </div>
+            <figure className="ds-plate">
+              <WorkPlate slug={entry.slug} />
+              <figcaption className="ds-note">Conceptual illustration, not a project photograph</figcaption>
+            </figure>
+          </div>
 
           <dl className="ds-pair mt-10 max-w-[56rem]">
             <div className="grid content-start gap-2">
@@ -172,27 +179,5 @@ export async function CaseStudyView({ entry }: { entry: Case }) {
         </Wrap>
       </Section>
     </article>
-  );
-}
-
-/** Index cards. Callers never pass an empty list. */
-export function CaseStudyList({ items }: { items: Case[] }) {
-  return (
-    <ul className="ds-thirds m-0 list-none p-0">
-      {items.map((e) => (
-        <li key={e.slug}>
-          <Card
-            kind="case"
-            id={e.data.industry}
-            title={e.data.title}
-            excerpt={e.data.description}
-            href={e.href}
-            role={e.data.role}
-            status={e.isPublic ? "published" : e.data.status === "published" ? "approved" : e.data.status}
-            headingLevel={2}
-          />
-        </li>
-      ))}
-    </ul>
   );
 }
