@@ -10,9 +10,12 @@ import { DEFAULT_OG_IMAGE } from "@/lib/seo/metadata";
 import { SITE_URL, isIndexable } from "@/lib/seo/site";
 import { liveNav } from "@/lib/ds/live";
 
-/* Self-hosted at build time by next/font (decision: no third-party font CDN). */
+/* Self-hosted at build time by next/font (decision: no third-party font CDN).
+   Newsreader and Plex Mono are only ever set at 400; one weight each keeps the
+   preloaded files small. Adding a weight here makes every page heavier. */
 const newsreader = Newsreader({
   subsets: ["latin"],
+  weight: "400",
   style: ["normal", "italic"],
   display: "swap",
   variable: "--font-newsreader",
@@ -24,7 +27,7 @@ const manrope = Manrope({
 });
 const plexMono = IBM_Plex_Mono({
   subsets: ["latin"],
-  weight: ["400", "500"],
+  weight: "400",
   display: "swap",
   variable: "--font-plex-mono",
 });

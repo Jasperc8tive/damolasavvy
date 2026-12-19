@@ -99,6 +99,16 @@ test.describe("launch pages", () => {
     await expect(page.getByText("No matching projects.")).toBeVisible();
   });
 
+  test("jump links land on their section, although sections below the opening are drawn late", async ({ page }) => {
+    for (const id of ["expertise", "research", "work"]) {
+      await page.goto("about:blank");
+      await page.goto(`/about/#${id}`);
+      await expect
+        .poll(() => page.locator(`#${id}`).evaluate((el) => Math.abs(el.getBoundingClientRect().top - 24)))
+        .toBeLessThanOrEqual(8);
+    }
+  });
+
   test("the author portrait is a signature plate until a photograph is approved", async ({ page }) => {
     for (const p of ["/", "/about/"]) {
       await page.goto(p);
