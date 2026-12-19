@@ -20,6 +20,7 @@ import type { z } from "zod";
 import {
   caseStudySchema,
   conversationSchema,
+  frameworkSchema,
   pageSchema,
   publicationSchema,
   researchSchema,
@@ -34,6 +35,7 @@ export const CONTENT_TYPES = {
   work: { dir: "work", schema: caseStudySchema, route: "/work" },
   resources: { dir: "resources", schema: resourceSchema, route: "/resources" },
   conversations: { dir: "conversations", schema: conversationSchema, route: "/conversations" },
+  frameworks: { dir: "frameworks", schema: frameworkSchema, route: "/frameworks" },
   pages: { dir: "pages", schema: pageSchema, route: "" },
 } as const;
 
@@ -60,6 +62,12 @@ export type LoadOptions = {
   now?: Date;
 };
 
+/** The theory belongs to the research section (Stage 10 URL map, knowledge/10.md). */
+const FRAMEWORK_ROUTES: Record<string, string> = {
+  "digital-disconnect": "/research/digital-disconnect/",
+  "connected-growth": "/frameworks/connected-growth/",
+};
+
 const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const RESERVED_INSIGHT_SLUGS = ["series", "topics"];
 
@@ -78,6 +86,7 @@ export function showUnpublished(): boolean {
 const today = (now?: Date) => (now ?? new Date()).toISOString().slice(0, 10);
 
 function hrefFor(type: ContentType, slug: string): string {
+  if (type === "frameworks" && FRAMEWORK_ROUTES[slug]) return FRAMEWORK_ROUTES[slug];
   const base = CONTENT_TYPES[type].route;
   return `${base}/${slug}/`;
 }

@@ -176,7 +176,13 @@ export default function AboutPage() {
           />
           <TileGrid count={2}>
             <li>
-              <Tile meta="Working theory / DDT" title="The Digital Disconnect Theory." status="Empirical validation pending">
+              <Tile
+                meta="Working theory / DDT"
+                title="The Digital Disconnect Theory."
+                status="Empirical validation pending"
+                href={live.has("/research/digital-disconnect/") ? "/research/digital-disconnect/" : undefined}
+                action="Explore the model"
+              >
                 <p>Investigating possible strategic misalignment between business and digital responsibilities.</p>
               </Tile>
             </li>
@@ -185,6 +191,8 @@ export default function AboutPage() {
                 meta="Proposed methodology / CGF"
                 title="The Connected Growth Framework."
                 status="Practical evaluation pending"
+                href={live.has("/frameworks/connected-growth/") ? "/frameworks/connected-growth/" : undefined}
+                action="Explore the methodology"
               >
                 <p>A proposed customer-centred methodology connecting six areas of business intelligence.</p>
               </Tile>

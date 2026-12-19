@@ -10,7 +10,11 @@
 import { z } from "zod";
 import {
   BRAND,
+  CGF_LAYERS,
+  CGF_OPERATIONS,
   COLLECTIONS,
+  DDT_DOMAINS,
+  DDT_INTERFACES,
   EVIDENCE_CLASSIFICATIONS,
   FORMATS,
   PUBLICATION_STATUSES,
@@ -214,6 +218,128 @@ export const conversationSchema = z
 /** Standalone pages: About, Editorial Policy, Privacy, Terms, etc. */
 export const pageSchema = z.object({ ...base }).strict().superRefine(requirePublishedDate);
 
+/* -------------------------------------------------------------- frameworks */
+
+const text = z.string().min(1);
+const named = z.object({ name: text, text }).strict();
+const step = z.object({ step: text, name: text, text }).strict();
+const paragraphs = z.array(text).min(1);
+
+/** A list whose names must match the canonical names, in the canonical order. */
+const canonical = <T extends z.ZodType<{ name: string }>>(item: T, names: readonly string[]) =>
+  z.array(item).refine((items) => items.map((i) => i.name).join("|") === names.join("|"), {
+    message: `Must be, in this order: ${names.join(", ")}`,
+  });
+
+/** Digital Disconnect Theory (Board 10.20.10). All page copy is front-matter. */
+const theorySchema = z
+  .object({
+    ...base,
+    kind: z.literal("theory"),
+    label: text,
+    statusLine: text,
+    proposition: z
+      .object({ title: text, lead: text, body: paragraphs, distinctionsTitle: text, distinctions: z.array(named).length(3) })
+      .strict(),
+    model: z
+      .object({
+        title: text,
+        lead: text,
+        domains: canonical(named, DDT_DOMAINS),
+        interfaces: canonical(
+          z.object({ name: text, question: text, signal: text, evidence: text, example: text }).strict(),
+          DDT_INTERFACES,
+        ),
+        note: text,
+      })
+      .strict(),
+    mechanisms: z.object({ title: text, lead: text, items: z.array(named).length(5), note: text }).strict(),
+    applications: z
+      .object({
+        title: text,
+        lead: text,
+        scenarios: z.array(
+          z
+            .object({ sector: text, title: text, interface: z.enum(DDT_INTERFACES), disconnect: text, investigation: text })
+            .strict(),
+        ),
+      })
+      .strict(),
+    index: z
+      .object({
+        title: text,
+        lead: text,
+        body: paragraphs,
+        caution: text,
+        structureTitle: text,
+        formula: text,
+        formulaNote: text,
+        structureNote: text,
+        notesTitle: text,
+        notes: text,
+      })
+      .strict(),
+    integrity: z.object({ title: text, lead: text, body: text, caution: text, questions: z.array(named).min(1) }).strict(),
+    system: z.object({ title: text, lead: text, items: z.array(step).length(3), research: text }).strict(),
+  })
+  .strict();
+
+/** Connected Growth Framework (Board 10.20.11). All page copy is front-matter. */
+const methodologySchema = z
+  .object({
+    ...base,
+    kind: z.literal("methodology"),
+    label: text,
+    statusLine: text,
+    idea: z.object({ title: text, lead: text, body: paragraphs, principles: z.array(named).length(3) }).strict(),
+    layers: z
+      .object({
+        title: text,
+        lead: text,
+        items: canonical(
+          z.object({ name: text, summary: text, responsibility: text, question: text, tool: text }).strict(),
+          CGF_LAYERS,
+        ),
+        loop: z.object({ label: text, steps: text, text }).strict(),
+      })
+      .strict(),
+    operations: z
+      .object({
+        title: text,
+        lead: text,
+        items: canonical(
+          z.object({ name: text, summary: text, text, tool: text, output: text, example: text }).strict(),
+          CGF_OPERATIONS,
+        ),
+        note: text,
+      })
+      .strict(),
+    tools: z
+      .object({
+        title: text,
+        lead: text,
+        items: z.array(z.object({ name: text, operation: z.enum(CGF_OPERATIONS), fields: z.array(text).length(4) }).strict()).length(9),
+        caution: text,
+      })
+      .strict(),
+    application: z.object({ title: text, body: text, pathway: z.array(text).length(4) }).strict(),
+    learning: z.object({ title: text, lead: text, items: z.array(step).length(3) }).strict(),
+    system: z.object({ title: text, lead: text, items: z.array(step).length(5), integrity: text }).strict(),
+  })
+  .strict()
+  .superRefine((data, ctx) => {
+    const tools = new Set(data.tools.items.map((t) => t.name));
+    for (const [group, items] of [["layers", data.layers.items], ["operations", data.operations.items]] as const) {
+      for (const i of items) {
+        if (!tools.has(i.tool)) ctx.addIssue({ code: "custom", path: [group, i.name], message: `Unknown tool "${i.tool}"` });
+      }
+    }
+  });
+
+export const frameworkSchema = z.union([theorySchema, methodologySchema]).superRefine(requirePublishedDate);
+
+export type Theory = z.infer<typeof theorySchema>;
+export type Methodology = z.infer<typeof methodologySchema>;
 export type Publication = z.infer<typeof publicationSchema>;
 export type Research = z.infer<typeof researchSchema>;
 export type CaseStudy = z.infer<typeof caseStudySchema>;

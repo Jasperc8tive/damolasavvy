@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 import { buildOutputContains, expectValidJsonLd } from "../helpers/seo";
 
 /**
- * Phase 2/3 checks on the real build. Nothing is published yet, and local
+ * Phase 2/3 checks on the real build: approved pages are public, and local
  * builds are not production, so everything must be closed to crawlers.
  */
 test.describe("real content build", () => {
@@ -15,6 +15,16 @@ test.describe("real content build", () => {
   test("the approved essay is not published yet", async ({ request }) => {
     expect((await request.get("/perspectives/growth-begins-with-understanding-people/")).status()).toBe(404);
     expect(buildOutputContains(".next", "A person does not wake up one morning")).toEqual([]);
+  });
+
+  test("the framework pages are published and labelled as unproven", async ({ request, page }) => {
+    const xml = await (await request.get("/sitemap.xml")).text();
+    for (const p of ["/frameworks/", "/frameworks/connected-growth/", "/research/digital-disconnect/"]) {
+      expect((await page.goto(p))?.status(), p).toBe(200);
+      await expect(page.locator("main"), p).not.toContainText(/Not published|prototype/i);
+      await expect(page.locator("main"), p).toContainText(/Developing theory|validation pending/);
+      expect(xml).toContain(`<loc>https://damolasavvy.vercel.app${p}</loc>`);
+    }
   });
 
   test("approved policy pages are published, with no review notes", async ({ page }) => {

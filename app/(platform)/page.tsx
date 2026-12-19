@@ -67,9 +67,15 @@ export default function HomePage() {
                 ) : (
                   <Button href="/start-here/">Start the learning path</Button>
                 )}
-                <Button href="/about/" variant="outline">
-                  About Damola
-                </Button>
+                {href("/frameworks/") ? (
+                  <Button href="/frameworks/" variant="outline">
+                    Discover the frameworks
+                  </Button>
+                ) : (
+                  <Button href="/about/" variant="outline">
+                    About Damola
+                  </Button>
+                )}
               </div>
             </div>
             <figure className="m-0">
@@ -147,6 +153,8 @@ export default function HomePage() {
                 meta="01 / Working theory"
                 title="The Digital Disconnect Theory."
                 status="Conceptual development · Empirical validation pending"
+                href={href("/research/digital-disconnect/")}
+                action="Explore the model"
               >
                 <p>
                   A proposed explanation of how important relationships within digital business strategy may become
@@ -159,6 +167,8 @@ export default function HomePage() {
                 meta="02 / Proposed methodology"
                 title="The Connected Growth Framework."
                 status="Practical evaluation pending · Measure, learn, adapt"
+                href={href("/frameworks/connected-growth/")}
+                action="Explore the methodology"
               >
                 <p>
                   A customer-centred methodology connecting people, value, story, content, search and experience.

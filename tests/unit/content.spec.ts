@@ -3,7 +3,7 @@ import os from "node:os";
 import path from "node:path";
 import { expect, test } from "@playwright/test";
 import { getPublic, loadAll, publicSeries, showUnpublished } from "@/lib/content/loader";
-import { caseStudySchema, publicationSchema } from "@/lib/content/schemas";
+import { caseStudySchema, frameworkSchema, publicationSchema, type Methodology, type Theory } from "@/lib/content/schemas";
 import { buildSearchIndex } from "@/lib/content/search-index";
 import { articleLd, breadcrumbLd, personLd } from "@/lib/seo/jsonld";
 import { absoluteUrl, canonicalPath } from "@/lib/seo/site";
@@ -145,16 +145,44 @@ test.describe("publication gate", () => {
   });
 
   test("the real content folder is valid; only approved items are public", () => {
-    for (const type of ["perspectives", "insights", "research", "work", "resources", "conversations", "pages"] as const) {
+    for (const type of ["perspectives", "insights", "research", "work", "resources", "conversations", "frameworks", "pages"] as const) {
       expect(() => loadAll(type)).not.toThrow();
     }
     expect(loadAll("perspectives").map((e) => e.slug)).toContain("draft-gate-check");
     expect(getPublic("perspectives")).toEqual([]);
+    expect(loadAll("frameworks").map((e) => e.href).sort()).toEqual(["/frameworks/connected-growth/", "/research/digital-disconnect/"]);
+    expect(getPublic("frameworks")).toHaveLength(2);
     const urls = buildSitemap().map((e) => e.url);
     expect(urls.slice(0, 4)).toEqual(["/", "/about/", "/start-here/", "/contact/"].map((p) => absoluteUrl(p)));
     expect(urls).toContain(absoluteUrl("/work/rj4/"));
     for (const p of ["/privacy/", "/terms/", "/editorial-policy/"]) expect(urls).toContain(absoluteUrl(p));
     expect(urls.join(" ")).not.toMatch(/perspectives|draft-gate/);
+  });
+});
+
+test.describe("framework schema", () => {
+  const theory = () => structuredClone(loadAll("frameworks").find((e) => e.slug === "digital-disconnect")!.data) as Theory;
+  const methodology = () => structuredClone(loadAll("frameworks").find((e) => e.slug === "connected-growth")!.data) as Methodology;
+
+  test("the eight interfaces and six layers must keep the canonical order", () => {
+    const t = theory();
+    expect(frameworkSchema.safeParse(t).success).toBe(true);
+    t.model.interfaces.reverse();
+    expect(frameworkSchema.safeParse(t).success).toBe(false);
+    const m = methodology();
+    expect(frameworkSchema.safeParse(m).success).toBe(true);
+    m.layers.items.reverse();
+    expect(frameworkSchema.safeParse(m).success).toBe(false);
+  });
+
+  test("every layer and operation must name a real worksheet", () => {
+    const m = methodology();
+    m.operations.items[0].tool = "Missing tool";
+    expect(frameworkSchema.safeParse(m).success).toBe(false);
+  });
+
+  test("a published framework needs a publication date", () => {
+    expect(frameworkSchema.safeParse({ ...theory(), status: "published", publishedAt: undefined }).success).toBe(false);
   });
 });
 
