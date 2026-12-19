@@ -132,6 +132,21 @@ export type AlignmentResponse = keyof typeof ALIGNMENT_RESPONSES;
 /** Connected Growth Framework layers, in order (Stage 04). */
 export const CGF_LAYERS = ["People", "Value", "Story", "Content", "Search", "Experience"] as const;
 
+/** Connected Growth Framework operations 00–07, in order (Stage 04). */
+export const CGF_OPERATIONS = [
+  "Diagnose",
+  "Understand",
+  "Define",
+  "Position",
+  "Communicate",
+  "Discover",
+  "Architect",
+  "Evolve",
+] as const;
+
+/** Digital Disconnect Theory domains, in fixed order (Stage 03). */
+export const DDT_DOMAINS = ["Customer", "Value", "Brand", "Content", "Search", "Experience", "Performance"] as const;
+
 /** Digital Disconnect Theory interfaces, in fixed order (Stage 03). */
 export const DDT_INTERFACES = [
   "Customer–Business",

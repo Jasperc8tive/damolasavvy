@@ -1,0 +1,292 @@
+/**
+ * Digital Disconnect Theory page. Layout: Board 10.20.10. All copy comes from
+ * content/frameworks/digital-disconnect.mdx; only interface labels live here.
+ * The theory is always labelled as developing, and the Digital Disconnect
+ * Index is described, never offered as a score (knowledge/03).
+ */
+import Link from "next/link";
+import { Button } from "@/components/ds/Button";
+import { Accordion } from "@/components/ds/Feedback";
+import { Section, Wrap } from "@/components/ds/Layout";
+import { Tabs } from "@/components/ds/Tabs";
+import { Alert, Chip, Meta, Note } from "@/components/ds/Text";
+import { SectionHeading, numberer } from "@/components/site/Blocks";
+import type { Entry } from "@/lib/content/loader";
+import type { Theory } from "@/lib/content/schemas";
+import { isLive } from "@/lib/ds/live";
+import { Explorer } from "./Explorer";
+import { BreakGlyph, Facts, FrameworkHero } from "./shared";
+
+const two = (n: number) => String(n).padStart(2, "0");
+const FRAMEWORK_HREF = "/frameworks/connected-growth/";
+
+export function TheoryView({ entry, data }: { entry: Entry<"frameworks">; data: Theory }) {
+  const next = numberer();
+  const { proposition, model, mechanisms, applications, index, integrity, system } = data;
+  const systemLinks: Record<string, { href: string; action: string } | undefined> = {
+    Explain: { href: "#model", action: "Revisit the model" },
+    Diagnose: { href: "#index", action: "Explore measurement" },
+    Intervene: isLive(FRAMEWORK_HREF) ? { href: FRAMEWORK_HREF, action: "Explore the framework" } : undefined,
+  };
+
+  return (
+    <>
+      <FrameworkHero
+        entry={entry}
+        motif="broken"
+        figure="DDT / Fig. 01"
+        caption="Fig. 01: The Broken Connection. Conceptual illustration, not research data."
+      >
+        <Button href="#model">Explore the model</Button>
+        <Button href="#boundaries" variant="outline">
+          Read the boundaries
+        </Button>
+      </FrameworkHero>
+
+      <Section tone="quiet" aria-labelledby="proposition">
+        <Wrap>
+          <div className="grid gap-12 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
+            <div>
+              <SectionHeading
+                id="proposition"
+                number={next()}
+                eyebrow="The central proposition"
+                title={proposition.title}
+                lead={proposition.lead}
+                className="!mb-6"
+              />
+              <div className="ds-stack max-w-[44rem]">
+                {proposition.body.map((p) => (
+                  <p key={p}>{p}</p>
+                ))}
+              </div>
+            </div>
+            <div>
+              <Meta>Theoretical distinctions</Meta>
+              <h3 className="mb-5 mt-3">{proposition.distinctionsTitle}</h3>
+              <dl className="m-0">
+                {proposition.distinctions.map((d) => (
+                  <div key={d.name} className="border-t border-[var(--ds-border)] py-5">
+                    <dt className="font-bold">{d.name}</dt>
+                    <dd className="m-0 mt-1">{d.text}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          </div>
+        </Wrap>
+      </Section>
+
+      <Section aria-labelledby="model">
+        <Wrap>
+          <SectionHeading id="model" number={next()} eyebrow="Domain architecture" title={model.title} lead={model.lead} />
+          <ol className="ds-cells" data-cols="7" aria-label="The seven domains">
+            {model.domains.map((d, i) => (
+              <li key={d.name}>
+                <Meta>D{two(i + 1)}</Meta>
+                <h3 className="!text-[22px]">{d.name}</h3>
+                <p className="text-[15px]">{d.text}</p>
+              </li>
+            ))}
+          </ol>
+          <Meta className="mb-4 mt-12">Eight interfaces / Select one to investigate</Meta>
+          <Explorer
+            layout="split"
+            dark
+            items={model.interfaces.map((f, i) => ({
+              name: f.name,
+              code: two(i + 1),
+              panel: (
+                <>
+                  <Meta>Interface {two(i + 1)} / Working concept</Meta>
+                  <p className="ds-explorer-title" aria-hidden="true">
+                    {f.name}
+                  </p>
+                  <BreakGlyph />
+                  <p className="ds-question">{f.question}</p>
+                  <Facts
+                    items={[
+                      ["Possible signal", f.signal],
+                      ["Evidence to investigate", f.evidence],
+                      ["Hypothetical example", f.example],
+                    ]}
+                  />
+                </>
+              ),
+            }))}
+          />
+          <Note className="mt-4">{model.note}</Note>
+        </Wrap>
+      </Section>
+
+      <Section tone="dark" aria-labelledby="mechanisms">
+        <Wrap>
+          <SectionHeading
+            id="mechanisms"
+            number={next()}
+            eyebrow="Proposed mechanisms"
+            title={mechanisms.title}
+            lead={mechanisms.lead}
+          />
+          <ol className="ds-cells" data-cols="5">
+            {mechanisms.items.map((m, i) => (
+              <li key={m.name}>
+                <Meta>M{two(i + 1)}</Meta>
+                <BreakGlyph offset={[7, 14, 20, 30, 40][i]} />
+                <h3 className="!text-[24px]">{m.name}.</h3>
+                <p>{m.text}</p>
+              </li>
+            ))}
+          </ol>
+          <Note className="mt-4">{mechanisms.note}</Note>
+        </Wrap>
+      </Section>
+
+      <Section aria-labelledby="applications">
+        <Wrap>
+          <SectionHeading
+            id="applications"
+            number={next()}
+            eyebrow="Illustrative application"
+            title={applications.title}
+            lead={applications.lead}
+          />
+          <Tabs
+            label="Hypothetical business situations"
+            items={applications.scenarios.map((s, i) => ({
+              id: `scenario-${i + 1}`,
+              label: s.sector,
+              content: (
+                <div className="ds-panel ds-quiet grid gap-8 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+                  <div className="grid content-start gap-4">
+                    <Meta>
+                      Scenario {two(i + 1)} / {s.sector}
+                    </Meta>
+                    <h3>{s.title}.</h3>
+                    <p>
+                      <Chip>{s.interface}</Chip>
+                    </p>
+                    <BreakGlyph />
+                  </div>
+                  <Facts
+                    items={[
+                      ["Potential disconnect", s.disconnect],
+                      ["Possible investigation", s.investigation],
+                    ]}
+                  />
+                </div>
+              ),
+            }))}
+          />
+        </Wrap>
+      </Section>
+
+      <Section tone="quiet" aria-labelledby="index">
+        <Wrap>
+          <div className="grid gap-12 lg:grid-cols-2">
+            <div>
+              <SectionHeading
+                id="index"
+                number={next()}
+                eyebrow="Measurement architecture"
+                title={index.title}
+                lead={index.lead}
+                className="!mb-6"
+              />
+              <div className="ds-stack max-w-[44rem]">
+                {index.body.map((p) => (
+                  <p key={p}>{p}</p>
+                ))}
+                <p className="font-bold">{index.caution}</p>
+                <Accordion summary={index.notesTitle}>
+                  <p>{index.notes}</p>
+                </Accordion>
+              </div>
+            </div>
+            <div className="ds-panel !bg-[var(--ds-paper)]">
+              <Meta>Instrument structure / 8 × 4</Meta>
+              <h3 className="mb-5 mt-3">{index.structureTitle}</h3>
+              <div aria-hidden="true" className="ds-meta grid grid-cols-4 gap-y-3 text-center">
+                {model.interfaces.flatMap((f, i) =>
+                  [1, 2, 3, 4].map((n) => (
+                    <span key={`${f.name}-${n}`}>{`I${i + 1}.${n}`}</span>
+                  )),
+                )}
+              </div>
+              <div className="ds-panel ds-dark mt-6">
+                <p className="ds-question">{index.formula}</p>
+                <p className="mt-2 text-[14px]">{index.formulaNote}</p>
+              </div>
+              <Note className="mt-4">{index.structureNote}</Note>
+            </div>
+          </div>
+        </Wrap>
+      </Section>
+
+      <Section aria-labelledby="boundaries">
+        <Wrap>
+          <div className="grid gap-12 lg:grid-cols-2">
+            <div>
+              <SectionHeading
+                id="boundaries"
+                number={next()}
+                eyebrow="Intellectual integrity"
+                title={integrity.title}
+                lead={integrity.lead}
+                className="!mb-6"
+              />
+              <div className="ds-stack max-w-[44rem]">
+                <p>{integrity.body}</p>
+                <Alert>{integrity.caution}</Alert>
+              </div>
+            </div>
+            <div>
+              {integrity.questions.map((q, i) => (
+                <Accordion key={q.name} summary={q.name} defaultOpen={i === 0}>
+                  <p>{q.text}</p>
+                </Accordion>
+              ))}
+            </div>
+          </div>
+        </Wrap>
+      </Section>
+
+      <Section tone="dark" aria-labelledby="system">
+        <Wrap>
+          <SectionHeading
+            id="system"
+            number={next()}
+            eyebrow="Connected intellectual system"
+            title={system.title}
+            lead={system.lead}
+          />
+          <ol className="ds-cells" data-cols="3">
+            {system.items.map((s, i) => {
+              const link = systemLinks[s.step];
+              return (
+                <li key={s.name}>
+                  <Meta>
+                    {two(i + 1)} / {s.step}
+                  </Meta>
+                  <h3 className="!text-[26px]">{s.name}.</h3>
+                  <p>{s.text}</p>
+                  {link ? (
+                    <p>
+                      <Link href={link.href} className="ds-action-link">
+                        {link.action}
+                      </Link>
+                    </p>
+                  ) : null}
+                </li>
+              );
+            })}
+          </ol>
+          <div className="mt-10 max-w-[46rem]">
+            <Meta>Savvy Research / Proposed study</Meta>
+            <p className="mt-3">{system.research}</p>
+          </div>
+        </Wrap>
+      </Section>
+    </>
+  );
+}

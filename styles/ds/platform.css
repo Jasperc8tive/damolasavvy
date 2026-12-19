@@ -972,6 +972,234 @@
     border-left: 3px solid var(--ds-brass);
   }
 
+  /* Framework pages (Boards 10.20.10 and 10.20.11).
+     Explorer: one ordered list. Each item holds its button and its panel, so
+     the panel opens directly below its button on small screens; wider screens
+     lift the open panel beside ("split") or below ("strip") the buttons. */
+  .ds-explorer {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border: 1px solid var(--ds-border);
+    border-radius: var(--ds-radius);
+    overflow: hidden;
+  }
+
+  .ds-explorer h3 {
+    font: inherit;
+    letter-spacing: 0;
+    margin: 0;
+  }
+
+  .ds-explorer-btn {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+    min-height: 56px;
+    padding: 12px 16px;
+    text-align: left;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.35;
+    color: var(--ds-heading);
+    background: transparent;
+    border: 0;
+    border-bottom: 1px solid var(--ds-border);
+    border-left: 4px solid transparent;
+  }
+
+  .ds-explorer-btn:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  .ds-explorer-btn:focus-visible {
+    outline-offset: -4px;
+  }
+
+  .ds-explorer-btn[aria-expanded="true"] {
+    background: var(--ds-quiet);
+    color: var(--ds-forest);
+    border-left-color: var(--ds-brass);
+    --ds-muted: var(--ds-green);
+    --ds-focus: var(--ds-forest);
+  }
+
+  .ds-explorer-btn small {
+    display: block;
+    font-size: 13px;
+    font-weight: 400;
+  }
+
+  .ds-explorer-panel {
+    display: grid;
+    align-content: start;
+    gap: 18px;
+    padding: 24px 20px 28px;
+    border-bottom: 1px solid var(--ds-border);
+  }
+
+  /* These grids set their own gaps. */
+  .ds-explorer-panel p + p,
+  .ds-cells p + p {
+    margin-top: 0;
+  }
+
+  .ds-explorer-panel[hidden] {
+    display: none;
+  }
+
+  .ds-explorer-title {
+    display: none;
+    font-family: var(--ds-display);
+    font-size: var(--ds-h3);
+    line-height: 1.15;
+    color: var(--ds-heading);
+  }
+
+  .ds-question {
+    font-family: var(--ds-display);
+    font-size: clamp(20px, 1.8vw, 25px);
+    line-height: 1.3;
+    color: var(--ds-heading);
+  }
+
+  .ds-facts {
+    display: grid;
+    gap: 16px;
+    margin: 0;
+  }
+
+  .ds-facts dd {
+    margin: 4px 0 0;
+  }
+
+  .ds-cells {
+    display: grid;
+    gap: 1px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    background: var(--ds-border);
+    border: 1px solid var(--ds-border);
+    border-radius: var(--ds-radius);
+    overflow: hidden;
+  }
+
+  .ds-cells > li {
+    display: grid;
+    align-content: start;
+    gap: 10px;
+    min-width: 0;
+    padding: 20px;
+    background: var(--ds-bg);
+  }
+
+  .ds-glyph {
+    display: block;
+    width: 100%;
+    max-width: 260px;
+    height: auto;
+  }
+
+  @media (min-width: 768px) {
+    .ds-cells[data-cols="3"] {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .ds-explorer {
+      display: grid;
+    }
+
+    .ds-explorer > li {
+      display: contents;
+    }
+
+    .ds-explorer-title {
+      display: block;
+    }
+
+    .ds-explorer[data-layout="split"] {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+      grid-template-rows: repeat(8, auto) 1fr;
+    }
+
+    .ds-explorer[data-layout="split"] h3 {
+      grid-column: 1;
+    }
+
+    .ds-explorer[data-layout="split"] .ds-explorer-panel {
+      grid-column: 2;
+      grid-row: 1 / -1;
+      padding: 32px;
+      border-bottom: 0;
+      border-left: 1px solid var(--ds-border);
+    }
+
+    .ds-explorer[data-layout="strip"] {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .ds-explorer[data-layout="strip"] .ds-explorer-btn {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 6px;
+      height: 100%;
+      padding: 18px 16px;
+      border-left: 0;
+      border-right: 1px solid var(--ds-border);
+      border-top: 4px solid transparent;
+    }
+
+    .ds-explorer[data-layout="strip"] .ds-explorer-btn[aria-expanded="true"] {
+      border-top-color: var(--ds-brass);
+    }
+
+    .ds-explorer[data-layout="strip"] .ds-explorer-arrow {
+      display: none;
+    }
+
+    .ds-explorer[data-layout="strip"] .ds-explorer-label {
+      font-family: var(--ds-display);
+      font-size: 25px;
+      font-weight: 400;
+    }
+
+    .ds-explorer[data-layout="strip"] .ds-explorer-label small {
+      font-family: var(--ds-body);
+      margin-top: 4px;
+    }
+
+    .ds-explorer[data-layout="strip"] .ds-explorer-panel {
+      order: 1;
+      grid-column: 1 / -1;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: 40px;
+      padding: 28px;
+      background: var(--ds-quiet);
+      border-bottom: 0;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .ds-cells[data-cols="5"] {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+
+    .ds-cells[data-cols="7"] {
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+    }
+
+    .ds-cells[data-cols="7"] > li {
+      padding: 18px 14px;
+    }
+
+    .ds-explorer[data-layout="strip"] {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+  }
+
   /* Catalogue-only helpers (design-system route). */
   .ds-swatch {
     display: flex;

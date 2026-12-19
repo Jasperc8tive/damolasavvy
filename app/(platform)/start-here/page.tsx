@@ -71,7 +71,12 @@ export default function StartHerePage() {
               </Tile>
             </li>
             <li>
-              <Tile meta="02 / Connections" title="Connect the disciplines.">
+              <Tile
+                meta="02 / Connections"
+                title="Connect the disciplines."
+                href={live.has("/frameworks/") ? "/frameworks/" : undefined}
+                action="Discover the frameworks"
+              >
                 <p>See how value, story, content, search and experience influence one another.</p>
               </Tile>
             </li>

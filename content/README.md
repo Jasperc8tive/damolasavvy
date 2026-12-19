@@ -10,6 +10,7 @@ MDX files with validated front-matter (decision D3). Schemas: `lib/content/schem
 | `work/` | `/work/<slug>/` (Phase 3) | case study |
 | `resources/` | `/resources/<slug>/` (Phase 5) | resource |
 | `conversations/` | `/conversations/<slug>/` (Phase 7) | conversation |
+| `frameworks/` | `/research/digital-disconnect/`, `/frameworks/connected-growth/` | framework (all copy is front-matter) |
 | `pages/` | standalone pages (Phase 3) | page |
 | `registry/series.json` | the 12 series | — |
 
