@@ -145,7 +145,7 @@ test.describe("publication gate", () => {
   });
 
   test("the real content folder is valid; only approved items are public", () => {
-    for (const type of ["perspectives", "insights", "research", "work", "resources", "conversations", "frameworks", "tools", "pages"] as const) {
+    for (const type of ["perspectives", "insights", "research", "work", "resources", "conversations", "frameworks", "tools", "advisory", "pages"] as const) {
       expect(() => loadAll(type)).not.toThrow();
     }
     expect(loadAll("perspectives").map((e) => e.slug)).toContain("draft-gate-check");
@@ -153,6 +153,7 @@ test.describe("publication gate", () => {
     expect(loadAll("frameworks").map((e) => e.href).sort()).toEqual(["/frameworks/connected-growth/", "/research/digital-disconnect/"]);
     expect(getPublic("frameworks")).toHaveLength(2);
     expect(getPublic("tools")).toHaveLength(1);
+    expect(getPublic("advisory")).toHaveLength(1);
     const urls = buildSitemap().map((e) => e.url);
     expect(urls.slice(0, 4)).toEqual(["/", "/about/", "/start-here/", "/contact/"].map((p) => absoluteUrl(p)));
     expect(urls).toContain(absoluteUrl("/work/rj4/"));

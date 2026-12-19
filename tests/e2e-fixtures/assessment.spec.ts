@@ -166,6 +166,8 @@ test.describe("self-assessment", () => {
     test(`${width}px: no axe issues and no overflow on any screen`, async ({ page }) => {
       test.setTimeout(120_000);
       await page.setViewportSize({ width, height: 900 });
+      // Measure settled colours, not a button caught halfway through its hover fade.
+      await page.emulateMedia({ reducedMotion: "reduce" });
       const check = async (name: string) => {
         const results = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"]).analyze();
         expect(results.violations.map((v) => `${name}: ${v.id} ${v.nodes[0]?.target}`)).toEqual([]);

@@ -18,6 +18,7 @@ import path from "node:path";
 import matter from "gray-matter";
 import type { z } from "zod";
 import {
+  advisorySchema,
   caseStudySchema,
   conversationSchema,
   frameworkSchema,
@@ -38,6 +39,7 @@ export const CONTENT_TYPES = {
   conversations: { dir: "conversations", schema: conversationSchema, route: "/conversations" },
   frameworks: { dir: "frameworks", schema: frameworkSchema, route: "/frameworks" },
   tools: { dir: "tools", schema: toolSchema, route: "/tools" },
+  advisory: { dir: "advisory", schema: advisorySchema, route: "" },
   pages: { dir: "pages", schema: pageSchema, route: "" },
 } as const;
 

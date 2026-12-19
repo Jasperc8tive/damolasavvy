@@ -8,9 +8,14 @@ Decisions recorded 18 December 2026: Mailchimp open and click tracking stays on.
 
 ## Privacy notice: add when the Advisory form and newsletter launch
 
+Advisory part (the section below, the Resend line and these two edits) approved by Damola on 19 December 2026. Apply it in the same deployment that switches the form on, and set `updatedAt`:
+
+- Opening: "such as a newsletter or an enquiry form" becomes "such as a newsletter".
+- The short version: "If you email us, we use" becomes "If you email us or send an enquiry, we use".
+
 ## Advisory enquiries
 
-When you send an enquiry through the Savvy Advisory form, we collect the details you enter: your name, email address, business name and website, the objective you describe, what you have tried before, your industry, timeline and investment range. The form asks for your consent before sending. We use the details to review your enquiry and reply. The message is delivered to us by email through Resend, an email delivery service.
+When you send an enquiry through the Savvy Advisory form, we collect the details you enter: your name, email address, business name, the objective you describe, what you have tried before, and, if you give them, your website, industry, area of interest, timeline and investment range. The form asks for your consent before sending. We use the details only to review your enquiry and reply; sending one does not add you to a mailing list. The message is delivered to us by email through Resend, an email delivery service, which keeps its own copy for 30 days. This website does not store enquiries.
 
 ## Newsletter
 

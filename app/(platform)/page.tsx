@@ -43,6 +43,7 @@ export default function HomePage() {
   const next = numberer();
 
   const legacy: Record<string, string> = { "#enquiry": "/contact/", "#contact": "/contact/" };
+  if (live.has("/advisory/")) legacy["#enquiry"] = "/advisory/#enquiry";
   if (live.has("/work/")) Object.assign(legacy, { "#work": "/work/", "#stories": "/work/" });
 
   return (

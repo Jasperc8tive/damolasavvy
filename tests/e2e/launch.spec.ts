@@ -8,7 +8,7 @@ import { expectValidJsonLd } from "../helpers/seo";
  * unfinished pages (D9), keyboard and mobile critical paths, accessibility,
  * the platform 404, and the old portfolio anchors.
  */
-const LAUNCH_PAGES = ["/", "/about/", "/start-here/", "/contact/", "/work/"];
+const LAUNCH_PAGES = ["/", "/about/", "/start-here/", "/contact/", "/work/", "/advisory/"];
 /** Layout and accessibility of these three: tests/e2e-fixtures/frameworks.spec.ts. */
 const FRAMEWORK_PAGES = ["/frameworks/", "/frameworks/connected-growth/", "/research/digital-disconnect/"];
 /** Full journey: tests/e2e-fixtures/assessment.spec.ts. */
@@ -64,7 +64,8 @@ test.describe("launch pages", () => {
     await header.getByRole("button", { name: "Apply" }).click();
     await expect(header.getByRole("link", { name: "Selected Work" })).toBeVisible();
     await expect(header.getByRole("link", { name: "Self-assessment" })).toBeVisible();
-    for (const missing of ["Research", "Newsletter", "Search", "Perspectives", "Advisory"]) {
+    await expect(header.getByRole("link", { name: "Advisory" })).toBeVisible();
+    for (const missing of ["Research", "Newsletter", "Search", "Perspectives"]) {
       await expect(page.getByRole("link", { name: missing, exact: true })).toHaveCount(0);
     }
     await expect(header.getByRole("button", { name: "Think" })).toHaveCount(0);
@@ -72,7 +73,7 @@ test.describe("launch pages", () => {
 
   test("old portfolio anchors forward to their new pages", async ({ page }) => {
     await page.goto("/#enquiry");
-    await expect(page).toHaveURL(/\/contact\/$/);
+    await expect(page).toHaveURL(/\/advisory\/#enquiry$/);
     await page.goto("/#contact");
     await expect(page).toHaveURL(/\/contact\/$/);
     await page.goto("/#work");

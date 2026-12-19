@@ -972,6 +972,97 @@
     border-left: 3px solid var(--ds-brass);
   }
 
+  /* Savvy Advisory (Board 10.20.16). */
+  .ds-steps {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    margin: 0 0 8px;
+    padding: 0;
+    list-style: none;
+    font-size: 13px;
+    color: var(--ds-muted);
+  }
+
+  .ds-steps li {
+    padding-top: 10px;
+    border-top: 3px solid var(--ds-quiet);
+  }
+
+  .ds-steps li[data-done] {
+    border-color: var(--ds-border);
+  }
+
+  .ds-steps li[aria-current="step"] {
+    border-color: var(--ds-heading);
+    color: var(--ds-heading);
+    font-weight: 700;
+  }
+
+  .ds-review {
+    margin: 0;
+  }
+
+  .ds-review > div {
+    display: grid;
+    gap: 4px;
+    padding: 12px 0;
+    border-top: 1px solid var(--ds-border);
+  }
+
+  .ds-review dt {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--ds-heading);
+  }
+
+  .ds-review dd {
+    margin: 0;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+
+  .ds-connected {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(28px, 4vw, 56px);
+    margin: 0;
+    padding: clamp(20px, 3vw, 44px);
+    list-style: none;
+    border-radius: var(--ds-radius);
+  }
+
+  /* The brass connection between the four stages, behind the boxes. */
+  .ds-connected::before {
+    content: "";
+    position: absolute;
+    inset: 27% 35%;
+    border: solid var(--ds-brass);
+    border-width: 2px 0;
+    background: linear-gradient(var(--ds-brass), var(--ds-brass)) center / 2px 100% no-repeat;
+  }
+
+  .ds-connected li {
+    position: relative;
+    display: grid;
+    align-content: space-between;
+    gap: 20px;
+    min-width: 0;
+    min-height: clamp(96px, 11vw, 140px);
+    padding: clamp(12px, 1.4vw, 20px);
+    border: 1px solid var(--ds-border);
+    background: var(--ds-forest);
+    overflow-wrap: anywhere;
+  }
+
+  @media (min-width: 640px) {
+    .ds-review > div {
+      grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+      gap: 16px;
+    }
+  }
+
   /* Self-assessment (Board 10.20.12). */
   .ds-choices {
     display: grid;
