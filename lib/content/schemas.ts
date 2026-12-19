@@ -386,6 +386,31 @@ export const toolSchema = z
   .strict()
   .superRefine(requirePublishedDate);
 
+/* ---------------------------------------------------------------- advisory */
+
+/** Savvy Advisory page (Board 10.20.16). It has no price, result or guarantee fields. */
+const items = (count: number) => z.object({ title: text, lead: text, items: z.array(step).length(count) }).strict();
+export const advisorySchema = z
+  .object({
+    ...base,
+    hero: z.object({ heading: text, emphasis: text, note: text, figure: z.array(text).length(4) }).strict(),
+    pathways: items(3),
+    process: items(4),
+    fit: z
+      .object({
+        title: text,
+        lead: text,
+        conditions: paragraphs,
+        reflection: z.object({ title: text, statements: paragraphs, all: text, some: text, note: text }).strict(),
+      })
+      .strict(),
+    enquiry: z.object({ title: text, lead: text, notice: text, prepareTitle: text, prepare: text }).strict(),
+    questions: z.object({ title: text, items: z.array(named).min(1) }).strict(),
+  })
+  .strict()
+  .superRefine(requirePublishedDate);
+
+export type Advisory = z.infer<typeof advisorySchema>;
 export type Assessment = z.infer<typeof toolSchema>;
 export type Theory = z.infer<typeof theorySchema>;
 export type Methodology = z.infer<typeof methodologySchema>;

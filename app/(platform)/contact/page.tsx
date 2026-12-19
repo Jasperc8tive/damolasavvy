@@ -1,8 +1,8 @@
 /**
  * Contact: honest channels only. Email and LinkedIn are the channels already
- * public on the current site. No form until Advisory (Phase 7) has a working,
- * consented one; nothing here pretends to send anything. Opening line from
- * Board 10.20.06 ("Continue the conversation").
+ * public on the current site. The enquiry form is on the Savvy Advisory page,
+ * linked here when that page is live. Opening line from Board 10.20.06
+ * ("Continue the conversation"); Advisory line from Board 10.20.16.
  */
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -65,6 +65,20 @@ export default function ContactPage() {
               <dd className="ds-note m-0">Professional updates and messages.</dd>
             </div>
           </dl>
+
+          {live.has("/advisory/") ? (
+            <section aria-labelledby="contact-advisory" className="ds-panel mt-5 grid max-w-[48rem] gap-2">
+              <h2 id="contact-advisory" className="!text-[26px]">
+                Savvy Advisory
+              </h2>
+              <p>Strategic collaboration for businesses that want to understand their customers, clarify their value and connect their digital decisions.</p>
+              <p>
+                <Link href="/advisory/" className="ds-action-link">
+                  Discuss your business
+                </Link>
+              </p>
+            </section>
+          ) : null}
 
           <Note className="mt-8 max-w-[48rem]">
             Please don’t send sensitive personal or financial information by email.

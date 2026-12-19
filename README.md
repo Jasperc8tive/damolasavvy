@@ -8,7 +8,7 @@ The website of **DamolaSavvy**, the knowledge platform of Damola Savvy (Damola D
 - Next.js 15 (App Router) · React 19 · TypeScript
 - Tailwind CSS 3 with CSS custom-property design tokens
 - Fonts: Newsreader, Manrope, IBM Plex Mono, self-hosted via `next/font`
-- Resend behind `/api/enquiry` (kept from the portfolio until the Advisory form replaces it)
+- Resend behind `/api/enquiry/`, used by the Savvy Advisory form
 - Playwright + axe-core for end-to-end and accessibility tests
 - Hosted on Vercel
 
@@ -18,7 +18,7 @@ app/
   layout.tsx            platform frame: fonts, header, footer, site structured data
   (platform)/           homepage, about, start-here, contact, policy pages, work,
                         perspectives, insights, design-system (not in production)
-  api/enquiry/          enquiry endpoint (Resend), kept until Advisory
+  api/enquiry/          Savvy Advisory enquiry endpoint (Resend)
 components/
   ds/                   design-system components (Board 10.20.17)
   content/              publication, case-study and standalone-page templates
@@ -43,7 +43,11 @@ npm run test:e2e     # unit + both builds; uses installed Chrome locally
 ```
 
 ## Environment variables
-See `.env.example`. The enquiry form needs `RESEND_API_KEY`, `ENQUIRY_TO_EMAIL` and `ENQUIRY_FROM_EMAIL`.
+See `.env.example`. The Savvy Advisory form appears only in builds that have `RESEND_API_KEY` and a Privacy notice with the "Advisory enquiries" section (approved wording in `content/pending/`); otherwise the page offers the email address instead. Redeploy after adding or removing the key.
+
+Until a domain is verified in Resend, its shared sender delivers only to the address the Resend account is registered with, so that must be the address that receives enquiries.
+
+For a lasting rate limit, add a Vercel Firewall rule: Request Path equals `/api/enquiry/`, rate limit by IP address, fixed window.
 
 ## Media
 Raw screen recordings in `Assets/` and root-level media are kept on disk but not committed (decision D8). Web-ready video lives in `public/videos/`.

@@ -108,7 +108,17 @@ test.describe("real content build", () => {
     expect((await request.get("/search-index.json", { maxRedirects: 0 })).status()).toBe(200);
   });
 
-  test("the old enquiry API still answers at its old address", async ({ request }) => {
+  test("Advisory is published, with the email address while the form is switched off", async ({ request, page }) => {
+    test.skip(!!process.env.RESEND_API_KEY, "The form is switched on in this build: see tests/e2e-fixtures/advisory.spec.ts");
+    expect((await page.goto("/advisory/"))?.status()).toBe(200);
+    await expect(page.locator("main")).not.toContainText("Not published");
+    const enquiry = page.getByRole("region", { name: "Tell me about your business." });
+    await expect(enquiry.locator("form")).toHaveCount(0);
+    await expect(enquiry.locator('a[href^="mailto:"]')).toHaveCount(1);
+    expect(await (await request.get("/sitemap.xml")).text()).toContain("<loc>https://damolasavvy.vercel.app/advisory/</loc>");
+  });
+
+  test("the enquiry address rejects anything that is not an enquiry", async ({ request }) => {
     // Invalid body: the handler rejects it before any email is sent.
     const res = await request.post("/api/enquiry", { data: "not json", headers: { "content-type": "application/json" } });
     expect(res.status()).toBe(400);
