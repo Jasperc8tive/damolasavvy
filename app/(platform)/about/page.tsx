@@ -9,7 +9,7 @@ import type { Metadata } from "next";
 import { Button } from "@/components/ds/Button";
 import { Section, Wrap } from "@/components/ds/Layout";
 import { Lead, Meta, Note } from "@/components/ds/Text";
-import { Breadcrumbs } from "@/components/content/PublicationView";
+import { Breadcrumbs } from "@/components/content/Breadcrumbs";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { ConnectedField, FieldBand, GapDrawing, LayersDrawing, TerritoryIcon, byPlate } from "@/components/site/Artwork";
 import { Arrow, ArrowLink, Eyebrow, Portrait, SplitHeading } from "@/components/site/Editorial";

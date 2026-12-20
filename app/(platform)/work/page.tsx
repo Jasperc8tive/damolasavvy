@@ -7,7 +7,7 @@ import { notFound } from "next/navigation";
 import { Button } from "@/components/ds/Button";
 import { Section, Wrap } from "@/components/ds/Layout";
 import { Lead, Meta, Note } from "@/components/ds/Text";
-import { Breadcrumbs } from "@/components/content/PublicationView";
+import { Breadcrumbs } from "@/components/content/Breadcrumbs";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { DecisionField, WorkPlate, byPlate } from "@/components/site/Artwork";
 import { Arrow, Eyebrow, ProjectCard, SplitHeading } from "@/components/site/Editorial";

@@ -1,13 +1,18 @@
 import Link from "next/link";
-import { Alert, Chip, Lead, Meta } from "@/components/ds/Text";
-import { Reading, Section, Wrap } from "@/components/ds/Layout";
+import { Alert, Meta } from "@/components/ds/Text";
+import { Section, Wrap } from "@/components/ds/Layout";
 import { Card } from "@/components/ds/Card";
 import { Cover } from "@/components/ds/Cover";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { classification, type Entry } from "@/lib/content/loader";
+import { ArrowLink, SplitHeading } from "@/components/site/Editorial";
+import { HubCard } from "@/components/site/Hub";
+import { classification, getRenderable, type Entry } from "@/lib/content/loader";
 import { headingsOf, renderMdx } from "@/lib/content/mdx";
-import { PUBLICATION_STATUSES } from "@/lib/ds/taxonomy";
+import { isLive } from "@/lib/ds/live";
+import { BRAND, PUBLICATION_STATUSES } from "@/lib/ds/taxonomy";
 import { articleLd, breadcrumbLd } from "@/lib/seo/jsonld";
+import { Breadcrumbs } from "./Breadcrumbs";
+import { ReadingTools } from "./ReadingTools";
 
 type Pub = Entry<"perspectives" | "insights">;
 
@@ -23,35 +28,59 @@ export function formatDate(iso?: string) {
   });
 }
 
-export function Breadcrumbs({ trail }: { trail: { name: string; path: string }[] }) {
-  return (
-    <nav aria-label="Breadcrumb" className="mb-6">
-      <ol className="ds-meta m-0 flex list-none flex-wrap items-center gap-x-2 p-0">
-        {trail.map((t, i) => (
-          <li key={t.path} className="flex items-center gap-2">
-            {i > 0 ? <span aria-hidden="true">/</span> : null}
-            {i === trail.length - 1 ? (
-              <span aria-current="page">{t.name}</span>
-            ) : (
-              <Link href={t.path} className="ds-action-link">{t.name}</Link>
-            )}
-          </li>
-        ))}
-      </ol>
-    </nav>
-  );
-}
-
 /** Reading time at about 230 words a minute, never less than a minute. */
 function readingMinutes(body: string) {
   return Math.max(1, Math.round(body.split(/\s+/).filter(Boolean).length / 230));
 }
 
+/** Where to read on: other public writing first, then the frameworks and the self-assessment. */
+function readNext(entry: Pub) {
+  const others = (["perspectives", "insights"] as const)
+    .flatMap((type) => getRenderable(type) as Pub[])
+    .filter((e) => e.href !== entry.href)
+    .slice(0, 2)
+    .map((e) => ({
+      motif: "overlap" as const,
+      meta: `${classification(e).series.title} / ${e.data.format}`,
+      title: e.data.title,
+      text: e.data.description,
+      href: e.href,
+      action: `Read the ${e.data.format.toLowerCase()}`,
+    }));
+  const ideas = [
+    {
+      motif: "gap" as const,
+      meta: "Working theory",
+      title: "The Digital Disconnect Theory",
+      text: "A developing conceptual model for strategic misalignment.",
+      href: "/research/digital-disconnect/",
+      action: "Explore the theory",
+    },
+    {
+      motif: "layers" as const,
+      meta: "Proposed methodology",
+      title: "The Connected Growth Framework",
+      text: "Connect people, value, story, content, search and experience through measurement and learning.",
+      href: "/frameworks/connected-growth/",
+      action: "Explore the framework",
+    },
+    {
+      motif: "loop" as const,
+      meta: "Self-assessment",
+      title: "Digital Alignment Self-Assessment",
+      text: "Reflect on the connections between eight strategic business interfaces.",
+      href: "/tools/digital-alignment-self-assessment/",
+      action: "Open the self-assessment",
+    },
+  ].filter((i) => isLive(i.href));
+  return [...others, ...ideas].slice(0, 3);
+}
+
 /**
- * Publication template, after Board 10.20.08 (editorial reading): series line,
- * centred header with format, territory and evidence classification, byline
- * with reading time, optional cover, contents beside the text on wide screens
- * (above it on small ones), then sources and update history.
+ * Publication template, after the article page in Damola's website source
+ * package: journal line, centred title, cover, then contents, text and
+ * reading tools side by side (stacked on phones). Classification, dates,
+ * sources and updates close the piece, with the author and where to read on.
  */
 export async function PublicationView({ entry }: { entry: Pub }) {
   const { data } = entry;
@@ -59,11 +88,29 @@ export async function PublicationView({ entry }: { entry: Pub }) {
   const headings = headingsOf(entry.body);
   const content = await renderMdx(entry.body);
   const section = SECTION_LABEL[entry.type];
+  const format = data.format.toLowerCase();
+  const seriesHref = `/insights/series/${series.slug}/`;
   const trail = [
     { name: "Home", path: "/" },
     { name: section, path: `/${entry.type}/` },
     { name: data.title, path: entry.href },
   ];
+  const next = readNext(entry);
+
+  const contents = (
+    <ol className="ds-contents">
+      {headings.map((h, i) => (
+        <li key={h.id}>
+          <a href={`#${h.id}`}>
+            <span className="ds-meta" aria-hidden="true">
+              {String(i + 1).padStart(2, "0")}
+            </span>
+            {h.text}
+          </a>
+        </li>
+      ))}
+    </ol>
+  );
 
   return (
     <article>
@@ -84,7 +131,7 @@ export async function PublicationView({ entry }: { entry: Pub }) {
         />
       ) : null}
 
-      <Section className="!pb-10">
+      <Section className="!pb-10 !pt-12">
         <Wrap>
           <Breadcrumbs trail={trail} />
           {!entry.isPublic ? (
@@ -93,122 +140,153 @@ export async function PublicationView({ entry }: { entry: Pub }) {
             </Alert>
           ) : null}
           <div className="ds-between border-b border-[var(--ds-border)] pb-4">
-            <p className="m-0 font-ds-display text-[24px] italic">
-              <Link href={`/insights/series/${series.slug}/`} className="!no-underline hover:!underline">
-                {series.title}.
+            <p className="ds-essay-journal">
+              <Link href={entry.type === "perspectives" ? "/perspectives/" : seriesHref}>
+                {entry.type === "perspectives" ? "The Savvy Perspective" : series.title}.
               </Link>
             </p>
             <Meta>
               {data.format} / {data.id}
             </Meta>
           </div>
-          <header className="mx-auto mt-12 max-w-[52rem] text-center">
+          <header className="ds-essay-head">
             <Meta>
               {data.format} · {territory} · {data.evidence}
             </Meta>
-            <h1 className="mt-5">{data.title}</h1>
-            <Lead className="mx-auto mt-6 max-w-[40rem]">{data.description}</Lead>
-            <p className="ds-note mt-6">
-              By <strong>{data.author}</strong> · {readingMinutes(entry.body)} min read
-              {data.publishedAt ? (
-                <>
-                  {" "}
-                  · Published <time dateTime={data.publishedAt}>{formatDate(data.publishedAt)}</time>
-                </>
-              ) : null}
-              {data.updatedAt ? (
-                <>
-                  {" "}
-                  · Updated <time dateTime={data.updatedAt}>{formatDate(data.updatedAt)}</time>
-                </>
-              ) : null}
-            </p>
+            <h1>{data.title}</h1>
+            <p className="ds-essay-dek">{data.description}</p>
+            <div className="ds-byline">
+              <strong>{data.author}</strong>
+              <Meta>
+                {BRAND.fullName} · {readingMinutes(entry.body)} min read
+                {data.publishedAt ? (
+                  <>
+                    {" · "}
+                    <time dateTime={data.publishedAt}>{formatDate(data.publishedAt)}</time>
+                  </>
+                ) : null}
+              </Meta>
+            </div>
           </header>
-          {data.cover ? <Cover motif={data.cover} meta={series.title} className="mt-12 !aspect-[16/5]" /> : null}
+          {data.cover ? <Cover motif={data.cover} meta={BRAND.creativeDirection} className="ds-essay-cover" /> : null}
         </Wrap>
       </Section>
 
-      <Section className="!pt-0">
+      <Section className="ds-ruled !pt-0">
         <Wrap>
-          <div className="grid gap-10 lg:grid-cols-[15rem_minmax(0,1fr)] lg:gap-16">
-            <aside className="lg:sticky lg:top-24 lg:self-start">
+          <div className="ds-essay">
+            <aside className="ds-essay-side" aria-label={`About this ${format}`}>
               {headings.length > 1 ? (
-                <nav aria-labelledby="toc-title">
-                  <h2 id="toc-title" className="ds-meta !font-ds-mono !text-[12px] !tracking-[.06em]">
-                    In this {data.format.toLowerCase()}
-                  </h2>
-                  <ol className="mt-3 grid list-none gap-0 p-0">
-                    {headings.map((h, i) => (
-                      <li key={h.id} className="border-b border-[var(--ds-border)] py-2">
-                        <a href={`#${h.id}`} className="grid grid-cols-[2rem_1fr] text-[15px] !no-underline hover:!underline">
-                          <span className="ds-meta" aria-hidden="true">
-                            {String(i + 1).padStart(2, "0")}
-                          </span>
-                          {h.text}
-                        </a>
-                      </li>
-                    ))}
-                  </ol>
-                </nav>
+                <>
+                  <nav aria-label={`In this ${format}`}>
+                    <p className="ds-meta">In this {format}</p>
+                    {contents}
+                  </nav>
+                  <details>
+                    <summary>
+                      In this {format} · {headings.length} sections
+                    </summary>
+                    {contents}
+                  </details>
+                </>
               ) : null}
-              <ul className="ds-row m-0 mt-6 list-none p-0">
-                <li>
-                  <Chip>{data.evidence}</Chip>
-                </li>
-                <li>
-                  <Chip>Territory: {territory}</Chip>
-                </li>
-                <li>
-                  <Chip>Collection: {collection}</Chip>
-                </li>
-              </ul>
             </aside>
+            <ReadingTools target="reading" format={format} />
+            <div id="reading" className="ds-essay-text">
+              <div className="ds-prose">{content}</div>
 
-            <div>
-              <Reading className="ds-prose !mx-0">{content}</Reading>
+              <section aria-labelledby="notes-title" className="ds-essay-notes">
+                <Meta>Editorial transparency</Meta>
+                <h2 id="notes-title">Evidence and reading notes</h2>
+                <dl>
+                  <dt>Classification</dt>
+                  <dd>{data.evidence}</dd>
+                  <dt>Series</dt>
+                  <dd>{entry.isPublic ? <Link href={seriesHref}>{series.title}</Link> : series.title}</dd>
+                  <dt>Territory</dt>
+                  <dd>{territory}</dd>
+                  <dt>Collection</dt>
+                  <dd>{collection}</dd>
+                  {data.publishedAt ? (
+                    <>
+                      <dt>Published</dt>
+                      <dd>{formatDate(data.publishedAt)}</dd>
+                    </>
+                  ) : null}
+                  {data.updatedAt ? (
+                    <>
+                      <dt>Updated</dt>
+                      <dd>
+                        <time dateTime={data.updatedAt}>{formatDate(data.updatedAt)}</time>
+                      </dd>
+                    </>
+                  ) : null}
+                </dl>
+                {data.sources.length ? (
+                  <>
+                    <h3>Sources</h3>
+                    <ol>
+                      {data.sources.map((s) => (
+                        <li key={s.title}>
+                          {s.url ? (
+                            <a href={s.url} rel="noopener noreferrer">
+                              {s.title}
+                            </a>
+                          ) : (
+                            s.title
+                          )}
+                          {s.publisher ? `, ${s.publisher}` : ""}
+                          {s.date ? ` (${s.date})` : ""}
+                          {s.note ? <span className="ds-note block">{s.note}</span> : null}
+                        </li>
+                      ))}
+                    </ol>
+                  </>
+                ) : null}
+                {data.updates.length ? (
+                  <>
+                    <h3>Update history</h3>
+                    <ul>
+                      {data.updates.map((u) => (
+                        <li key={`${u.date}-${u.note}`}>
+                          <time dateTime={u.date}>{formatDate(u.date)}</time>: {u.note}
+                        </li>
+                      ))}
+                    </ul>
+                  </>
+                ) : null}
+              </section>
 
-              {data.sources.length ? (
-                <section aria-labelledby="sources-title" className="ds-reading !mx-0 mt-12">
-                  <h2 id="sources-title" className="!text-[28px]">
-                    Sources
-                  </h2>
-                  <ol className="mt-4 grid list-decimal gap-2 pl-5">
-                    {data.sources.map((s) => (
-                      <li key={s.title}>
-                        {s.url ? (
-                          <a href={s.url} rel="noopener noreferrer">
-                            {s.title}
-                          </a>
-                        ) : (
-                          s.title
-                        )}
-                        {s.publisher ? `, ${s.publisher}` : ""}
-                        {s.date ? ` (${s.date})` : ""}
-                        {s.note ? <span className="ds-note block">{s.note}</span> : null}
-                      </li>
-                    ))}
-                  </ol>
-                </section>
-              ) : null}
-
-              {data.updates.length ? (
-                <section aria-labelledby="updates-title" className="ds-reading !mx-0 mt-12">
-                  <h2 id="updates-title" className="!text-[28px]">
-                    Update history
-                  </h2>
-                  <ul className="mt-4 grid list-disc gap-2 pl-5">
-                    {data.updates.map((u) => (
-                      <li key={`${u.date}-${u.note}`}>
-                        <time dateTime={u.date}>{formatDate(u.date)}</time>: {u.note}
-                      </li>
-                    ))}
-                  </ul>
-                </section>
-              ) : null}
+              <section aria-labelledby="author-title" className="ds-essay-author">
+                <Meta>About the author</Meta>
+                <h2 id="author-title">{BRAND.fullName}.</h2>
+                <p>
+                  Publishing as {BRAND.author}. {BRAND.designation} exploring customer intelligence, storytelling, search
+                  and website architecture.
+                </p>
+                <ArrowLink href="/about/">Author profile</ArrowLink>
+              </section>
             </div>
           </div>
         </Wrap>
       </Section>
+
+      {next.length ? (
+        <Section aria-labelledby="read-next" className="ds-read-next">
+          <Wrap>
+            <SplitHeading id="read-next" eyebrow="Continue the inquiry" title="Read across the connections." />
+            <ul className="ds-thirds m-0 list-none p-0">
+              {next.map((n) => (
+                <li key={n.href}>
+                  <HubCard motif={n.motif} meta={n.meta} title={n.title} href={n.href} action={n.action}>
+                    {n.text}
+                  </HubCard>
+                </li>
+              ))}
+            </ul>
+          </Wrap>
+        </Section>
+      ) : null}
     </article>
   );
 }

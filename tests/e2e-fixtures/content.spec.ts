@@ -37,13 +37,42 @@ test.describe("published template", () => {
   test("shows classification, contents, sources and update history", async ({ page }) => {
     await page.goto(ESSAY);
     await expect(page.getByText("Working concept", { exact: true }).first()).toBeVisible();
-    await expect(page.getByText("Territory: Integration")).toBeVisible();
+    await expect(page.locator(".ds-essay-notes dl")).toContainText("TerritoryIntegration");
     const toc = page.getByRole("navigation", { name: "In this essay" });
     await expect(toc.getByRole("link", { name: "First section" })).toHaveAttribute("href", "#first-section");
     await expect(page.locator("h2#first-section")).toBeVisible();
     await expect(page.getByRole("heading", { name: "Sources" })).toBeVisible();
     await expect(page.getByRole("heading", { name: "Update history" })).toBeVisible();
     await expect(page.getByRole("navigation", { name: "Breadcrumb" })).toContainText("Perspectives");
+  });
+
+  test("reading tools change the text size, copy the link and follow progress", async ({ page, context }) => {
+    await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+    await page.goto(ESSAY);
+    const prose = page.locator("#reading > .ds-prose");
+    const size = () => prose.evaluate((el) => parseFloat(getComputedStyle(el).fontSize));
+    const before = await size();
+    const tools = page.getByRole("group", { name: "Reading tools" });
+    await tools.getByRole("button", { name: "Larger text" }).click();
+    expect(await size()).toBeGreaterThan(before);
+    await expect(tools.getByRole("button", { name: "Larger text" })).toHaveAttribute("aria-pressed", "true");
+    await tools.getByRole("button", { name: "Copy link" }).click();
+    await expect(tools.getByRole("status")).toHaveText("Link copied.");
+    expect(await page.evaluate(() => navigator.clipboard.readText())).toMatch(/fixture-published-essay\/$/);
+    await page.evaluate(() => window.scrollTo({ top: document.body.scrollHeight, behavior: "instant" }));
+    await expect(page.locator(".ds-read-share")).toHaveText("100% read");
+  });
+
+  test("the journal and essay link only to live pages and fit a small phone", async ({ page, request }) => {
+    await page.setViewportSize({ width: 320, height: 700 });
+    for (const path of ["/perspectives/", ESSAY]) {
+      await page.goto(path);
+      await expect(page.locator("h1")).toHaveCount(1);
+      await expect(page.locator("main")).not.toContainText(/subscribe|preview|planned|prototype/i);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0);
+      const hrefs = await page.locator('main a[href^="/"]').evaluateAll((all) => all.map((a) => a.getAttribute("href")!));
+      for (const href of new Set(hrefs)) expect((await request.get(href)).status(), `${path} → ${href}`).toBe(200);
+    }
   });
 
   test("structured data is valid: WebSite, Organization, Person, Article, BreadcrumbList", async ({ page }) => {
@@ -62,7 +91,7 @@ test.describe("published template", () => {
   });
 
   test("no serious or critical accessibility issues", async ({ page }) => {
-    for (const p of [ESSAY, "/insights/series/the-savvy-perspective/"]) {
+    for (const p of ["/perspectives/", ESSAY, "/insights/series/the-savvy-perspective/"]) {
       await page.goto(p);
       const results = await (await axe(page)).withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"]).analyze();
       const blocking = results.violations.filter((v) => v.impact === "serious" || v.impact === "critical");

@@ -5,6 +5,7 @@
  */
 import type { Metadata } from "next";
 import { Button } from "@/components/ds/Button";
+import { Cover } from "@/components/ds/Cover";
 import { Section, Wrap } from "@/components/ds/Layout";
 import { Meta } from "@/components/ds/Text";
 import { numberer } from "@/components/site/Blocks";
@@ -61,6 +62,7 @@ export default function ThinkPage() {
             <HubCard
               wide
               motif="field"
+              art={featured.data.cover ? <Cover motif={featured.data.cover} /> : undefined}
               meta={`${featured.data.format} / ${featured.data.evidence}`}
               title={featured.data.title}
               href={featured.href}

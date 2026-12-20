@@ -148,7 +148,7 @@ export default function HomePage() {
           <Wrap>
             <SplitHeading
               id="journal"
-              eyebrow={eyebrow("Independent editorial journal")}
+              eyebrow={eyebrow("Editorial journal")}
               title="The Savvy Perspective."
               lead="Ideas worth investigating, from the human behind the purchase to the architecture of digital experiences."
             />

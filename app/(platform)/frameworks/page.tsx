@@ -7,7 +7,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Section, Wrap } from "@/components/ds/Layout";
 import { Lead, Meta } from "@/components/ds/Text";
-import { Breadcrumbs } from "@/components/content/PublicationView";
+import { Breadcrumbs } from "@/components/content/Breadcrumbs";
 import { FRAMEWORKS_TITLE } from "@/components/frameworks/shared";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { Tile, TileGrid } from "@/components/site/Blocks";

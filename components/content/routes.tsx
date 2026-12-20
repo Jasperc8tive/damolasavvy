@@ -11,7 +11,8 @@ import { classification, getRenderable, getRenderableBySlug } from "@/lib/conten
 import { breadcrumbLd, collectionLd } from "@/lib/seo/jsonld";
 import { pageMetadata } from "@/lib/seo/metadata";
 import { renderOgImage } from "@/lib/seo/og";
-import { Breadcrumbs, PublicationList, PublicationView } from "./PublicationView";
+import { Breadcrumbs } from "./Breadcrumbs";
+import { PublicationList, PublicationView } from "./PublicationView";
 
 export type PubType = "perspectives" | "insights";
 export type SlugParams = { params: Promise<{ slug: string }> };
