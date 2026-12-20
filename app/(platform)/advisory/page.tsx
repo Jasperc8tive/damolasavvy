@@ -12,7 +12,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { EnquiryForm } from "@/components/advisory/EnquiryForm";
 import { Suitability } from "@/components/advisory/Suitability";
-import { Breadcrumbs } from "@/components/content/PublicationView";
+import { Breadcrumbs } from "@/components/content/Breadcrumbs";
 import { Button } from "@/components/ds/Button";
 import { Accordion } from "@/components/ds/Feedback";
 import { Section, Wrap } from "@/components/ds/Layout";

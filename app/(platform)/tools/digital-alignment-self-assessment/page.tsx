@@ -6,7 +6,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { SelfAssessment } from "@/components/assessment/SelfAssessment";
-import { Breadcrumbs } from "@/components/content/PublicationView";
+import { Breadcrumbs } from "@/components/content/Breadcrumbs";
 import { Wrap } from "@/components/ds/Layout";
 import { Alert } from "@/components/ds/Text";
 import { JsonLd } from "@/components/seo/JsonLd";

@@ -2,7 +2,7 @@
 import type { Metadata } from "next";
 import { Section, Wrap } from "@/components/ds/Layout";
 import { Lead } from "@/components/ds/Text";
-import { Breadcrumbs } from "@/components/content/PublicationView";
+import { Breadcrumbs } from "@/components/content/Breadcrumbs";
 import { Eyebrow } from "@/components/site/Editorial";
 import { SiteSearch } from "@/components/site/SiteSearch";
 import { buildPageIndex } from "@/lib/content/search-index";

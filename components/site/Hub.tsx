@@ -7,7 +7,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { Meta } from "@/components/ds/Text";
 import { Section, Wrap } from "@/components/ds/Layout";
-import { Breadcrumbs } from "@/components/content/PublicationView";
+import { Breadcrumbs } from "@/components/content/Breadcrumbs";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { HubDrawing, type HubMotif } from "@/components/site/Artwork";
 import { Arrow, ArrowLink, Eyebrow, SplitHeading } from "@/components/site/Editorial";
@@ -88,6 +88,7 @@ export function HubOpening({
 /** A card with its drawing on top. `wide` sets the drawing beside the words. */
 export function HubCard({
   motif,
+  art,
   meta,
   title,
   children,
@@ -96,6 +97,8 @@ export function HubCard({
   wide = false,
 }: {
   motif: HubMotif;
+  /** Used in place of the drawing, for a piece with its own cover. */
+  art?: ReactNode;
   meta: string;
   title: string;
   children: ReactNode;
@@ -105,7 +108,7 @@ export function HubCard({
 }) {
   return (
     <article className="ds-hub-card" data-wide={wide || undefined}>
-      <HubDrawing motif={motif} />
+      {art ?? <HubDrawing motif={motif} />}
       <div>
         <Meta>{meta}</Meta>
         <h3>{title}</h3>

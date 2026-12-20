@@ -2384,6 +2384,408 @@
     }
   }
 
+  /* The Savvy Perspective: journal front page. */
+  .ds-nameplate {
+    text-align: center;
+  }
+
+  .ds-nameplate > .ds-between {
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--ds-hairline);
+  }
+
+  .ds-nameplate h1 {
+    padding-block: clamp(18px, 2.6vw, 32px);
+    font-size: clamp(46px, 9vw, 124px);
+    line-height: 1;
+    letter-spacing: -0.055em;
+  }
+
+  .ds-nameplate h1 em {
+    color: var(--ds-muted);
+  }
+
+  .ds-nameplate > p {
+    padding-block: 14px;
+    border-top: 1px solid var(--ds-hairline);
+  }
+
+  .ds-feature {
+    display: grid;
+    gap: clamp(28px, 4vw, 64px);
+  }
+
+  .ds-feature > div:first-child {
+    display: grid;
+    align-content: center;
+    justify-items: start;
+    gap: 20px;
+  }
+
+  .ds-feature h2 {
+    font-size: clamp(42px, 5vw, 72px);
+    line-height: 1.02;
+    letter-spacing: -0.045em;
+  }
+
+  .ds-feature > .ds-cover {
+    aspect-ratio: 4 / 3;
+  }
+
+  .ds-feature-figure {
+    display: grid;
+    align-content: center;
+    gap: 12px;
+    margin: 0;
+  }
+
+  .ds-feature-figure > .ds-art {
+    border: 1px solid var(--ds-sage);
+  }
+
+  /* Essay reading page. */
+  .ds-essay-journal {
+    font: italic 400 clamp(22px, 2.4vw, 32px) / 1.2 var(--ds-display);
+  }
+
+  .ds-root .ds-essay-journal a:not(:hover) {
+    text-decoration: none;
+  }
+
+  .ds-essay-head {
+    display: grid;
+    justify-items: center;
+    gap: 22px;
+    max-width: 62rem;
+    margin: clamp(36px, 5vw, 72px) auto clamp(32px, 4vw, 52px);
+    text-align: center;
+  }
+
+  .ds-essay-head h1 {
+    font-size: clamp(42px, 6.6vw, 88px);
+    line-height: 1.02;
+    letter-spacing: -0.045em;
+  }
+
+  .ds-essay-dek {
+    max-width: 44rem;
+    font-family: var(--ds-display);
+    font-size: clamp(21px, 2.1vw, 28px);
+    line-height: 1.35;
+    text-wrap: balance;
+  }
+
+  .ds-byline {
+    display: grid;
+    gap: 4px;
+  }
+
+  .ds-byline time {
+    white-space: nowrap;
+  }
+
+  .ds-essay {
+    display: grid;
+    gap: 28px;
+  }
+
+  .ds-essay-side > nav {
+    display: none;
+  }
+
+  .ds-essay-side details {
+    padding: 4px 16px;
+    border: 1px solid var(--ds-hairline);
+  }
+
+  .ds-essay-side summary {
+    min-height: var(--ds-touch);
+    align-content: center;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .ds-contents {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .ds-contents li {
+    border-top: 1px solid var(--ds-hairline);
+  }
+
+  .ds-root .ds-contents a {
+    display: grid;
+    grid-template-columns: 2rem 1fr;
+    align-items: baseline;
+    padding-block: 11px;
+    font-size: 15px;
+    line-height: 1.4;
+    text-decoration: none;
+  }
+
+  .ds-root .ds-contents a:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  .ds-read-tools {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .ds-read-tools > .ds-meta {
+    display: none;
+  }
+
+  .ds-read-tools button {
+    min-width: var(--ds-touch);
+    min-height: var(--ds-touch);
+    padding: 8px 14px;
+    border: 1px solid var(--ds-sage);
+    background: transparent;
+    color: var(--ds-heading);
+    font-size: 14px;
+    font-weight: 700;
+  }
+
+  .ds-read-tools button:hover {
+    background: var(--ds-quiet);
+    color: var(--ds-forest);
+  }
+
+  .ds-read-tools button[aria-pressed="true"] {
+    background: var(--ds-forest);
+    color: var(--ds-paper);
+  }
+
+  .ds-read-sizes {
+    display: flex;
+  }
+
+  .ds-read-sizes button + button {
+    border-left: 0;
+  }
+
+  .ds-read-status {
+    font-size: 14px;
+  }
+
+  .ds-read-status:empty {
+    display: none;
+  }
+
+  .ds-read-bar {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 30;
+    height: 3px;
+    pointer-events: none;
+  }
+
+  .ds-read-bar > span {
+    display: block;
+    height: 100%;
+    background: var(--ds-brass);
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+
+  .ds-essay-text {
+    min-width: 0;
+    max-width: var(--ds-reading);
+  }
+
+  .ds-essay-text > .ds-prose {
+    font-size: calc(var(--ds-reading-size) * var(--ds-read-scale, 1));
+    line-height: 1.72;
+    counter-reset: chapter;
+  }
+
+  .ds-essay-text > .ds-prose > h2 {
+    margin-top: 1.5em;
+    padding-top: 0.9em;
+    border-top: 1px solid var(--ds-hairline);
+    font-size: clamp(32px, 3.2vw, 44px);
+    line-height: 1.1;
+    counter-increment: chapter;
+  }
+
+  /* Matches the number in the contents list. Empty text for screen readers. */
+  .ds-essay-text > .ds-prose > h2::before {
+    content: counter(chapter, decimal-leading-zero);
+    content: counter(chapter, decimal-leading-zero) / "";
+    display: block;
+    margin-bottom: 14px;
+    font: 400 var(--ds-meta-size) / 1.5 var(--ds-mono);
+    letter-spacing: 0.06em;
+    color: var(--ds-muted);
+  }
+
+  .ds-essay-notes,
+  .ds-essay-author {
+    margin-top: clamp(40px, 5vw, 64px);
+    padding: clamp(22px, 2.6vw, 34px);
+  }
+
+  .ds-essay-notes {
+    border: 1px solid var(--ds-hairline);
+  }
+
+  .ds-essay-author {
+    display: grid;
+    justify-items: start;
+    gap: 14px;
+    margin-top: 24px;
+    background: var(--ds-quiet);
+    color: var(--ds-forest);
+  }
+
+  .ds-essay-notes h2,
+  .ds-essay-author h2 {
+    font-size: 30px;
+  }
+
+  .ds-essay-notes h2 {
+    margin-top: 10px;
+  }
+
+  .ds-essay-notes h3 {
+    margin: 24px 0 8px;
+    font-size: 22px;
+  }
+
+  .ds-essay-notes dl {
+    display: grid;
+    grid-template-columns: minmax(7rem, auto) 1fr;
+    margin: 18px 0 0;
+  }
+
+  .ds-essay-notes :is(dt, dd) {
+    margin: 0;
+    padding-block: 9px;
+    border-top: 1px solid var(--ds-hairline);
+  }
+
+  .ds-essay-notes dt {
+    padding-right: 20px;
+    font-weight: 700;
+  }
+
+  .ds-essay-notes :is(ol, ul) {
+    margin: 0;
+    padding-left: 1.3em;
+    list-style: disc;
+  }
+
+  .ds-essay-notes ol {
+    list-style: decimal;
+  }
+
+  @media (min-width: 768px) {
+    .ds-feature {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .ds-feature > .ds-cover {
+      aspect-ratio: auto;
+      min-height: 420px;
+    }
+
+    .ds-essay-cover {
+      aspect-ratio: 16 / 6;
+    }
+
+    .ds-root .ds-index--centre {
+      justify-content: center;
+      gap: 0 36px;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .ds-essay {
+      grid-template-columns: 13rem minmax(0, var(--ds-reading));
+      justify-content: center;
+      gap: 28px 56px;
+    }
+
+    .ds-essay-side {
+      grid-row: span 2;
+    }
+
+    .ds-essay-side > nav {
+      display: block;
+      position: sticky;
+      top: 28px;
+    }
+
+    .ds-essay-side > nav > p {
+      margin-bottom: 12px;
+    }
+
+    .ds-essay-side > details {
+      display: none;
+    }
+  }
+
+  @media (min-width: 1280px) {
+    .ds-essay {
+      grid-template-columns: 13rem minmax(0, var(--ds-reading)) 9rem;
+      justify-content: space-between;
+      gap: 40px;
+    }
+
+    .ds-essay-side {
+      grid-row: auto;
+    }
+
+    .ds-read-tools {
+      position: sticky;
+      top: 28px;
+      grid-column: 3;
+      grid-row: 1;
+      display: grid;
+      align-self: start;
+    }
+
+    .ds-read-tools > .ds-meta {
+      display: block;
+    }
+
+    .ds-read-sizes button {
+      flex: 1;
+      padding-inline: 4px;
+    }
+
+    .ds-essay-text {
+      grid-column: 2;
+      grid-row: 1;
+    }
+  }
+
+  @media print {
+    .ds-header,
+    .ds-footer,
+    .ds-essay-side,
+    .ds-read-tools,
+    .ds-read-next,
+    .ds-essay-cover,
+    .ds-root nav[aria-label="Breadcrumb"] {
+      display: none !important;
+    }
+
+    .ds-essay {
+      display: block;
+    }
+
+    .ds-essay-text {
+      max-width: none;
+    }
+  }
+
   /* Site search. */
   .ds-results {
     display: grid;

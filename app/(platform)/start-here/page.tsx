@@ -8,7 +8,7 @@ import Link from "next/link";
 import { Button } from "@/components/ds/Button";
 import { Section, Wrap } from "@/components/ds/Layout";
 import { Lead, Meta } from "@/components/ds/Text";
-import { Breadcrumbs } from "@/components/content/PublicationView";
+import { Breadcrumbs } from "@/components/content/Breadcrumbs";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { SectionHeading, Tile, TileGrid } from "@/components/site/Blocks";
 import { getRenderable } from "@/lib/content/loader";

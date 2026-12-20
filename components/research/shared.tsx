@@ -1,6 +1,6 @@
 /** Shared parts of the Savvy Research pages (Board 10.20.09). */
 import type { Metadata } from "next";
-import { Breadcrumbs } from "@/components/content/PublicationView";
+import { Breadcrumbs } from "@/components/content/Breadcrumbs";
 import { Alert, Chip } from "@/components/ds/Text";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { getRenderableBySlug, type Entry } from "@/lib/content/loader";

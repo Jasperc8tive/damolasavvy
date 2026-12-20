@@ -6,7 +6,7 @@
 import Link from "next/link";
 import { Reading, Section, Wrap } from "@/components/ds/Layout";
 import { Alert, Chip, Lead, Note, Quote } from "@/components/ds/Text";
-import { Breadcrumbs } from "@/components/content/PublicationView";
+import { Breadcrumbs } from "@/components/content/Breadcrumbs";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { WorkPlate } from "@/components/site/Artwork";
 import { Eyebrow } from "@/components/site/Editorial";
