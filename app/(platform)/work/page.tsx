@@ -100,7 +100,7 @@ export default function WorkIndex() {
                   Make the choice easier.
                 </h2>
                 <p className="ds-lead">{featured.data.description}</p>
-                <p className="ds-status-line">{featured.data.role}. This project is in development.</p>
+                <p className="ds-status-line">{featured.data.role}</p>
                 <Button href={featured.href} variant="outline">
                   <span>
                     Read the case study<span className="sr-only">: {featured.data.title}</span>
