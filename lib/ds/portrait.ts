@@ -1,9 +1,10 @@
 /**
- * The author photograph shown on the homepage and About page. Null until
- * Damola supplies and approves a real photograph. Never use the generated
- * portrait from the website source package.
- *
- * To add it: save the file as public/images/damola-doyin-felix.webp (about
- * 900 x 1100) and set { src, width, height } here.
+ * The author photograph shown on the homepage, About and Perspectives pages.
+ * Supplied by Damola on 22 December 2026 (cropped to 5:6, no other edits).
+ * Never use the generated portrait from the website source package.
  */
-export const PORTRAIT: { src: string; width: number; height: number } | null = null;
+export const PORTRAIT: { src: string; width: number; height: number } | null = {
+  src: "/images/damola-doyin-felix.webp",
+  width: 900,
+  height: 1080,
+};
