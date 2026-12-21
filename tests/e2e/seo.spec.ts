@@ -51,7 +51,7 @@ test.describe("real content build", () => {
   });
 
   test("approved case studies are published, without percentage results", async ({ request, page }) => {
-    for (const slug of ["rj4", "campusshelf", "rj4-medspa", "interior-specifics", "skirttique", "total-blinds"]) {
+    for (const slug of ["rj4", "campusshelf", "rj4-medspa", "interior-specifics", "skirttique", "total-blinds", "offisdesign", "restination", "zyonel-academy"]) {
       expect((await request.get(`/work/${slug}/`)).status(), slug).toBe(200);
     }
     await page.goto("/work/rj4/");

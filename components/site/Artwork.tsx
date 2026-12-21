@@ -288,6 +288,45 @@ const medspa = (
   </>
 );
 
+const desk = (
+  <>
+    <path d="M100 260L260 165 540 220 380 315Z" className="a fb" />
+    <path
+      d="M100 260V280L380 336 540 240V220M125 285V350M360 333V385M515 254V315M275 172V140L390 168 390 220M275 140L305 121 418 150 390 168M418 150V200M260 165V110L180 94 180 145M180 94L205 80 285 95 260 110"
+      className="a"
+    />
+    <path d="M190 270L290 210 400 232 300 290Z" className="c" />
+  </>
+);
+
+const apartments = (
+  <>
+    <rect x={90} y={85} width={460} height={270} className="a" />
+    <path d="M90 105L320 24 550 105M320 85V355M90 205H550" className="a" />
+    <rect x={110} y={225} width={180} height={110} className="a" />
+    <rect x={340} y={225} width={190} height={110} className="a" />
+    <rect x={140} y={125} width={120} height={60} className="a" />
+    <rect x={380} y={125} width={120} height={60} className="a" />
+    <path d="M420 225V335" className="a" />
+    <circle cx={410} cy={280} r={5} className="fc" />
+  </>
+);
+
+const courses = (
+  <>
+    <rect x={145} y={40} width={350} height={64} className="a" />
+    <circle cx={177} cy={72} r={12} className="a" />
+    <path d="M185 80L197 92M215 72H465M320 104V150M125 150H515M125 150V195M320 150V195M515 150V195" className="a" />
+    {[55, 250, 445].map((x) => (
+      <g key={x}>
+        <rect x={x} y={195} width={140} height={112} className="a" />
+        <path d={`M${x + 15} 223H${x + 125}M${x + 15} 244H${x + 110}`} className="a" />
+        <circle cx={x + 70} cy={280} r={5} className="fc" />
+      </g>
+    ))}
+  </>
+);
+
 /* The package has no drawing for the next three projects. They follow the same line style. */
 const bottle = (
   <>
@@ -365,6 +404,9 @@ const PLATES: Record<string, Plate> = {
   campusshelf: { tone: "light", drawing: shelves },
   "interior-specifics": { tone: "dark", drawing: room },
   "rj4-medspa": { tone: "light", drawing: medspa },
+  restination: { tone: "dark", drawing: apartments },
+  offisdesign: { tone: "light", drawing: desk },
+  "zyonel-academy": { tone: "dark", drawing: courses },
 };
 
 const ORDER = Object.keys(PLATES);

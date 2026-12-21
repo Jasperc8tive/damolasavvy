@@ -51,7 +51,7 @@ test.describe("launch pages", () => {
       await page.goto(path);
       for (const link of await internalLinks(page)) if (!seen.has(link)) queue.push(link);
     }
-    const work = [...["rj4", "campusshelf", "rj4-medspa", "interior-specifics", "skirttique", "total-blinds"].map((s) => `/work/${s}/`)];
+    const work = [...["rj4", "campusshelf", "rj4-medspa", "interior-specifics", "skirttique", "total-blinds", "offisdesign", "restination", "zyonel-academy"].map((s) => `/work/${s}/`)];
     const policies = ["/privacy/", "/terms/", "/editorial-policy/"];
     expect([...seen].sort()).toEqual([...LAUNCH_PAGES, ...FRAMEWORK_PAGES, ...RESEARCH_PAGES, ...TOOL_PAGES, ...work, ...policies].sort());
   });
@@ -88,13 +88,13 @@ test.describe("launch pages", () => {
   test("the project directory searches and filters the approved case studies", async ({ page }) => {
     await page.goto("/work/");
     const cards = page.locator(".ds-projects > li");
-    await expect(cards).toHaveCount(6);
+    await expect(cards).toHaveCount(9);
     await page.getByLabel("Search projects").fill("skirt");
     await expect(cards).toHaveCount(1);
-    await expect(page.getByRole("status")).toHaveText("1 of 6 projects");
+    await expect(page.getByRole("status")).toHaveText("1 of 9 projects");
     await page.getByRole("button", { name: "Clear filters" }).click();
     await page.getByLabel("Practice area").selectOption("Information Architecture");
-    await expect(cards).toHaveCount(2);
+    await expect(cards).toHaveCount(3);
     await page.getByLabel("Sector").selectOption("Education Technology");
     await expect(page.getByText("No matching projects.")).toBeVisible();
   });
