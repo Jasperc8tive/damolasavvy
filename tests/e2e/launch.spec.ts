@@ -163,12 +163,17 @@ test.describe("launch pages", () => {
     await expect(results).toHaveCount(9);
   });
 
-  test("the author portrait is a signature plate until a photograph is approved", async ({ page }) => {
+  test("the author portrait is Damola's own photograph", async ({ page }) => {
     for (const p of ["/", "/about/"]) {
       await page.goto(p);
-      await expect(page.locator(".ds-portrait")).toHaveCount(1);
-      await expect(page.locator(".ds-portrait img")).toHaveCount(0);
+      const img = page.locator(".ds-portrait img");
+      await expect(img).toHaveCount(1);
+      await expect(img).toHaveAttribute("src", "/images/damola-doyin-felix.webp");
+      await expect(img).toHaveAttribute("alt", /Portrait of Damola/);
     }
+    const res = await page.request.get("/images/damola-doyin-felix.webp");
+    expect(res.status()).toBe(200);
+    expect(res.headers()["content-type"]).toContain("image/webp");
   });
 
   test("old portfolio anchors forward to their new pages", async ({ page }) => {
