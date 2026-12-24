@@ -50,7 +50,7 @@ Until a domain is verified in Resend, its shared sender delivers only to the add
 For a lasting rate limit, add a Vercel Firewall rule: Request Path equals `/api/enquiry/`, rate limit by IP address, fixed window.
 
 ## Media
-Raw screen recordings in `Assets/` and root-level media are kept on disk but not committed (decision D8). Web-ready video lives in `public/videos/`.
+Raw screen recordings in `Assets/` and root-level media are kept on disk but not committed (decision D8). Web-ready video lives in `public/projects/`.
 
 ## Deployment
 Vercel deploys `main` to production and other branches to preview URLs. Nothing is merged to `main` or deployed to production without Damola's approval.

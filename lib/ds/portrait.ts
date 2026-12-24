@@ -4,7 +4,7 @@
  * Never use the generated portrait from the website source package.
  */
 export const PORTRAIT: { src: string; width: number; height: number } | null = {
-  src: "/images/damola-doyin-felix.webp",
+  src: "/portraits/damola-doyin-felix.webp",
   width: 900,
   height: 1080,
 };

@@ -36,12 +36,12 @@ html:has(.ds-theatre) {
   position: absolute;
   inset: 0 0 auto;
   height: 100svh;
-  background: url("/images/silk.webp") center / cover;
+  background: url("/brand-assets/silk.webp") center / cover;
 }
 
 @media (max-aspect-ratio: 4 / 5) {
   .ds-theatre-still {
-    background-image: url("/images/silk-tall.webp");
+    background-image: url("/brand-assets/silk-tall.webp");
   }
 }
 
@@ -191,7 +191,7 @@ html:has(.ds-theatre) {
 .ds-theatre-words {
   position: relative;
   padding-block: var(--ds-section);
-  background: url("/images/silk.webp") center / cover;
+  background: url("/brand-assets/silk.webp") center / cover;
 }
 
 .ds-theatre-words figure {
@@ -523,7 +523,7 @@ html:has(.ds-theatre) {
   content: "";
   position: absolute;
   inset: -1px 0;
-  background: url("/images/silk.webp") center / 100% 300%;
+  background: url("/brand-assets/silk.webp") center / 100% 300%;
   clip-path: inset(0 100% 0 0);
   transition: clip-path 760ms var(--ds-drape);
 }

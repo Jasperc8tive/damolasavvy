@@ -279,10 +279,10 @@ test.describe("launch pages", () => {
       await page.goto(p);
       const img = page.locator(".ds-portrait img");
       await expect(img).toHaveCount(1);
-      await expect(img).toHaveAttribute("src", "/images/damola-doyin-felix.webp");
+      await expect(img).toHaveAttribute("src", "/portraits/damola-doyin-felix.webp");
       await expect(img).toHaveAttribute("alt", /Portrait of Damola/);
     }
-    const res = await page.request.get("/images/damola-doyin-felix.webp");
+    const res = await page.request.get("/portraits/damola-doyin-felix.webp");
     expect(res.status()).toBe(200);
     expect(res.headers()["content-type"]).toContain("image/webp");
   });

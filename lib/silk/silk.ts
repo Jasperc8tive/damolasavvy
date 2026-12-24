@@ -5,7 +5,7 @@
  *  - `drawn`: a website printed on cloth and drawn across from the right. Its
  *    folds flatten as it arrives, so at rest it is exactly the picture.
  * Colours come from the --ds-* tokens. If WebGL is missing, createSilk returns
- * null and the page shows public/images/silk.webp instead.
+ * null and the page shows public/brand-assets/silk.webp instead.
  */
 const VERTEX = "attribute vec2 p;varying vec2 v;void main(){v=p*.5+.5;gl_Position=vec4(p,0.,1.);}";
 

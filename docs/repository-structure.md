@@ -7,19 +7,20 @@ Requested by Damola, 24 December 2026.
 | `brand/` | Brand knowledge, Stages 01–12 | In place, git-ignored |
 | `references/` | Redesign directive, design references, moodboards | In place, git-ignored; directive still to come |
 | `docs/` | Notes about this repository | In place |
-| `public/` | Files the website serves to everyone | Not yet reorganised, see below |
+| `public/` | Files the website serves to everyone | In place, see below |
 | Application files | `app/`, `components/`, `content/`, `lib/`, `styles/`, `tests/` | Stay at the root, where Next.js and the tooling expect them |
 
-## Planned layout of `public/`
-Not started. The paths are used by pages, styles, content and tests that hold uncommitted redesign work.
-
-| Now | Planned |
+## Layout of `public/`
+| Folder | Holds |
 |---|---|
-| `images/damola-doyin-felix.webp` | `portraits/` |
-| `videos/projects/<project>/` | `projects/<project>/` |
-| `logos/` (client logos) | `projects/logos/` |
-| `images/silk*.webp`, `logo-mark.png` | `brand-assets/` |
-| None yet | `photography/` |
-| `icon-192.png`, `icon-512.png` | Stay: standard locations for app icons |
+| `portraits/` | Damola's own photograph |
+| `projects/<project>/` | Website recordings and posters, one folder per project |
+| `projects/logos/` | Client logos |
+| `photography/` | Real photographs. Empty for now |
+| `brand-assets/` | Silk stills and the logo mark |
+| `icon-192.png`, `icon-512.png` | App icons, kept at the root where browsers expect them |
+| `hairline/` | The line-figure demo built by `design/hairline/embed.mjs` |
+
+Old addresses for the portrait, recordings and logos redirect to the new ones (`next.config.mjs`).
 
 Everything in `public/` can be opened by anyone once deployed. Never put drafts, client files or computer-generated portraits there.

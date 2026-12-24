@@ -814,7 +814,7 @@
     border: 0;
     overflow-y: auto;
     overscroll-behavior: contain;
-    background-image: linear-gradient(color-mix(in srgb, var(--ds-deep) 46%, transparent) 0 0), url("/images/silk.webp");
+    background-image: linear-gradient(color-mix(in srgb, var(--ds-deep) 46%, transparent) 0 0), url("/brand-assets/silk.webp");
   }
 
   .ds-house::backdrop {
@@ -947,12 +947,12 @@
 
   /* Kola silk as a surface: a still of the live cloth (lib/silk). */
   .ds-silk {
-    background: var(--ds-deep) url("/images/silk.webp") center / cover;
+    background: var(--ds-deep) url("/brand-assets/silk.webp") center / cover;
   }
 
   @media (max-aspect-ratio: 4 / 5) {
     .ds-silk:not(.ds-house) {
-      background-image: url("/images/silk-tall.webp");
+      background-image: url("/brand-assets/silk-tall.webp");
     }
   }
 
@@ -968,7 +968,7 @@
     --ds-focus: var(--ds-paper);
     background: linear-gradient(var(--ds-deep), transparent 30%, transparent 70%, var(--ds-deep)),
       linear-gradient(color-mix(in srgb, var(--ds-deep) 46%, transparent) 0 0),
-      var(--ds-deep) url("/images/silk.webp") center / cover;
+      var(--ds-deep) url("/brand-assets/silk.webp") center / cover;
     color: var(--ds-paper);
   }
 
@@ -1216,7 +1216,7 @@
   .ds-passage i {
     position: absolute;
     inset: 0 50% 0 0;
-    background: url("/images/silk.webp") left / 200% 100%;
+    background: url("/brand-assets/silk.webp") left / 200% 100%;
     transform: scaleX(0);
     transform-origin: left;
     transition: transform 780ms var(--ds-drape);
