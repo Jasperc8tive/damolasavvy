@@ -16,6 +16,11 @@ const RESEARCH_PAGES = ["/research/", "/research/nigerian-digital-disconnect-stu
 /** Full journey: tests/e2e-fixtures/assessment.spec.ts. */
 const TOOL_PAGES = ["/tools/digital-alignment-self-assessment/"];
 
+/** The published essays, in reading order, and the archives they open. */
+const ESSAYS = ["growth-begins-with-understanding-people", "the-human-behind-a-google-search", "a-website-can-be-beautiful-and-still-misunderstand-its-visitors", "the-digital-disconnect", "design-narrow-reach-wide", "satisfaction-is-not-the-end-of-wanting"].map((s) => `/perspectives/${s}/`);
+const SERIES_PAGES = ["the-savvy-perspective", "the-psychology-of-search", "beyond-the-beautiful-website", "the-digital-disconnect"].map((s) => `/insights/series/${s}/`);
+const ESSAY_PAGES = ["/perspectives/", ...ESSAYS, ...SERIES_PAGES];
+
 async function internalLinks(page: Page): Promise<string[]> {
   const hrefs = await page.locator("a[href]").evaluateAll((as) => as.map((a) => (a as HTMLAnchorElement).href));
   const origin = new URL(page.url()).origin;
@@ -30,7 +35,7 @@ async function internalLinks(page: Page): Promise<string[]> {
 }
 
 test.describe("launch pages", () => {
-  for (const p of [...LAUNCH_PAGES, ...FRAMEWORK_PAGES, ...RESEARCH_PAGES, ...TOOL_PAGES]) {
+  for (const p of [...LAUNCH_PAGES, ...FRAMEWORK_PAGES, ...RESEARCH_PAGES, ...TOOL_PAGES, ...ESSAY_PAGES]) {
     test(`${p} renders with one h1 and valid structured data`, async ({ page }) => {
       const res = await page.goto(p);
       expect(res?.status()).toBe(200);
@@ -53,7 +58,7 @@ test.describe("launch pages", () => {
     }
     const work = [...["rj4", "campusshelf", "rj4-medspa", "interior-specifics", "skirttique", "total-blinds", "offisdesign", "logos-and-heart", "restination", "zyonel-academy"].map((s) => `/work/${s}/`)];
     const policies = ["/privacy/", "/terms/", "/editorial-policy/"];
-    expect([...seen].sort()).toEqual([...LAUNCH_PAGES, ...FRAMEWORK_PAGES, ...RESEARCH_PAGES, ...TOOL_PAGES, ...work, ...policies].sort());
+    expect([...seen].sort()).toEqual([...LAUNCH_PAGES, ...FRAMEWORK_PAGES, ...RESEARCH_PAGES, ...TOOL_PAGES, ...ESSAY_PAGES, ...work, ...policies].sort());
   });
 
   test("the header shows four sections, one action and where you are", async ({ page }) => {
@@ -68,10 +73,10 @@ test.describe("launch pages", () => {
     await page.goto("/");
     await page.locator("header.ds-header").getByRole("button", { name: "Menu" }).click();
     const menu = page.getByRole("dialog", { name: "Menu" });
-    for (const name of ["Work", "Expertise", "Thinking", "About", "Start a conversation", "Think", "Research", "Learn", "Start Here", "Frameworks", "Digital Disconnect Theory", "Connected Growth Framework", "Apply", "Selected Work", "Self-assessment", "Advisory", "Search", "Contact"]) {
+    for (const name of ["Work", "Expertise", "Thinking", "About", "Start a conversation", "Think", "Perspectives", "Research", "Learn", "Start Here", "Frameworks", "Digital Disconnect Theory", "Connected Growth Framework", "Apply", "Selected Work", "Self-assessment", "Advisory", "Search", "Contact"]) {
       await expect(menu.getByRole("link", { name, exact: true })).toBeVisible();
     }
-    for (const missing of ["Newsletter", "Knowledge Library", "Perspectives", "Conversations", "Resources"]) {
+    for (const missing of ["Newsletter", "Knowledge Library", "Conversations", "Resources"]) {
       await expect(page.getByRole("link", { name: missing, exact: true })).toHaveCount(0);
     }
     await page.keyboard.press("Escape");
@@ -253,12 +258,12 @@ test.describe("launch pages", () => {
     }
   });
 
-  test("Think, Learn and Apply link only to live pages and mention no unpublished essay", async ({ page, request }) => {
+  test("Think, Learn and Apply link only to live pages", async ({ page, request }) => {
     test.setTimeout(60_000);
     for (const path of ["/think/", "/learn/", "/apply/"]) {
       await page.goto(path);
       await expect(page.getByRole("navigation", { name: "Pathways" }).locator('[aria-current="page"]')).toHaveCount(1);
-      await expect(page.locator("main")).not.toContainText(/growth begins with understanding|planned|preview|prototype/i);
+      await expect(page.locator("main")).not.toContainText(/planned|preview|prototype/i);
       const hrefs = await page.locator("main a").evaluateAll((all) => [...new Set(all.map((a) => a.getAttribute("href")!))]);
       for (const href of hrefs) {
         const [to, id] = href.split("#");
@@ -275,7 +280,7 @@ test.describe("launch pages", () => {
     const all = await results.count();
     expect(all).toBeGreaterThan(25);
     await expect(page.getByRole("status")).toHaveText(`${all} of ${all} entries`);
-    await expect(page.locator("main")).not.toContainText("Growth begins with understanding people");
+    await expect(page.locator("main")).toContainText("Growth begins with understanding people");
 
     const box = page.getByLabel("Search the website");
     await box.fill("skirttique");
@@ -289,6 +294,34 @@ test.describe("launch pages", () => {
     await page.getByRole("button", { name: "Reset" }).click();
     await page.getByLabel("Content type").selectOption("Worksheet");
     await expect(results).toHaveCount(9);
+  });
+
+  test("Start here and The Savvy Perspective list every essay, the founding one first", async ({ page }) => {
+    for (const p of ["/start-here/", "/perspectives/"]) {
+      await page.goto(p);
+      const hrefs = await page.locator('main a[href^="/perspectives/"]').evaluateAll((as) => as.map((a) => a.getAttribute("href")));
+      expect([...new Set(hrefs)].filter((h) => h !== "/perspectives/"), p).toEqual(ESSAYS);
+    }
+  });
+
+  test("each essay has one standout quote, its sources or note, and no internal file codes", async ({ page }) => {
+    for (const p of ESSAYS) {
+      await page.goto(p);
+      await expect(page.locator("main blockquote strong"), p).toHaveCount(1);
+      await expect(page.locator("main"), p).toContainText("Editorial note:");
+      await expect(page.locator("main"), p).not.toContainText(/Not published|Mind card|\b[KT]-0\d\d\b/);
+    }
+  });
+
+  test("essays pass accessibility checks and fit a phone", async ({ page }) => {
+    test.slow();
+    await page.setViewportSize({ width: 320, height: 700 });
+    for (const p of [...ESSAYS, "/perspectives/", "/start-here/"]) {
+      await page.goto(p);
+      const { violations } = await (await axe(page)).withTags(["wcag2a", "wcag2aa", "wcag21aa"]).analyze();
+      expect(violations.filter((v) => v.impact === "serious" || v.impact === "critical").map((v) => `${p}: ${v.id}`)).toEqual([]);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), p).toBeLessThanOrEqual(0);
+    }
   });
 
   test("the author portrait is Damola's own photograph", async ({ page }) => {

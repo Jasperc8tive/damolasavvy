@@ -16,7 +16,7 @@ import { InterfacesFigure, LayersFigure, ThinkingFigure } from "@/components/sit
 import { LegacyHashRedirect } from "@/components/site/LegacyHashRedirect";
 import { Recording } from "@/components/site/Recording";
 import { firstParagraph, readingMinutes } from "@/lib/content/excerpt";
-import { getRenderable, getRenderableBySlug } from "@/lib/content/loader";
+import { byNewest, getRenderable, getRenderableBySlug } from "@/lib/content/loader";
 import { liveRoutes } from "@/lib/ds/live";
 import { videoSources } from "@/lib/ds/recording";
 import { byShowcase, FEATURED } from "@/lib/ds/showcase";
@@ -62,9 +62,7 @@ export default function HomePage() {
   const words = work.find((e) => e.slug === TESTIMONIAL_FROM)?.data.testimonial;
   const theory = getRenderableBySlug("frameworks", "digital-disconnect");
   const method = getRenderableBySlug("frameworks", "connected-growth");
-  const essays = getRenderable("perspectives").sort((a, b) =>
-    (b.data.publishedAt ?? "").localeCompare(a.data.publishedAt ?? ""),
-  );
+  const essays = getRenderable("perspectives").sort(byNewest);
   const [lead, ...others] = essays;
 
   const legacy: Record<string, string> = { "#enquiry": "/contact/", "#contact": "/contact/" };

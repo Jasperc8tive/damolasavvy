@@ -184,11 +184,18 @@ export function getRenderableBySlug<T extends ContentType>(type: T, slug: string
   return getRenderable(type, opts).find((e) => e.slug === slug);
 }
 
+/** Reading order for essays published on the same day (Stage 11 calendar order). */
+const READING_ORDER = ["DS-SP-001", "DS-PS-001", "DS-BW-001", "DS-DD-001", "DS-SP-004", "DS-SP-005"];
+
+/** Newest first; essays from the same day keep the reading order. */
+export function byNewest(a: Entry<"perspectives" | "insights">, b: Entry<"perspectives" | "insights">): number {
+  const place = (e: Entry<"perspectives" | "insights">) => (READING_ORDER.indexOf(e.data.id) + 1 || READING_ORDER.length + 1);
+  return (b.data.publishedAt ?? "").localeCompare(a.data.publishedAt ?? "") || place(a) - place(b);
+}
+
 /** Perspectives and insights together, newest first. */
 export function getPublicPublications(opts: LoadOptions = {}) {
-  return [...getPublic("perspectives", opts), ...getPublic("insights", opts)].sort((a, b) =>
-    (b.data.publishedAt ?? "").localeCompare(a.data.publishedAt ?? ""),
-  );
+  return [...getPublic("perspectives", opts), ...getPublic("insights", opts)].sort(byNewest);
 }
 
 /** Territory and collection, falling back to the series registry. */

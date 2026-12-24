@@ -12,9 +12,12 @@ test.describe("real content build", () => {
     expect(buildOutputContains(".next", "Draft gate check")).toEqual([]);
   });
 
-  test("the approved essay is not published yet", async ({ request }) => {
-    expect((await request.get("/perspectives/growth-begins-with-understanding-people/")).status()).toBe(404);
-    expect(buildOutputContains(".next", "A person does not wake up one morning")).toEqual([]);
+  test("the six approved essays are published", async ({ request }) => {
+    const res = await request.get("/perspectives/growth-begins-with-understanding-people/");
+    expect(res.status()).toBe(200);
+    expect(await res.text()).toContain("A person does not wake up one morning");
+    const xml = await (await request.get("/sitemap.xml")).text();
+    expect(xml.match(/\/perspectives\/[a-z-]+\/<\/loc>/g)).toHaveLength(6);
   });
 
   test("the self-assessment is published, and the Terms and theory pages refer to it", async ({ request, page }) => {
@@ -71,7 +74,7 @@ test.describe("real content build", () => {
   });
 
   test("empty archives do not exist", async ({ request }) => {
-    for (const p of ["/perspectives/", "/insights/", "/insights/series/the-savvy-perspective/"]) {
+    for (const p of ["/insights/", "/insights/series/the-meaning-of-brands/"]) {
       expect((await request.get(p)).status(), p).toBe(404);
     }
   });
@@ -82,12 +85,11 @@ test.describe("real content build", () => {
     expect(xml).toContain("<loc>https://damolasavvy.vercel.app/about/</loc>");
     expect(xml).toContain("<loc>https://damolasavvy.vercel.app/work/rj4/</loc>");
     expect(xml).toContain("<loc>https://damolasavvy.vercel.app/privacy/</loc>");
-    expect(xml).not.toMatch(/growth-begins|draft-gate/);
+    expect(xml).not.toMatch(/draft-gate/);
     expect(xml).not.toContain("draft-gate-check");
     const json = await (await request.get("/search-index.json")).json();
-    expect(json.items).toEqual([]);
-    // Words that occur only in the unpublished essay.
-    expect(JSON.stringify(json.words)).not.toMatch(/neighbourhood|disclosing|commissioning/);
+    expect(json.items).toHaveLength(6);
+    expect(JSON.stringify(json)).not.toMatch(/draft gate check|draft-gate/i);
     expect(xml).toContain("<loc>https://damolasavvy.vercel.app/think/</loc>");
     expect(xml).not.toContain("/search/");
   });
