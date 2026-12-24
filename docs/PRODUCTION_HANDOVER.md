@@ -1,10 +1,10 @@
 # Production handover
 
-State on 24 December 2026. The redesign is on the branch `redesign/kola-silk` and is not live.
+State on 24 December 2026. The redesign went live on this date, merged to `main` as `636d065`.
 
-## Going live
+## Publishing a change
 1. Damola approves.
-2. The branch is pushed. GitHub Actions runs types, lint, both builds and every test. Vercel makes a preview, which search engines are told to ignore.
+2. Push a branch. GitHub Actions runs types, lint, both builds and every test. Vercel makes a preview, which search engines are told to ignore.
 3. Look at the preview on a phone.
 4. Merge to `main`. Vercel deploys it to https://damolasavvy.vercel.app.
 
@@ -43,7 +43,7 @@ Redeploy after changing any of them. The form has been tested against a stand-in
 | Browser tests on the fixture build | 68 of 68 |
 | Accessibility (axe, WCAG 2.2 A and AA) | No serious or critical issues on the pages tested, at phone, tablet and desktop widths. Not yet tried by a person using a screen reader |
 | Sideways overflow | None from 320 to 1920 pixels wide |
-| Main content on a slow phone connection (1.6 Mbps) | 1.0 to 1.4 seconds in a simulation on one computer; layout shift under 0.01. Measure again on the live site |
+| Main content on a slow phone connection (1.6 Mbps) | 1.0 to 1.4 seconds in a local simulation, 1.4 to 1.8 seconds on the live site; layout shift under 0.01 |
 
 All of these ran in Chrome on Windows. Safari and Firefox have not been tried.
 
