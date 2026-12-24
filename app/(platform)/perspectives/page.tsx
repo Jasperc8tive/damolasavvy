@@ -16,7 +16,7 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { HubDrawing } from "@/components/site/Artwork";
 import { numberer } from "@/components/site/Blocks";
 import { Arrow, ArrowLink, Eyebrow, Portrait, SectionIndex, SplitHeading } from "@/components/site/Editorial";
-import { getRenderable, getRenderableBySlug } from "@/lib/content/loader";
+import { byNewest, getRenderable, getRenderableBySlug } from "@/lib/content/loader";
 import { BRAND } from "@/lib/ds/taxonomy";
 import { breadcrumbLd, collectionLd } from "@/lib/seo/jsonld";
 import { pageMetadata } from "@/lib/seo/metadata";
@@ -24,8 +24,7 @@ import { pageMetadata } from "@/lib/seo/metadata";
 const TITLE = "The Savvy Perspective";
 const DESCRIPTION = "Essays and developed perspectives from Damola Savvy on people, brands and connected business growth.";
 
-const newestFirst = () =>
-  getRenderable("perspectives").sort((a, b) => (b.data.publishedAt ?? "").localeCompare(a.data.publishedAt ?? ""));
+const newestFirst = () => getRenderable("perspectives").sort(byNewest);
 
 export function generateMetadata(): Metadata {
   const items = newestFirst();

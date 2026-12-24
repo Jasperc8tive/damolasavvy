@@ -6,6 +6,7 @@ import { Breadcrumbs } from "@/components/content/Breadcrumbs";
 import { PublicationList } from "@/components/content/PublicationView";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { renderableSeries } from "@/lib/content/loader";
+import { isLive } from "@/lib/ds/live";
 import { breadcrumbLd, collectionLd } from "@/lib/seo/jsonld";
 import { pageMetadata } from "@/lib/seo/metadata";
 
@@ -39,7 +40,7 @@ export default async function SeriesPage({ params }: Props) {
   if (!s) notFound();
   const trail = [
     { name: "Home", path: "/" },
-    { name: "Knowledge Library", path: "/insights/" },
+    isLive("/insights/") ? { name: "Knowledge Library", path: "/insights/" } : { name: "Perspectives", path: "/perspectives/" },
     { name: s.title, path: s.href },
   ];
   return (

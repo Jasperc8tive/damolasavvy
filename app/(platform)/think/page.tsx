@@ -11,7 +11,7 @@ import { Meta } from "@/components/ds/Text";
 import { numberer } from "@/components/site/Blocks";
 import { Arrow, ArrowLink, SplitHeading } from "@/components/site/Editorial";
 import { ContinueExploring, HubCard, HubOpening } from "@/components/site/Hub";
-import { getRenderable, getRenderableBySlug } from "@/lib/content/loader";
+import { byNewest, getRenderable, getRenderableBySlug } from "@/lib/content/loader";
 import { liveRoutes } from "@/lib/ds/live";
 import { RESEARCH_STATUSES } from "@/lib/ds/taxonomy";
 import { pageMetadata } from "@/lib/seo/metadata";
@@ -25,7 +25,7 @@ export function generateMetadata(): Metadata {
 
 export default function ThinkPage() {
   const live = liveRoutes();
-  const [featured, ...more] = getRenderable("perspectives");
+  const [featured, ...more] = getRenderable("perspectives").sort(byNewest);
   const theory = getRenderableBySlug("frameworks", "digital-disconnect");
   const study = getRenderableBySlug("programme", "nigerian-digital-disconnect-study");
   const research = live.has("/research/");

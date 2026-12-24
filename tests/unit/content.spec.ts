@@ -158,7 +158,7 @@ test.describe("publication gate", () => {
       expect(() => loadAll(type)).not.toThrow();
     }
     expect(loadAll("perspectives").map((e) => e.slug)).toContain("draft-gate-check");
-    expect(getPublic("perspectives")).toEqual([]);
+    expect(getPublic("perspectives").map((e) => e.data.id).sort()).toEqual(["DS-BW-001", "DS-DD-001", "DS-PS-001", "DS-SP-001", "DS-SP-004", "DS-SP-005"]);
     expect(loadAll("frameworks").map((e) => e.href).sort()).toEqual(["/frameworks/connected-growth/", "/research/digital-disconnect/"]);
     expect(getPublic("frameworks")).toHaveLength(2);
     expect(getPublic("tools")).toHaveLength(1);
@@ -169,7 +169,7 @@ test.describe("publication gate", () => {
     expect(urls.slice(0, 8)).toEqual(["/", "/expertise/", "/think/", "/learn/", "/apply/", "/about/", "/start-here/", "/contact/"].map((p) => absoluteUrl(p)));
     expect(urls).toContain(absoluteUrl("/work/rj4/"));
     for (const p of ["/privacy/", "/terms/", "/editorial-policy/"]) expect(urls).toContain(absoluteUrl(p));
-    expect(urls.join(" ")).not.toMatch(/perspectives|draft-gate/);
+    expect(urls.join(" ")).not.toMatch(/draft-gate/);
   });
 });
 

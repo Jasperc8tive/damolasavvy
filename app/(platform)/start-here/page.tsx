@@ -9,9 +9,10 @@ import { Button } from "@/components/ds/Button";
 import { Section, Wrap } from "@/components/ds/Layout";
 import { Lead, Meta } from "@/components/ds/Text";
 import { Breadcrumbs } from "@/components/content/Breadcrumbs";
+import { PublicationList } from "@/components/content/PublicationView";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { SectionHeading, Tile, TileGrid } from "@/components/site/Blocks";
-import { getRenderable } from "@/lib/content/loader";
+import { byNewest, getRenderable } from "@/lib/content/loader";
 import { liveRoutes } from "@/lib/ds/live";
 import { BRAND, EVIDENCE_CLASSIFICATIONS } from "@/lib/ds/taxonomy";
 import { breadcrumbLd } from "@/lib/seo/jsonld";
@@ -34,7 +35,8 @@ const FOUNDATION_SLUG = "growth-begins-with-understanding-people";
 
 export default function StartHerePage() {
   const live = liveRoutes();
-  const foundation = getRenderable("perspectives").find((e) => e.slug === FOUNDATION_SLUG);
+  const essays = getRenderable("perspectives").sort(byNewest);
+  const foundation = essays.find((e) => e.slug === FOUNDATION_SLUG);
 
   return (
     <>
@@ -93,6 +95,15 @@ export default function StartHerePage() {
           </TileGrid>
         </Wrap>
       </Section>
+
+      {essays.length ? (
+        <Section aria-labelledby="essays">
+          <Wrap>
+            <SectionHeading id="essays" eyebrow="The Savvy Perspective" title="Read the essays." />
+            <PublicationList items={essays} headingLevel={3} />
+          </Wrap>
+        </Section>
+      ) : null}
 
       <Section aria-labelledby="reading">
         <Wrap>
