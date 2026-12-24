@@ -76,13 +76,34 @@
   transition: filter 520ms;
 }
 
-.ds-elev a:is(:hover, :focus-visible) .ds-elev-face {
+.ds-elev a:is(:hover, :focus-visible) .ds-elev-face,
+.ds-elev-face[data-opened] {
   background: none;
 }
 
-.ds-elev a:is(:hover, :focus-visible) img {
+.ds-elev a:is(:hover, :focus-visible) img,
+.ds-elev-face[data-opened] img {
   filter: none;
   mix-blend-mode: normal;
+}
+
+/* It leaves in full colour at once: the picture is taken on the click. */
+.ds-elev-face[data-opened] img {
+  transition: none;
+}
+
+/* Pointing at one site quiets its neighbours. */
+.ds-elev-face,
+.ds-elev-name {
+  transition: opacity 420ms var(--ds-ease);
+}
+
+.ds-elev:has(a:is(:hover, :focus-visible)) a:not(:hover, :focus-visible) .ds-elev-face {
+  opacity: 0.3;
+}
+
+.ds-elev:has(a:is(:hover, :focus-visible)) a:not(:hover, :focus-visible) .ds-elev-name {
+  opacity: 0.6;
 }
 
 .ds-elev-name {
@@ -165,6 +186,30 @@
 
   .ds-elev-face {
     animation: ds-site 1500ms calc(var(--i) * 80ms) step-start backwards;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ds-home-text h1 span {
+    display: block;
+    animation: ds-title 1200ms var(--ds-ease) backwards;
+  }
+
+  .ds-home-text h1 span + span {
+    animation-delay: 110ms;
+  }
+}
+
+/* The clip and the line move together, so the edge it rises from stays still. */
+@keyframes ds-title {
+  from {
+    transform: translateY(115%);
+    clip-path: inset(-20% -10% 95% -10%);
+  }
+
+  to {
+    transform: none;
+    clip-path: inset(-20% -10% -30% -10%);
   }
 }
 

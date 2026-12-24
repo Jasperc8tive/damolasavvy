@@ -1823,6 +1823,24 @@
 
   /* A little oversize, held top left, so a recorded browser scrollbar and
      status bar fall outside the frame. */
+  /* Work opens like a shutter as it is scrolled in, and its picture settles. */
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      :is(.ds-exhibit, .ds-show) > li:not(:first-child) .ds-frame {
+        view-timeline: --frame block;
+        animation: ds-shutter linear both;
+        animation-timeline: --frame;
+        animation-range: entry 0% cover 42%;
+      }
+
+      :is(.ds-exhibit, .ds-show) > li:not(:first-child) .ds-frame :is(img, video) {
+        animation: ds-settle linear both;
+        animation-timeline: --frame;
+        animation-range: entry 0% cover 52%;
+      }
+    }
+  }
+
   .ds-frame[data-trim] :is(img, video) {
     width: 102.4%;
     height: 102.4%;
@@ -3525,6 +3543,22 @@
 }
 
 /* A line under a link is wiped and drawn again. */
+@keyframes ds-shutter {
+  from {
+    clip-path: inset(26% 9% 26% 9%);
+  }
+
+  to {
+    clip-path: inset(0);
+  }
+}
+
+@keyframes ds-settle {
+  from {
+    transform: scale(1.14);
+  }
+}
+
 @keyframes ds-draw {
   from {
     background-size: 0 1px;
@@ -3535,5 +3569,86 @@
 @keyframes ds-lift {
   to {
     transform: translateY(calc(-100% + 100cqh));
+  }
+}
+
+/* Headlines on the move (components/site/Rise.tsx). The heading keeps its
+   place and its text; a copy of each line rises over it. */
+@media screen {
+  [data-waiting] {
+    opacity: 0;
+  }
+}
+
+[data-rising] {
+  position: relative;
+  -webkit-text-fill-color: transparent;
+}
+
+ds-lines,
+ds-lines * {
+  -webkit-text-fill-color: currentcolor;
+}
+
+ds-lines {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  user-select: none;
+}
+
+ds-line {
+  position: absolute;
+  white-space: nowrap;
+}
+
+/* A client website opening into its case study (components/site/Turn.tsx).
+   Both pictures begin at the top of the same homepage, so one grows into the
+   other from its top edge. */
+html[data-opening] .ds-header {
+  view-transition-name: ds-header;
+}
+
+html[data-opening="to"] .ds-case-film .ds-frame {
+  view-transition-name: ds-opening;
+}
+
+html[data-opening]::view-transition-group(*) {
+  animation-duration: 880ms;
+  animation-timing-function: cubic-bezier(0.3, 0.7, 0.1, 1);
+}
+
+html[data-opening]::view-transition-image-pair(ds-opening) {
+  overflow: clip;
+}
+
+html[data-opening]::view-transition-old(ds-opening),
+html[data-opening]::view-transition-new(ds-opening) {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+  mix-blend-mode: normal;
+}
+
+html[data-opening]::view-transition-old(ds-opening) {
+  animation: none;
+}
+
+html[data-opening]::view-transition-new(ds-opening) {
+  animation: ds-arrive 300ms 80ms both;
+}
+
+html[data-opening]::view-transition-old(root) {
+  animation-duration: 260ms;
+}
+
+html[data-opening]::view-transition-new(root) {
+  animation-duration: 620ms;
+}
+
+@keyframes ds-arrive {
+  from {
+    opacity: 0;
   }
 }

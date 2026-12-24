@@ -3,6 +3,7 @@ import { Manrope } from "next/font/google";
 import localFont from "next/font/local";
 import "@/styles/ds/platform.css";
 import { SiteHeader } from "@/components/ds/SiteHeader";
+import { Rise } from "@/components/site/Rise";
 import { Turn } from "@/components/site/Turn";
 import { SiteFooter } from "@/components/ds/SiteFooter";
 import { BRAND } from "@/lib/ds/taxonomy";
@@ -68,6 +69,7 @@ export default function RootLayout({
           </a>
           <SiteHeader main={nav.main} primary={nav.primary} utility={nav.utility} action={nav.action} />
           <Turn />
+          <Rise />
           <main id="main" tabIndex={-1}>
             {children}
           </main>
