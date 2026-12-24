@@ -118,7 +118,7 @@ export default function StartHerePage() {
         </Wrap>
       </Section>
 
-      <Section tone="dark" aria-labelledby="next">
+      <Section tone="dark" aria-labelledby="next" className="ds-forest">
         <Wrap>
           <SectionHeading id="next" eyebrow="Continue" title={BRAND.mantra} />
           <div className="ds-row">

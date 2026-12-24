@@ -4,7 +4,7 @@
  * Doyin Felix (alternate name Damola Savvy); the site and publisher are
  * DamolaSavvy.
  */
-import type { Article, BreadcrumbList, CollectionPage, Organization, Person, WebSite, WithContext } from "schema-dts";
+import type { Article, BreadcrumbList, CollectionPage, Organization, Person, ProfessionalService, WebSite, WithContext } from "schema-dts";
 import { SITE } from "@/lib/constants";
 import { BRAND } from "@/lib/ds/taxonomy";
 import { absoluteUrl, SITE_URL } from "./site";
@@ -50,6 +50,37 @@ export function websiteLd(): WithContext<WebSite> {
     url: absoluteUrl("/"),
     inLanguage: "en-GB",
     publisher: { "@id": ORG_ID },
+  };
+}
+
+/**
+ * The practice and what it offers (/expertise/). No street address, price or
+ * rating is given, because none has been published.
+ */
+export function servicesLd(services: { id: string; name: string; text: string }[]): WithContext<ProfessionalService> {
+  return {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "@id": `${SITE_URL}/#practice`,
+    name: BRAND.name,
+    url: absoluteUrl("/expertise/"),
+    image: absoluteUrl("/og/default.png"),
+    founder: { "@id": PERSON_ID },
+    parentOrganization: { "@id": ORG_ID },
+    address: { "@type": "PostalAddress", addressLocality: "Lagos", addressCountry: "NG" },
+    hasOfferCatalog: {
+      "@type": "OfferCatalog",
+      name: "Expertise",
+      itemListElement: services.map((s) => ({
+        "@type": "Offer",
+        itemOffered: {
+          "@type": "Service",
+          name: s.name,
+          description: s.text,
+          url: `${absoluteUrl("/expertise/")}#${s.id}`,
+        },
+      })),
+    },
   };
 }
 

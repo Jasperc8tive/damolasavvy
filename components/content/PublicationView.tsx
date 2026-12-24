@@ -6,6 +6,7 @@ import { Cover } from "@/components/ds/Cover";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { ArrowLink, SplitHeading } from "@/components/site/Editorial";
 import { HubCard } from "@/components/site/Hub";
+import { readingMinutes } from "@/lib/content/excerpt";
 import { classification, getRenderable, type Entry } from "@/lib/content/loader";
 import { headingsOf, renderMdx } from "@/lib/content/mdx";
 import { isLive } from "@/lib/ds/live";
@@ -26,11 +27,6 @@ export function formatDate(iso?: string) {
     year: "numeric",
     timeZone: "UTC",
   });
-}
-
-/** Reading time at about 230 words a minute, never less than a minute. */
-function readingMinutes(body: string) {
-  return Math.max(1, Math.round(body.split(/\s+/).filter(Boolean).length / 230));
 }
 
 /** Where to read on: other public writing first, then the frameworks and the self-assessment. */

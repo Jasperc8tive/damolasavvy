@@ -136,10 +136,10 @@ export function ContinueExploring({
       <Wrap>
         <SplitHeading id="continue" eyebrow={eyebrow} title={title} lead={lead} />
         <ul className="ds-pair m-0 list-none p-0">
-          {items.map(([id, text], i) => {
+          {items.map(([id, text]) => {
             const group = PRIMARY_NAV.find((g) => g.id === id)!;
             return (
-              <li key={id} className={i === 0 ? "ds-pathway ds-quiet" : "ds-pathway"}>
+              <li key={id} className="ds-pathway">
                 <h3>
                   <Link href={group.href}>{group.label}.</Link>
                 </h3>

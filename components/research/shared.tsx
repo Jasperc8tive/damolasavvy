@@ -34,11 +34,11 @@ export function PageTop({ entry, trail }: { entry: Entry<"programme">; trail: { 
   );
 }
 
-/** Research status in words, with the brass marker used on the board. */
+/** Research status in words, with the marker used on the board. */
 export function ResearchStatusChip({ children }: { children: React.ReactNode }) {
   return (
     <Chip className="items-center gap-2">
-      <span aria-hidden="true" className="inline-block h-2 w-2 rounded-full bg-[var(--ds-brass)]" />
+      <span aria-hidden="true" className="inline-block h-2 w-2 rounded-full bg-[var(--ds-mark)]" />
       {children}
     </Chip>
   );

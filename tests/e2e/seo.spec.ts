@@ -106,6 +106,10 @@ test.describe("real content build", () => {
     await page.goto("/design-system/");
     const nodes = await expectValidJsonLd(page);
     expect(nodes.map((n) => n["@type"]).sort()).toEqual(["Organization", "Person", "WebSite"]);
+
+    await page.goto("/expertise/");
+    const services = (await expectValidJsonLd(page)).filter((n) => n["@type"] === "ProfessionalService");
+    expect(services).toHaveLength(1);
   });
 
   test("pages use the DamolaSavvy social image", async ({ page }) => {

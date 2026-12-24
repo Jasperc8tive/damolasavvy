@@ -5,7 +5,7 @@
  * from assistive technology and its caption says what it is.
  *
  * Colours come from the tokens through the .ds-art classes in platform.css:
- * a = main line, b = quiet line, c = brass line; fills carry an "f" prefix.
+ * a = main line, b = quiet line, c = accent line; fills carry an "f" prefix.
  */
 import type { ReactNode } from "react";
 import { useId } from "react";
@@ -442,23 +442,6 @@ export function WorkPlate({ slug }: { slug: string }) {
     <Art box={[640, 400]} tone={plate.tone} grid={40}>
       <g strokeWidth={2}>{plate.drawing}</g>
     </Art>
-  );
-}
-
-/**
- * One case study's drawing as a thin sheet lying in isometric view, for the
- * stack that opens /work/. 367 by 219 units, its top corner at (0, 0).
- */
-export function WorkSheet({ slug }: { slug: string }) {
-  const plate = PLATES[slug];
-  return (
-    <g className="ds-sheet-art" data-tone={plate?.tone ?? "dark"}>
-      <path d="M-141.4 81.6L84.8 212.2 226.2 130.6V137.6L84.8 219.2 -141.4 88.6Z" className="a bg" />
-      <g transform="matrix(.3535 .204 -.3535 .204 0 0)">
-        <rect width={640} height={400} className="a bg" strokeWidth={2} />
-        <g strokeWidth={2.4}>{plate?.drawing}</g>
-      </g>
-    </g>
   );
 }
 

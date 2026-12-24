@@ -128,7 +128,7 @@ test.describe("self-assessment", () => {
     await expect(page.getByRole("radio", { name: G }).first()).toBeChecked();
 
     await page.getByRole("navigation", { name: "Breadcrumb" }).getByRole("link", { name: "Home" }).click();
-    await expect(page).toHaveURL(/3101\/$/);
+    await expect(page).toHaveURL("/");
     await page.goBack();
     await expect(heading(page)).toHaveText("Customer–Business.");
     await expect(page.getByRole("radio", { name: G }).first()).toBeChecked();

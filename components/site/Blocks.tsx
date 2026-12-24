@@ -71,7 +71,7 @@ export function Tile({
 }) {
   const Heading = `h${headingLevel}` as "h2" | "h3";
   return (
-    <div className="ds-panel flex h-full flex-col gap-3">
+    <div className="ds-tile flex h-full flex-col gap-3">
       {meta ? <Meta>{meta}</Meta> : null}
       <Heading className="!text-[28px]">{title}</Heading>
       {children ? <div className="grid gap-3">{children}</div> : null}

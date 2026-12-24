@@ -167,7 +167,7 @@ export function StudyView({ entry, data }: { entry: Entry<"programme">; data: Re
               </li>
             ))}
           </ul>
-          <Alert className="mt-8 max-w-[52rem] !bg-[var(--ds-paper)]">{participation.note}</Alert>
+          <Alert className="mt-8 max-w-[52rem] !bg-[var(--ds-ivory)]">{participation.note}</Alert>
         </Wrap>
       </Section>
     </>

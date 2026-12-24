@@ -10,6 +10,7 @@ import { absoluteUrl } from "./site";
 /** Live pages that are not content-driven. Add each new page when it launches. */
 export const STATIC_ROUTES: { path: string; priority: number }[] = [
   { path: "/", priority: 1 },
+  { path: "/expertise/", priority: 0.9 },
   { path: "/think/", priority: 0.8 },
   { path: "/learn/", priority: 0.8 },
   { path: "/apply/", priority: 0.8 },

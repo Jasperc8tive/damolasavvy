@@ -18,8 +18,8 @@ This repo is being rebuilt from Damola's portfolio into the **DamolaSavvy** know
 - Drafts and proposed items are never presented as published or approved. No empty public archives.
 - No simulated success: forms, newsletter and advisory show success only after a real provider confirms.
 - The Digital Disconnect Theory is a working theory; the research DDI is unvalidated; the public self-assessment has no numeric score and keeps Unknown and N/A separate from gaps.
-- Use design tokens (`styles/ds/tokens.css`, `--ds-*`) and the components in `components/ds/`. No page-level hex values. The brand is Kola wine with Bodoni Moda and Manrope (D13); `tokens.css` replaces Board 10.20.17 for colour, display type, radius and section spacing.
-- Accessibility target WCAG 2.2 AA; 44px touch targets; respect reduced motion. Brass, earth and rosewood are never small text on paper.
+- Use design tokens (`styles/ds/tokens.css`, `--ds-*`) and the components in `components/ds/`. No page-level hex values. The look is ink, ivory, limestone, graphite and forest with Newsreader and Manrope (D17); `tokens.css` replaces Board 10.20.17 for colour, display type, radius and section spacing. Rules of use: `docs/DESIGN_SYSTEM.md` and `docs/ART_DIRECTION.md`.
+- Accessibility target WCAG 2.2 AA; 44px touch targets; respect reduced motion. Graphite is never small text on ivory (use `--ds-graphite-deep`), and forest is never used on ink.
 - Do not deploy, push or merge to `main` without Damola's explicit approval.
 
 ## Layout of the code
@@ -30,8 +30,9 @@ This repo is being rebuilt from Damola's portfolio into the **DamolaSavvy** know
 - `components/advisory/`: the Savvy Advisory enquiry form and suitability reflection. Fields and rules are in `lib/enquiry.ts` (shared with `app/api/enquiry/`), page copy in `content/advisory/`. Never log what a person wrote.
 - `components/research/`: the Savvy Research overview and the proposed study, copy in `content/programme/`. Planned work is described as planned: never add findings, participant details or budgets, and change `researchStatus` only when the real work does.
 - `components/assessment/`: the educational self-assessment. Its rules are in `lib/assessment.ts`, its copy in `content/tools/`. Answers stay in page memory: never store, send or score them.
-- `components/site/Theatre.tsx`: the homepage opening (D16), driven by the page's own scroll. The cloth is `lib/silk/silk.ts` (WebGL, no library); `SilkPanel.tsx` hangs it behind a section and `Passage.tsx` closes it between pages. `public/brand-assets/silk*.webp` are stills of it, used as a surface and wherever motion is off. The pinned layout and its media query must match in `Theatre.tsx` and `styles/ds/home.css`.
-- `components/site/Showcase.tsx`: the `/work/` showcase. The order, grouping and the five homepage websites (`FEATURED`, which also need a tall `-phone` recording) live in `lib/ds/showcase.ts`. New recordings must be limited range, bt709, or Chrome may refuse them.
+- `components/site/Elevation.tsx`: the homepage opening (D17), client homepages side by side at one scale. Order, heights and which ones show on phones are in `lib/ds/elevation.ts`; images are `public/projects/<slug>/<slug>-elevation-*.webp`. `Turn.tsx` is the fade between pages. All motion is CSS plus the page's own scroll.
+- `lib/ds/capabilities.ts`: the four capabilities on `/expertise/` and the homepage. Projects appear under one only through the `scope` in their own case study; never add one by hand.
+- `components/site/Showcase.tsx`: the `/work/` showcase. The order, grouping and the homepage websites with their frame shapes (`FEATURED`; portrait frames need a tall `-phone` recording) live in `lib/ds/showcase.ts`. New recordings must be limited range, bt709, or Chrome may refuse them.
 - `components/ds/`: typed design-system components (Board 10.20.17).
 - `styles/ds/`: tokens and component styles for the platform.
 - `lib/ds/`: navigation config, editorial taxonomy, and `live.ts` (which routes exist right now).

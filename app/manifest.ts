@@ -8,8 +8,8 @@ export default function manifest(): MetadataRoute.Manifest {
     description: `${BRAND.philosophy} The knowledge platform of ${BRAND.author}.`,
     start_url: "/",
     display: "standalone",
-    background_color: "#F4F0EE",
-    theme_color: "#F4F0EE",
+    background_color: "#F5F3EE",
+    theme_color: "#F5F3EE",
     icons: [
       { src: "/icon-192.png", sizes: "192x192", type: "image/png" },
       { src: "/icon-512.png", sizes: "512x512", type: "image/png" },

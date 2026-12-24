@@ -5,10 +5,9 @@
 import Link from "next/link";
 import { Children, type ReactNode } from "react";
 import { Arrow } from "@/components/site/Arrow";
-import { AuthorField, WorkPlate } from "@/components/site/Artwork";
+import { AuthorField } from "@/components/site/Artwork";
 import { PORTRAIT } from "@/lib/ds/portrait";
 import { BRAND } from "@/lib/ds/taxonomy";
-import type { Entry } from "@/lib/content/loader";
 import { cn } from "@/lib/cn";
 
 export { Arrow };
@@ -22,6 +21,15 @@ export function ArrowLink({ href, about, children }: { href: string; about?: str
         {about ? <span className="sr-only">: {about}</span> : null}
       </span>
       <Arrow />
+    </Link>
+  );
+}
+
+/** The quiet call to action: words on a line, with an arrow that follows. */
+export function Cta({ href, to = "out", children }: { href: string; to?: "out" | "right" | "down"; children: ReactNode }) {
+  return (
+    <Link href={href} className="ds-cta">
+      {children} <Arrow to={to} />
     </Link>
   );
 }
@@ -101,33 +109,5 @@ export function Portrait({ priority = false }: { priority?: boolean }) {
         <span>Lagos, Nigeria</span>
       </figcaption>
     </figure>
-  );
-}
-
-/** One case study: its drawing, sector, name and role. */
-export function ProjectCard({ entry, index, scope = false }: { entry: Entry<"work">; index: number; scope?: boolean }) {
-  const { data } = entry;
-  return (
-    <article className="ds-project">
-      <div className="ds-project-art">
-        <WorkPlate slug={entry.slug} />
-      </div>
-      <p className="ds-meta">{data.industry}</p>
-      <h3>{data.title}</h3>
-      {!entry.isPublic ? <p className="ds-note">Not published</p> : null}
-      <p>{scope ? data.role : data.description}</p>
-      {scope ? (
-        <ul className="ds-row m-0 list-none p-0" aria-label="Scope">
-          {data.scope.slice(0, 2).map((s) => (
-            <li key={s} className="ds-chip">
-              {s}
-            </li>
-          ))}
-        </ul>
-      ) : null}
-      <ArrowLink href={entry.href} about={data.title}>
-        Explore project
-      </ArrowLink>
-    </article>
   );
 }

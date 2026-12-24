@@ -6,8 +6,8 @@ import { cn } from "@/lib/cn";
  * geometry as the Board 10.20.17 catalogue covers. Colours come from tokens
  * (inline styles, because SVG presentation attributes can't read CSS vars).
  *
- * - field:    Connected Field converging on a brass intersection
- * - broken:   Broken Connection (a gap between two earth points)
+ * - field:    Connected Field converging on one point
+ * - broken:   Broken Connection (a gap between two points)
  * - grid:     Architecture Grid
  * - layers:   Intelligence Layers (six bands, e.g. the CGF layers)
  * - loop:     Learning Loop
@@ -16,7 +16,7 @@ import { cn } from "@/lib/cn";
 export type CoverMotif = "field" | "broken" | "grid" | "layers" | "loop" | "dialogue";
 
 const line = (colour: string, extra: CSSProperties = {}): CSSProperties => ({
-  // "quiet" lines follow --ds-cover-line, which light covers switch to green.
+  // "quiet" lines follow --ds-cover-line, which light covers darken.
   stroke: colour === "quiet" ? "var(--ds-cover-line)" : `var(--ds-${colour})`,
   fill: "none",
   ...extra,
@@ -33,7 +33,7 @@ function FieldLines({ broken = false }: { broken?: boolean }) {
         const d = broken
           ? `M0 ${y} Q80 ${y} 140 80 M180 80 Q240 ${mirror} 320 ${mirror}`
           : `M0 ${y} C85 ${y} 110 80 160 80 S240 ${mirror} 320 ${mirror}`;
-        return <path key={y} d={d} style={line("rose", { strokeWidth: 0.8 })} />;
+        return <path key={y} d={d} style={line("graphite", { strokeWidth: 0.8 })} />;
       })}
     </>
   );
@@ -46,31 +46,31 @@ function Motif({ motif }: { motif: CoverMotif }) {
         <>
           <FieldLines />
           <circle cx={160} cy={80} r={28} style={line("quiet")} />
-          <circle cx={160} cy={80} r={5} style={dot("brass")} />
+          <circle cx={160} cy={80} r={5} style={dot("mark")} />
         </>
       );
     case "broken":
       return (
         <>
           <FieldLines broken />
-          <path d="M140 80H180" style={line("brass", { strokeDasharray: "3 5" })} />
-          <circle cx={140} cy={80} r={5} style={dot("earth")} />
-          <circle cx={180} cy={80} r={5} style={dot("earth")} />
+          <path d="M140 80H180" style={line("mark", { strokeDasharray: "3 5" })} />
+          <circle cx={140} cy={80} r={5} style={dot("heading")} />
+          <circle cx={180} cy={80} r={5} style={dot("heading")} />
         </>
       );
     case "grid":
       return (
         <>
           {Array.from({ length: 17 }, (_, i) => (
-            <path key={`v${i}`} d={`M${i * 20} 0V160`} style={line("rose", { opacity: 0.5 })} />
+            <path key={`v${i}`} d={`M${i * 20} 0V160`} style={line("graphite", { opacity: 0.5 })} />
           ))}
           {Array.from({ length: 9 }, (_, i) => (
-            <path key={`h${i}`} d={`M0 ${i * 20}H320`} style={line("rose", { opacity: 0.5 })} />
+            <path key={`h${i}`} d={`M0 ${i * 20}H320`} style={line("graphite", { opacity: 0.5 })} />
           ))}
           <rect x={30} y={20} width={110} height={110} style={line("quiet")} />
           <rect x={165} y={20} width={125} height={48} style={line("quiet")} />
           <rect x={165} y={90} width={125} height={40} style={line("quiet")} />
-          <circle cx={152} cy={80} r={5} style={dot("brass")} />
+          <circle cx={152} cy={80} r={5} style={dot("mark")} />
         </>
       );
     case "layers":
@@ -84,9 +84,9 @@ function Motif({ motif }: { motif: CoverMotif }) {
               width={272 - i * 28}
               height={18}
               style={{
-                fill: "var(--ds-rose)",
+                fill: "var(--ds-graphite)",
                 fillOpacity: 0.35 + i * 0.12,
-                stroke: "var(--ds-wine)",
+                stroke: "var(--ds-graphite-deep)",
                 strokeWidth: 0.6,
               }}
             />
@@ -96,15 +96,15 @@ function Motif({ motif }: { motif: CoverMotif }) {
     case "loop":
       return (
         <>
-          <circle cx={160} cy={80} r={60} style={line("rose", { strokeDasharray: "3 4" })} />
+          <circle cx={160} cy={80} r={60} style={line("graphite", { strokeDasharray: "3 4" })} />
           {[
             [160, 20],
             [212, 110],
             [108, 110],
           ].map(([cx, cy]) => (
             <g key={`${cx}-${cy}`}>
-              <circle cx={cx} cy={cy} r={20} style={line("wine")} />
-              <circle cx={cx} cy={cy} r={4} style={dot("brass")} />
+              <circle cx={cx} cy={cy} r={20} style={line("graphite-deep")} />
+              <circle cx={cx} cy={cy} r={4} style={dot("mark")} />
             </g>
           ))}
         </>
@@ -115,7 +115,7 @@ function Motif({ motif }: { motif: CoverMotif }) {
           <FieldLines />
           <circle cx={75} cy={80} r={36} style={line("quiet")} />
           <circle cx={245} cy={80} r={36} style={line("quiet")} />
-          <circle cx={160} cy={80} r={5} style={dot("brass")} />
+          <circle cx={160} cy={80} r={5} style={dot("mark")} />
         </>
       );
   }

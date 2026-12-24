@@ -4,16 +4,15 @@
  */
 import "@/styles/ds/showcase.css";
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Button } from "@/components/ds/Button";
 import { Section, Wrap } from "@/components/ds/Layout";
 import { Lead, Meta, Note } from "@/components/ds/Text";
 import { Breadcrumbs } from "@/components/content/Breadcrumbs";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { WorkPlate, WorkSheet, byPlate } from "@/components/site/Artwork";
-import { Arrow, Eyebrow, ProjectCard, SplitHeading } from "@/components/site/Editorial";
+import { WorkPlate, byPlate } from "@/components/site/Artwork";
+import { Cta, SplitHeading } from "@/components/site/Editorial";
 import { Showcase } from "@/components/site/Showcase";
-import { WorkStack } from "@/components/site/WorkStack";
 import { getRenderable } from "@/lib/content/loader";
 import { liveRoutes } from "@/lib/ds/live";
 import { videoSources } from "@/lib/ds/recording";
@@ -52,44 +51,20 @@ export default function WorkIndex() {
   return (
     <>
       <JsonLd data={[collectionLd({ path: "/work/", name: TITLE, description: DESCRIPTION }), breadcrumbLd(trail)]} />
-      <Section aria-labelledby="work-title" className="!pt-8">
+      <Section aria-labelledby="work-title" className="ds-page-open">
         <Wrap>
           <Breadcrumbs trail={trail} />
-          <div className="ds-opening">
-            <div>
-              <Eyebrow>{TITLE}</Eyebrow>
-              <h1 id="work-title" className="ds-hero-title mt-6">
-                Thinking through <em>real businesses.</em>
-              </h1>
-              <Lead className="mt-6">{DESCRIPTION}</Lead>
-              <div className="ds-row mt-8">
-                <Button href={sites.length ? "#websites" : "#more"}>
-                  See the work <Arrow to="down" />
-                </Button>
-              </div>
-            </div>
-            {sites.length ? (
-              <WorkStack
-                items={sites.map(({ entry }) => ({
-                  slug: entry.slug,
-                  title: entry.data.title,
-                  sheet: <WorkSheet slug={entry.slug} />,
-                }))}
-              />
-            ) : null}
-          </div>
+          <h1 id="work-title">Thinking through real businesses.</h1>
+          <Lead>{DESCRIPTION}</Lead>
         </Wrap>
       </Section>
 
       {sites.length ? (
-        <Section tone="dark" aria-labelledby="websites" className="ds-show-section">
+        <Section aria-labelledby="websites" className="ds-show-section">
           <Wrap>
-            <SplitHeading
-              id="websites"
-              eyebrow="Websites"
-              title="See them running."
-              lead="Recorded from the live websites. Open a project for the brief, the approach and my role."
-            />
+            <h2 id="websites" className="sr-only">
+              Websites
+            </h2>
             <Showcase
               fields={fields.map((id) => ({ id, label: SHOWCASE_FIELDS[id] }))}
               items={sites.map(({ entry: { slug, href, data }, field, trim }, i) => ({
@@ -113,22 +88,25 @@ export default function WorkIndex() {
       ) : null}
 
       {others.length ? (
-        <Section aria-labelledby="more">
+        <Section aria-labelledby="more" className="ds-more-work">
           <Wrap>
             <SplitHeading
               id="more"
               eyebrow="Beyond the build"
-              title="More selected work."
+              title="Strategy, search and content."
               lead="Projects where my part was mainly strategy, search and content."
             />
-            <ul className="ds-projects ds-projects--two">
-              {others.map((entry, i) => (
-                <li key={entry.slug}>
-                  <ProjectCard entry={entry} index={i} scope />
+            <ul className="ds-ledger">
+              {others.map(({ slug, href, data }) => (
+                <li key={slug}>
+                  <h3>
+                    <Link href={href}>{data.title}</Link>
+                  </h3>
+                  <p>{data.industry}</p>
+                  <p>{data.role}</p>
                 </li>
               ))}
             </ul>
-            <Note className="mt-10">Conceptual illustrations, not project photographs.</Note>
           </Wrap>
         </Section>
       ) : null}
@@ -159,22 +137,13 @@ export default function WorkIndex() {
       <Section aria-labelledby="collaborate">
         <Wrap>
           <div className="ds-opening">
-            <div>
-              <Eyebrow>Professional collaboration</Eyebrow>
-              <h2 id="collaborate" className="ds-title mt-4">
-                Build what matters.
-              </h2>
-            </div>
+            <h2 id="collaborate">Build what matters.</h2>
             <div className="grid gap-6">
               <p className="ds-lead">
                 Work with Damola on connecting customer understanding, brand communication, discovery and digital
                 experience. Start by identifying the business decision you need to make.
               </p>
-              <div className="ds-row">
-                <Button href={liveRoutes().has("/advisory/") ? "/advisory/" : "/contact/"}>
-                  Work with me <Arrow />
-                </Button>
-              </div>
+              <Cta href={liveRoutes().has("/advisory/") ? "/advisory/" : "/contact/"}>Start a conversation</Cta>
             </div>
           </div>
         </Wrap>

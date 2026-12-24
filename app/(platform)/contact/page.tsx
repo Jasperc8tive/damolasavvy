@@ -7,7 +7,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Section, Wrap } from "@/components/ds/Layout";
-import { Lead, Meta, Note } from "@/components/ds/Text";
+import { Lead, Note } from "@/components/ds/Text";
 import { Breadcrumbs } from "@/components/content/Breadcrumbs";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { liveRoutes } from "@/lib/ds/live";
@@ -32,54 +32,50 @@ export default function ContactPage() {
   return (
     <>
       <JsonLd data={breadcrumbLd(TRAIL)} />
-      <Section aria-labelledby="contact-title">
+      <Section aria-labelledby="contact-title" className="ds-page-open">
         <Wrap>
           <Breadcrumbs trail={TRAIL} />
-          <div className="max-w-[48rem]">
-            <Meta>Continue the conversation</Meta>
-            <h1 id="contact-title" className="mt-4">
-              Contact.
-            </h1>
-            <Lead className="mt-6">
-              Explore my thinking, discuss a research question or consider a more connected approach to your
-              business’s digital strategy.
-            </Lead>
-          </div>
+          <h1 id="contact-title">Continue the conversation.</h1>
+          <Lead>
+            Explore my thinking, discuss a research question or consider a more connected approach to your business’s
+            digital strategy.
+          </Lead>
+        </Wrap>
+      </Section>
 
-          <dl className="ds-pair mt-12 max-w-[48rem]">
-            <div className="ds-panel grid gap-2">
-              <dt className="ds-meta">Email</dt>
-              <dd className="m-0 text-[20px]">
-                <a href={`mailto:${SITE.email}`} className="ds-action-link">{SITE.email}</a>
+      <Section aria-label="Ways to reach Damola" className="ds-contact">
+        <Wrap>
+          <dl>
+            <div>
+              <dt>Email</dt>
+              <dd>
+                <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
               </dd>
-              <dd className="ds-note m-0">For questions, research conversations and project enquiries.</dd>
+              <dd className="ds-note">For questions, research conversations and project enquiries.</dd>
             </div>
-            <div className="ds-panel grid gap-2">
-              <dt className="ds-meta">LinkedIn</dt>
-              <dd className="m-0 text-[20px]">
-                <a href={SITE.linkedin} rel="noopener noreferrer" className="ds-action-link">
+            <div>
+              <dt>LinkedIn</dt>
+              <dd>
+                <a href={SITE.linkedin} rel="noopener noreferrer">
                   {BRAND.fullName}
                   <span className="sr-only"> on LinkedIn (opens LinkedIn)</span>
                 </a>
               </dd>
-              <dd className="ds-note m-0">Professional updates and messages.</dd>
+              <dd className="ds-note">Professional updates and messages.</dd>
             </div>
+            {live.has("/advisory/") ? (
+              <div>
+                <dt>Savvy Advisory</dt>
+                <dd>
+                  <Link href="/advisory/#enquiry">Tell me about your business</Link>
+                </dd>
+                <dd className="ds-note">
+                  Strategic collaboration for businesses that want to understand their customers, clarify their value and
+                  connect their digital decisions.
+                </dd>
+              </div>
+            ) : null}
           </dl>
-
-          {live.has("/advisory/") ? (
-            <section aria-labelledby="contact-advisory" className="ds-panel mt-5 grid max-w-[48rem] gap-2">
-              <h2 id="contact-advisory" className="!text-[26px]">
-                Savvy Advisory
-              </h2>
-              <p>Strategic collaboration for businesses that want to understand their customers, clarify their value and connect their digital decisions.</p>
-              <p>
-                <Link href="/advisory/" className="ds-action-link">
-                  Discuss your business
-                </Link>
-              </p>
-            </section>
-          ) : null}
-
           <Note className="mt-8 max-w-[48rem]">
             Please don’t send sensitive personal or financial information by email.
             {live.has("/privacy/") ? (

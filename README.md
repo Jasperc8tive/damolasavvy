@@ -2,12 +2,12 @@
 
 The website of **DamolaSavvy**, the knowledge platform of Damola Savvy (Damola Doyin Felix), Brand & Digital Growth Architect.
 
-> **Status (December 2026):** in transition. `main` serves the current portfolio at https://damolasavvy.vercel.app. The DamolaSavvy platform is being built on `redesign/damolasavvy-platform` in approved phases. See `DECISIONS.md` and `CLAUDE.md`.
+> **Status (24 December 2026):** the platform is live from `main` at https://damolasavvy.vercel.app. The redesign (decisions D17 and D18) is on `redesign/kola-silk`, waiting for Damola's approval. See `DECISIONS.md`, `CLAUDE.md` and `docs/PRODUCTION_HANDOVER.md`.
 
 ## Stack
 - Next.js 15 (App Router) · React 19 · TypeScript
 - Tailwind CSS 3 with CSS custom-property design tokens
-- Fonts: Newsreader, Manrope, IBM Plex Mono, self-hosted via `next/font`
+- Fonts: Newsreader and Manrope, self-hosted via `next/font`
 - Resend behind `/api/enquiry/`, used by the Savvy Advisory form
 - Playwright + axe-core for end-to-end and accessibility tests
 - Hosted on Vercel
@@ -16,7 +16,7 @@ The website of **DamolaSavvy**, the knowledge platform of Damola Savvy (Damola D
 ```text
 app/
   layout.tsx            platform frame: fonts, header, footer, site structured data
-  (platform)/           homepage, about, start-here, contact, policy pages, work,
+  (platform)/           homepage, expertise, about, start-here, contact, policy pages, work,
                         perspectives, insights, design-system (not in production)
   api/enquiry/          Savvy Advisory enquiry endpoint (Resend)
 components/
@@ -28,6 +28,9 @@ lib/content, lib/seo    content loader and schemas; metadata, JSON-LD, sitemap
 lib/ds/                 navigation, editorial taxonomy, live routes
 styles/ds/              platform tokens and component styles
 tests/                  unit, e2e (real build) and e2e-fixtures (fixture build)
+public/                 portraits, projects, photography, brand-assets
+docs/                   audit, art direction, structure, design system, assets, handover
+brand/, references/     brand knowledge and design references; kept on this computer only
 ```
 
 ## Getting started

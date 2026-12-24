@@ -216,7 +216,7 @@ export default function AboutPage() {
           />
           <ul className="ds-pair m-0 list-none p-0">
             <li>
-              <article className="ds-idea ds-dark ds-idea--wine">
+              <article className="ds-idea ds-dark ds-forest">
                 <Meta>Working theory / DDT</Meta>
                 <GapDrawing />
                 <h3>The Digital Disconnect Theory.</h3>

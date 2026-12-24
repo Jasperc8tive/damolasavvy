@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { cn } from "@/lib/cn";
 
-/** Wordmark: "DamolaSavvy." with the brass dot (Stage 07). */
+/** Wordmark: "DamolaSavvy." with its full stop in the accent. */
 export function Wordmark({ href = "/", className }: { href?: string | null; className?: string }) {
   const mark = (
     <>

@@ -7,7 +7,7 @@
  * paused for visitors who ask for reduced motion or reduced data.
  */
 import Link from "next/link";
-import { useCallback, useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { useCallback, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { flushSync } from "react-dom";
 import { Arrow } from "@/components/site/Arrow";
 import { PauseButton, Recording, useRecordings, type RecordingData } from "@/components/site/Recording";
@@ -51,16 +51,6 @@ export function Showcase({ items, fields }: { items: ShowcaseItem[]; fields: { i
       .finished.finally(() => delete root.dataset.regrouping);
   }, []);
 
-  /* A name in the opening may point at a project the filter has hidden. */
-  useEffect(() => {
-    const reveal = (e: MouseEvent) => {
-      const link = (e.target as Element).closest?.('a[href^="#work-"]');
-      if (link) flushSync(() => setField(""));
-    };
-    document.addEventListener("click", reveal, true);
-    return () => document.removeEventListener("click", reveal, true);
-  }, []);
-
   const shown = items.filter((item) => !field || item.field === field);
 
   return (
@@ -71,7 +61,7 @@ export function Showcase({ items, fields }: { items: ShowcaseItem[]; fields: { i
             <button
               key={f.id}
               type="button"
-              className="ds-btn ds-btn--outline"
+              className="ds-filter"
               aria-pressed={field === f.id}
               onClick={() => choose(f.id)}
             >
@@ -97,7 +87,7 @@ export function Showcase({ items, fields }: { items: ShowcaseItem[]; fields: { i
             >
               <article>
                 <div className="ds-frame ds-show-frame" data-trim={item.trim ? "" : undefined}>
-                  {item.recording ? <Recording {...item.recording} title={item.title} /> : item.drawing}
+                  {item.recording ? <Recording {...item.recording} title={item.title} eager={item.slug === items[0].slug} /> : item.drawing}
                 </div>
                 <div className="ds-show-text">
                   <h3>

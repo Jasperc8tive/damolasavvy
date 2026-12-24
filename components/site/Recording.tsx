@@ -8,9 +8,9 @@
 import { useEffect, useState, type RefObject } from "react";
 import { TALL, type VideoSource } from "@/lib/ds/recording";
 
-export type RecordingData = { sources: VideoSource[]; poster?: string; tallPoster?: string };
+export type RecordingData = { sources: VideoSource[]; poster?: string; tallPoster?: string; size?: readonly [width: number, height: number] };
 
-export function Recording({ sources, poster, tallPoster, title, eager = false }: RecordingData & { title: string; eager?: boolean }) {
+export function Recording({ sources, poster, tallPoster, size = [1600, 742], title, eager = false }: RecordingData & { title: string; eager?: boolean }) {
   return (
     <>
       {poster ? (
@@ -19,8 +19,8 @@ export function Recording({ sources, poster, tallPoster, title, eager = false }:
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={poster}
-            width={1600}
-            height={742}
+            width={size[0]}
+            height={size[1]}
             alt={`The ${title} website`}
             loading={eager ? "eager" : "lazy"}
             fetchPriority={eager ? "high" : undefined}
@@ -60,17 +60,28 @@ export function useRecordings(root: RefObject<HTMLElement | null>) {
       videos.forEach((v) => v.pause());
       return;
     }
+    const start = (video: HTMLVideoElement) => void video.play().catch(() => {});
+    const waiting = new Map<HTMLVideoElement, AbortController>();
     const seen = new IntersectionObserver(
       (entries) =>
         entries.forEach(({ target, isIntersecting }) => {
           const video = target as HTMLVideoElement;
-          if (isIntersecting) video.play().catch(() => {});
-          else video.pause();
+          waiting.get(video)?.abort();
+          if (!isIntersecting) return video.pause();
+          // The still comes first; on a slow connection the recording would hold it up.
+          const still = video.parentElement?.querySelector("img");
+          if (!still || still.complete) return start(video);
+          const wait = new AbortController();
+          waiting.set(video, wait);
+          for (const done of ["load", "error"]) still.addEventListener(done, () => start(video), { once: true, signal: wait.signal });
         }),
       { threshold: 0.4 },
     );
     videos.forEach((v) => seen.observe(v));
-    return () => seen.disconnect();
+    return () => {
+      seen.disconnect();
+      waiting.forEach((w) => w.abort());
+    };
   }, [playing, root]);
 
   return [playing, setPlaying] as const;

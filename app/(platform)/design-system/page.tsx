@@ -34,15 +34,13 @@ export const metadata: Metadata = pageMetadata({
 });
 
 const COLOURS = [
-  { token: "kola", name: "Kola Wine", hex: "#3B0E1E", role: "Primary brand / action", note: "14.63:1 on paper" },
-  { token: "paper", name: "Shell", hex: "#F4F0EE", role: "Primary surface", note: "Surface" },
-  { token: "wine", name: "Deep Wine", hex: "#5C1B31", role: "Secondary heading / action", note: "9.28:1 on blush" },
-  { token: "ink", name: "Graphite Ink", hex: "#251A1D", role: "Body text", note: "14.91:1 on paper" },
-  { token: "rose", name: "Rosewood", hex: "#9B6C76", role: "Rules / graphics", note: "3.86:1 on paper: not for small text" },
-  { token: "quiet", name: "Blush", hex: "#E6DAD6", role: "Secondary surface", note: "12.12:1 as text on kola" },
-  { token: "deep", name: "Fold", hex: "#14040A", role: "Header and the shadows of the silk", note: "17.64:1 under paper" },
-  { token: "brass", name: "Antique Brass", hex: "#B48A5A", role: "Editorial accent", note: "2.76:1 on paper: accent only" },
-  { token: "earth", name: "Human Earth", hex: "#B4653F", role: "Gap / interruption accent", note: "3.81:1 on paper: accent only" },
+  { token: "ink", name: "Architectural Ink", hex: "#141414", role: "Text and dark sections", note: "16.6:1 on ivory" },
+  { token: "ivory", name: "Warm Ivory", hex: "#F5F3EE", role: "The page", note: "Surface" },
+  { token: "limestone", name: "Limestone", hex: "#D9D7D2", role: "Second surface", note: "12.8:1 as text on ink" },
+  { token: "graphite", name: "Graphite", hex: "#74736E", role: "Lines and large type", note: "4.3:1 on ivory: not for small text" },
+  { token: "graphite-deep", name: "Graphite, for text", hex: "#53524E", role: "Quiet text", note: "7:1 on ivory" },
+  { token: "forest", name: "Deep Forest", hex: "#34463E", role: "Accent and one section a page", note: "9:1 on ivory" },
+  { token: "white", name: "White", hex: "#FFFFFF", role: "Reserved for photographs", note: "Surface" },
 ];
 
 const MOTIFS: { motif: CoverMotif; name: string }[] = [
@@ -99,7 +97,7 @@ export default function DesignSystemPage() {
                 <div style={{ background: `var(--ds-${c.token})` }} />
                 <div>
                   <p className="font-bold">{c.name}</p>
-                  <p className="ds-meta !text-ds-wine">
+                  <p className="ds-meta !text-ds-graphite-deep">
                     {c.hex}
                     <span className="block normal-case">--ds-{c.token}</span>
                   </p>
@@ -109,24 +107,17 @@ export default function DesignSystemPage() {
               </li>
             ))}
           </ul>
-          <figure className="m-0 mt-12">
-            <div className="ds-silk aspect-[16/6]" />
-            <figcaption className="ds-note mt-3 !text-ds-ink">
-              Kola silk (decision D16): page openings, the menu, page changes and closing screens. Text straight on it
-              is Shell, 5.35:1 at the brightest fold.
-            </figcaption>
-          </figure>
         </Wrap>
       </Section>
 
       <Section aria-labelledby="type">
         <Wrap>
           <Heading id="type" eyebrow="02 · Typography">
-            Bodoni Moda, Manrope
+            Newsreader, Manrope
           </Heading>
           <Stack className="gap-8">
             <div>
-              <Meta>Display · Bodoni Moda · clamp(48px, 7vw, 112px)</Meta>
+              <Meta>Display · Newsreader light · clamp(46px, 7.3vw, 124px)</Meta>
               <p className="mt-2 font-ds-display text-[length:var(--ds-display-size)] leading-[1.02] tracking-[-0.02em] text-ds-heading">
                 {BRAND.philosophy}
               </p>
@@ -174,11 +165,11 @@ export default function DesignSystemPage() {
           </Heading>
           <p className="mb-6 max-w-[60ch]">
             12 columns from 1024px, 8 from 640px, 4 below 640px. Margins 60 / 32 / 20px, gutters 24 / 24 / 16px,
-            section padding 96 / 72 / 56px, maximum content width 1320px. Components stack below 768px.
+            section padding 88 to 184px, maximum content width 1320px. Components stack below 768px.
           </p>
           <Grid data-testid="grid-demo" aria-hidden="true">
             {Array.from({ length: 12 }, (_, i) => (
-              <div key={i} className="flex h-16 items-end border border-ds-border bg-ds-paper p-2">
+              <div key={i} className="flex h-16 items-end border border-ds-border bg-ds-ivory p-2">
                 <span className="ds-meta">{i + 1}</span>
               </div>
             ))}
@@ -193,7 +184,7 @@ export default function DesignSystemPage() {
           </Heading>
           <Columns>
             <Panel>
-              <Meta className="mb-4">On paper</Meta>
+              <Meta className="mb-4">On ivory</Meta>
               <div className="ds-row">
                 <Button href="/perspectives">Explore my perspectives</Button>
                 <Button href="/frameworks" variant="outline">
@@ -204,7 +195,7 @@ export default function DesignSystemPage() {
               </div>
             </Panel>
             <Panel tone="dark">
-              <Meta className="mb-4">On kola</Meta>
+              <Meta className="mb-4">On ink</Meta>
               <div className="ds-row">
                 <Button href="/perspectives">Explore my perspectives</Button>
                 <Button href="/frameworks" variant="outline">
@@ -378,7 +369,7 @@ export default function DesignSystemPage() {
                 {BRAND.territory}
               </h2>
               <p className="mt-4 max-w-[52ch]">
-                On kola, text uses shell and blush; brass is reserved for accents such as the wordmark dot.
+                On ink, text is ivory and limestone, and the accent is lightened so it can be seen.
               </p>
               <div className="ds-row mt-6">
                 <Button href="/start-here">Start here</Button>

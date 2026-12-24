@@ -1,87 +1,100 @@
 /**
- * Open Graph image template: kola wine ground, shell type, a Bodoni Moda
- * headline and Manrope for the small lines, with the Connected Field motif.
- * The two fonts in lib/seo/fonts/ are single weights cut from the same OFL
- * files next/font serves, because ImageResponse cannot read woff2.
+ * Open Graph image template: the homepage's elevation as plain silhouettes on
+ * ivory, standing on ink (decision D17), with a Newsreader headline. The two
+ * fonts in lib/seo/fonts/ are single weights cut from the same OFL files
+ * next/font serves, because ImageResponse cannot read woff2.
  *
  * ImageResponse cannot read CSS variables; colours mirror styles/ds/tokens.css.
  */
 import fs from "node:fs/promises";
 import path from "node:path";
 import { ImageResponse } from "next/og";
+import { ELEVATION } from "@/lib/ds/elevation";
 import { BRAND } from "@/lib/ds/taxonomy";
 
 export const OG_SIZE = { width: 1200, height: 630 };
 
-const KOLA = "#3B0E1E";
-const PAPER = "#F4F0EE";
-const QUIET = "#E6DAD6";
-const ROSE = "#9B6C76";
-const BRASS = "#B48A5A";
+const INK = "#141414";
+const IVORY = "#F5F3EE";
+const LIMESTONE = "#D9D7D2";
+const GRAPHITE_DEEP = "#53524E";
+const FOREST = "#34463E";
+
+const GROUND = 96;
+const TALLEST = Math.max(...ELEVATION.map((s) => s.height));
 
 const fontFile = (file: string) => path.join(process.cwd(), "lib", "seo", "fonts", file);
 
 async function fonts() {
   const [display, body] = await Promise.all([
-    fs.readFile(fontFile("bodoni-moda-400.woff")),
+    fs.readFile(fontFile("newsreader-300.woff")),
     fs.readFile(fontFile("manrope-500.woff")),
   ]);
   return [
-    { name: "Bodoni Moda", data: display, weight: 400 as const, style: "normal" as const },
+    { name: "Newsreader", data: display, weight: 400 as const, style: "normal" as const },
     { name: "Manrope", data: body, weight: 400 as const, style: "normal" as const },
   ];
 }
 
-function FieldMotif() {
-  const ys = Array.from({ length: 17 }, (_, i) => 10 + i * 8.75);
-  return (
-    <svg width="420" height="210" viewBox="0 0 320 160">
-      {ys.map((y) => (
-        <path
-          key={y}
-          d={`M0 ${y} C85 ${y} 110 80 160 80 S240 ${160 - y} 320 ${160 - y}`}
-          stroke={ROSE}
-          strokeWidth="0.8"
-          fill="none"
-        />
-      ))}
-      <circle cx="160" cy="80" r="28" stroke={QUIET} fill="none" />
-      <circle cx="160" cy="80" r="5" fill={BRASS} />
-    </svg>
-  );
-}
-
 export async function renderOgImage({ eyebrow, title }: { eyebrow: string; title: string }) {
-  const size = title.length > 70 ? 60 : title.length > 40 ? 72 : 88;
+  const size = title.length > 70 ? 60 : title.length > 40 ? 74 : 92;
   return new ImageResponse(
     (
       <div
         style={{
+          position: "relative",
           width: "100%",
           height: "100%",
           display: "flex",
-          flexDirection: "column",
-          justifyContent: "space-between",
-          background: KOLA,
-          color: PAPER,
-          padding: "64px 72px",
-          fontFamily: "Bodoni Moda",
+          background: IVORY,
+          color: INK,
+          fontFamily: "Newsreader",
         }}
       >
-        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-          <div style={{ display: "flex", fontSize: 40, letterSpacing: -0.6 }}>
-            DamolaSavvy<span style={{ color: BRASS }}>.</span>
-          </div>
-          <div style={{ display: "flex", fontFamily: "Manrope", fontSize: 24, color: QUIET }}>
-            {eyebrow}
+        <div
+          style={{
+            position: "absolute",
+            right: 64,
+            bottom: GROUND,
+            display: "flex",
+            alignItems: "flex-end",
+            gap: 6,
+          }}
+        >
+          {ELEVATION.map((s, i) => (
+            <div
+              key={s.slug}
+              style={{
+                width: 44,
+                height: Math.round((s.height / TALLEST) * 470),
+                background: i === ELEVATION.length - 1 ? FOREST : LIMESTONE,
+              }}
+            />
+          ))}
+        </div>
+        <div
+          style={{
+            position: "absolute",
+            left: 0,
+            right: 0,
+            bottom: 0,
+            height: GROUND,
+            padding: "0 64px",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "space-between",
+            background: INK,
+            color: IVORY,
+          }}
+        >
+          <div style={{ display: "flex", fontSize: 36, letterSpacing: -1 }}>DamolaSavvy.</div>
+          <div style={{ display: "flex", fontFamily: "Manrope", fontSize: 22, color: LIMESTONE }}>
+            {`${BRAND.author}, ${BRAND.designation}`}
           </div>
         </div>
-        <div style={{ display: "flex", alignItems: "flex-end", justifyContent: "space-between", gap: 40 }}>
-          <div style={{ display: "flex", fontSize: size, lineHeight: 1.1, letterSpacing: -1.4, maxWidth: 700 }}>{title}</div>
-          <FieldMotif />
-        </div>
-        <div style={{ display: "flex", fontFamily: "Manrope", fontSize: 22, color: QUIET }}>
-          {`${BRAND.author}, ${BRAND.designation}`}
+        <div style={{ position: "absolute", left: 64, top: 56, display: "flex", flexDirection: "column", gap: 24 }}>
+          <div style={{ display: "flex", fontFamily: "Manrope", fontSize: 24, color: GRAPHITE_DEEP }}>{eyebrow}</div>
+          <div style={{ display: "flex", fontSize: size, lineHeight: 1.02, letterSpacing: -2.4, maxWidth: 760 }}>{title}</div>
         </div>
       </div>
     ),

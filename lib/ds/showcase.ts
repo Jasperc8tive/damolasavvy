@@ -38,10 +38,20 @@ export const SHOWCASE: { slug: string; field: ShowcaseField; trim?: true }[] = [
 ];
 
 /**
- * The websites that play on the homepage, in order. Each needs a tall recording
- * for phones beside its desktop one: <slug>-phone.webm, .mp4 and .webp.
+ * The websites that play on the homepage, in order, and how each is framed:
+ * `full` across the page, `wide` beside its words, `tall` from the phone
+ * recording. Each has a tall recording beside its desktop one:
+ * <slug>-phone.webm, .mp4 and .webp.
  */
-export const FEATURED = ["skirttique", "interior-specifics", "rj4", "total-blinds", "logos-and-heart"];
+export const FEATURED: { slug: string; frame: "full" | "wide" | "tall" }[] = [
+  { slug: "interior-specifics", frame: "full" },
+  { slug: "skirttique", frame: "tall" },
+  { slug: "rj4", frame: "wide" },
+  { slug: "logos-and-heart", frame: "tall" },
+  { slug: "total-blinds", frame: "wide" },
+];
+
+export const hasTallRecording = (slug: string) => FEATURED.some((f) => f.slug === slug);
 
 /** For `data-trim` on a still or recording. */
 export const trimmed = (slug: string) => (SHOWCASE.find((s) => s.slug === slug)?.trim ? "" : undefined);
