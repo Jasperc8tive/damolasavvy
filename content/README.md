@@ -8,7 +8,7 @@ MDX files with validated front-matter (decision D3). Schemas: `lib/content/schem
 | `insights/` | `/insights/<slug>/` | publication |
 | `research/` | `/research/publications/<slug>/` (Phase 6) | research |
 | `work/` | `/work/<slug>/` (Phase 3) | case study |
-| `resources/` | `/resources/<slug>/` (Phase 5) | resource |
+| `resources/` | `/resources/` and `/resources/<slug>/` (worksheets with guidance) | resource |
 | `conversations/` | `/conversations/<slug>/` (Phase 7) | conversation |
 | `frameworks/` | `/research/digital-disconnect/`, `/frameworks/connected-growth/` | framework (all copy is front-matter) |
 | `tools/` | `/tools/<slug>/` (the self-assessment) | tool (all copy is front-matter) |

@@ -179,6 +179,11 @@ export const resourceSchema = z
     kind: z.string().min(1),
     evidence,
     file: z.string().startsWith("/").optional(),
+    /** Framework stage, time needed and evidence basis, shown at the top. */
+    stage: z.string().min(1).optional(),
+    time: z.string().min(1).optional(),
+    basis: z.string().min(1).optional(),
+    /** Slugs of companion essays in content/perspectives. */
     related: z.array(z.string()).default([]),
     cover: coverMotif.optional(),
   })
