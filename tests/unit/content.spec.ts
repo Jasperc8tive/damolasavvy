@@ -189,6 +189,14 @@ test.describe("framework schema", () => {
     expect(frameworkSchema.safeParse(m).success).toBe(false);
   });
 
+  test("the Value Translation Ladder has the same rungs as its essay", () => {
+    const ladder = methodology().tools.items.find((t) => t.name === "Value Translation Ladder")!;
+    const essay = loadAll("perspectives").find((e) => e.slug === "what-are-you-really-selling")!.body;
+    const rungs = [...essay.matchAll(/^\d\. \*\*(Feature|Function|Circumstance|Meaning):\*\* (.+)$/gm)].map((m) => `${m[1]}: ${m[2].trim()}`);
+    expect(rungs).toHaveLength(4);
+    expect(ladder.fields).toEqual([...rungs, "Evidence and limitations"]);
+  });
+
   test("every layer and operation must name a real worksheet", () => {
     const m = methodology();
     m.operations.items[0].tool = "Missing tool";

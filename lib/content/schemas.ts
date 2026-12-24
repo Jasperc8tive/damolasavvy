@@ -323,7 +323,7 @@ const methodologySchema = z
       .object({
         title: text,
         lead: text,
-        items: z.array(z.object({ name: text, operation: z.enum(CGF_OPERATIONS), fields: z.array(text).length(4) }).strict()).length(9),
+        items: z.array(z.object({ name: text, operation: z.enum(CGF_OPERATIONS), fields: z.array(text).min(4).max(5) }).strict()).length(9),
         caution: text,
       })
       .strict(),
