@@ -25,6 +25,7 @@ export default function ApplyPage() {
   const [tool] = getRenderable("tools");
   const method = getRenderableBySlug("frameworks", "connected-growth");
   const work = byShowcase(getRenderable("work")).slice(0, 3);
+  const guide = (slug: string) => getRenderableBySlug("resources", slug)?.href;
   const next = numberer();
 
   return (
@@ -68,8 +69,8 @@ export default function ApplyPage() {
                   motif="overlap"
                   meta="Worksheet"
                   title="Customer Intelligence Canvas"
-                  href={`${method.href}#tools`}
-                  action="Go to the worksheets"
+                  href={guide("customer-intelligence-canvas") ?? `${method.href}#tools`}
+                  action={guide("customer-intelligence-canvas") ? "Open the worksheet" : "Go to the worksheets"}
                 >
                   Organise what you know, what you assume and what you still need to investigate.
                 </HubCard>
@@ -79,8 +80,8 @@ export default function ApplyPage() {
                   motif="loop"
                   meta="Worksheet"
                   title="Customer Question–Content Matrix"
-                  href={`${method.href}#tools`}
-                  action="Go to the worksheets"
+                  href={guide("customer-question-content-matrix") ?? `${method.href}#tools`}
+                  action={guide("customer-question-content-matrix") ? "Open the worksheet" : "Go to the worksheets"}
                 >
                   Connect recurring customer questions to useful content and website information.
                 </HubCard>

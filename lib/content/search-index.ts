@@ -54,6 +54,7 @@ const CODE_PAGES: PageRecord[] = [
   page("/perspectives/", "The Savvy Perspective", "Original essays on people, brands and business growth."),
   page("/insights/", "Knowledge Library", "Every published piece, by series and subject."),
   page("/frameworks/", "Intellectual frameworks", "The Digital Disconnect Theory and the Connected Growth Framework."),
+  page("/resources/", "Resources", "Worksheets with guidance and worked examples."),
   page("/work/", "Selected Work", "Projects across industries, framed around customer understanding and digital experience."),
 ];
 
@@ -81,6 +82,7 @@ function pages(opts: LoadOptions): Searchable[] {
     "/insights/": getPublic("insights", opts).length > 0,
     "/frameworks/": frameworks.length > 0,
     "/work/": work.length > 0,
+    "/resources/": getPublic("resources", opts).length > 0,
   };
   const entry = (
     kind: string,
@@ -109,6 +111,7 @@ function pages(opts: LoadOptions): Searchable[] {
           }))
         : [],
     ),
+    ...getPublic("resources", opts).map((e) => entry("Worksheet guide", e)),
     ...getPublic("programme", opts).map((e) => entry("Research", e, strings(e.data))),
     ...getPublic("advisory", opts).map((e) => entry("Advisory", e, strings(e.data))),
     // Named fields only: a case study also records where its permissions came from.

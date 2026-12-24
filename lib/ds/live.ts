@@ -18,6 +18,9 @@ export function liveRoutes(): Set<string> {
   if (getRenderable("perspectives").length) live.add("/perspectives/");
   if (getRenderable("insights").length) live.add("/insights/");
   if (getRenderable("work").length) live.add("/work/");
+  const resources = getRenderable("resources");
+  if (resources.length) live.add("/resources/");
+  for (const e of resources) live.add(e.href);
   const frameworks = getRenderable("frameworks");
   if (frameworks.length) live.add("/frameworks/");
   for (const e of frameworks) live.add(e.href);
