@@ -40,7 +40,6 @@ export function HubOpening({
     { name: "Home", path: "/" },
     { name: label, path: href },
   ];
-  const number = `0${at + 1}`;
   return (
     <Section aria-labelledby="hub-title" className="ds-ruled !pt-0">
       <JsonLd data={[collectionLd({ path: href, name: label, description: lead }), breadcrumbLd(trail)]} />
@@ -59,7 +58,7 @@ export function HubOpening({
         <div className="ds-opening">
           <div>
             <Eyebrow>
-              {number} / {BRAND.territory}
+              {BRAND.territory}
             </Eyebrow>
             <h1 id="hub-title" className="ds-hero-title mt-6">
               {title} <em>{emphasis}</em>
@@ -75,7 +74,6 @@ export function HubOpening({
               <HubDrawing motif={MOTIFS[id]} />
               <div className="ds-plate-foot ds-hub-foot">
                 <p>{label}.</p>
-                <p className="ds-meta">{number} / 03</p>
               </div>
             </div>
           </div>
@@ -142,7 +140,6 @@ export function ContinueExploring({
             const group = PRIMARY_NAV.find((g) => g.id === id)!;
             return (
               <li key={id} className={i === 0 ? "ds-pathway ds-quiet" : "ds-pathway"}>
-                <Meta>0{i + 1} / Pathway</Meta>
                 <h3>
                   <Link href={group.href}>{group.label}.</Link>
                 </h3>

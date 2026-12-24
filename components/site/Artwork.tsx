@@ -394,6 +394,22 @@ const room = (
   </>
 );
 
+/* A gallery wall under one lamp. */
+const gallery = (
+  <>
+    <path d="M60 340H580" className="a" />
+    <rect x={90} y={120} width={110} height={150} className="a" />
+    <rect x={102} y={132} width={86} height={126} className="a" strokeWidth={1} opacity={0.6} />
+    <rect x={240} y={80} width={170} height={200} className="a fb" />
+    <rect x={254} y={94} width={142} height={172} className="a" strokeWidth={1} opacity={0.6} />
+    <path d="M325 232C286 206 276 176 296 164C310 156 322 166 325 178C328 166 340 156 354 164C374 176 364 206 325 232Z" className="c" />
+    <rect x={450} y={96} width={100} height={76} className="a" />
+    <rect x={450} y={196} width={100} height={84} className="a" />
+    <path d="M325 24V44M305 60Q325 34 345 60Z" className="a" />
+    <circle cx={325} cy={64} r={4} className="fc" />
+  </>
+);
+
 type Plate = { tone: "dark" | "light"; drawing: ReactNode };
 
 /** Keyed by case-study slug, in the order the work is shown. */
@@ -407,6 +423,7 @@ const PLATES: Record<string, Plate> = {
   restination: { tone: "dark", drawing: apartments },
   offisdesign: { tone: "light", drawing: desk },
   "zyonel-academy": { tone: "dark", drawing: courses },
+  "logos-and-heart": { tone: "light", drawing: gallery },
 };
 
 const ORDER = Object.keys(PLATES);
@@ -425,6 +442,23 @@ export function WorkPlate({ slug }: { slug: string }) {
     <Art box={[640, 400]} tone={plate.tone} grid={40}>
       <g strokeWidth={2}>{plate.drawing}</g>
     </Art>
+  );
+}
+
+/**
+ * One case study's drawing as a thin sheet lying in isometric view, for the
+ * stack that opens /work/. 367 by 219 units, its top corner at (0, 0).
+ */
+export function WorkSheet({ slug }: { slug: string }) {
+  const plate = PLATES[slug];
+  return (
+    <g className="ds-sheet-art" data-tone={plate?.tone ?? "dark"}>
+      <path d="M-141.4 81.6L84.8 212.2 226.2 130.6V137.6L84.8 219.2 -141.4 88.6Z" className="a bg" />
+      <g transform="matrix(.3535 .204 -.3535 .204 0 0)">
+        <rect width={640} height={400} className="a bg" strokeWidth={2} />
+        <g strokeWidth={2.4}>{plate?.drawing}</g>
+      </g>
+    </g>
   );
 }
 

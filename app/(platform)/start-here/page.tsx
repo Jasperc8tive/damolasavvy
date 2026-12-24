@@ -44,7 +44,7 @@ export default function StartHerePage() {
           <Breadcrumbs trail={TRAIL} />
           <div className="max-w-[48rem]">
             <Meta>Learn / Start here</Meta>
-            <h1 id="start-title" className="mt-4">
+            <h1 id="start-title" className="ds-hero-title mt-4">
               A pathway for deeper understanding.
             </h1>
             <Lead className="mt-6">
@@ -54,7 +54,7 @@ export default function StartHerePage() {
         </Wrap>
       </Section>
 
-      <Section tone="quiet" aria-labelledby="path" className="!pt-0">
+      <Section tone="quiet" aria-labelledby="path">
         <Wrap>
           <h2 id="path" className="sr-only">
             The learning path

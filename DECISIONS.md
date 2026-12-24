@@ -4,6 +4,15 @@ Decisions made by Damola for the DamolaSavvy platform. Newest first within each 
 
 Full audit and roadmap: `C:\Jasper\DamolaSavvy\IMPLEMENTATION_PLAN.md` (outside this repo).
 
+## 2026-12-24
+
+| ID | Decision |
+|---|---|
+| D13 | **New brand: Kola wine.** Deep wine `#3B0E1E` on a pale shell, with brass as the accent, and Bodoni Moda for headlines. It replaces forest green and Newsreader from Board 10.20.17; `styles/ds/tokens.css` is now the source for colour, display type, radius and section spacing. Monospaced labels and section numbers are gone; numbers stay only where the order matters. The mark in `app/icon.png` is unchanged and still navy and gold. |
+| D14 | **The homepage leads with client work.** The best websites open the page, then how we work together and a clear way to enquire. Essays, frameworks and research stay, lower down and in the menu. |
+| D15 | **Logos & Heart may be named and shown.** Damola's role: brand identity, strategy and content, website design and website development. The client agreed. |
+| D16 | **One length of kola silk.** Damola asked for a modern luxury site led by animation (24 December 2026). The homepage opens on a live silk curtain that parts, as the visitor scrolls, on five client websites and closes on a client's words; every page opens on the same silk, the menu is a full screen of it, and it closes and opens between pages. This replaces the header's Think / Learn / Apply dropdowns (Boards 10.20.17 and 10.20.18). D12 still holds: scrolling itself is never taken over, and there is no marquee, blur-in text or counting number. Visitors who ask for reduced motion, or have no JavaScript or WebGL, get the full page without the movement. |
+
 ## 2026-12-17
 
 | ID | Decision |

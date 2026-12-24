@@ -40,6 +40,7 @@ test.describe("launch pages", () => {
   }
 
   test("every internal link on the site leads to a page that exists", async ({ page, request }) => {
+    test.slow(); // Visits every page in turn, so one page's time limit is too short.
     const seen = new Set<string>();
     const queue = ["/"];
     while (queue.length && seen.size < 60) {
@@ -51,52 +52,162 @@ test.describe("launch pages", () => {
       await page.goto(path);
       for (const link of await internalLinks(page)) if (!seen.has(link)) queue.push(link);
     }
-    const work = [...["rj4", "campusshelf", "rj4-medspa", "interior-specifics", "skirttique", "total-blinds", "offisdesign", "restination", "zyonel-academy"].map((s) => `/work/${s}/`)];
+    const work = [...["rj4", "campusshelf", "rj4-medspa", "interior-specifics", "skirttique", "total-blinds", "offisdesign", "logos-and-heart", "restination", "zyonel-academy"].map((s) => `/work/${s}/`)];
     const policies = ["/privacy/", "/terms/", "/editorial-policy/"];
     expect([...seen].sort()).toEqual([...LAUNCH_PAGES, ...FRAMEWORK_PAGES, ...RESEARCH_PAGES, ...TOOL_PAGES, ...work, ...policies].sort());
   });
 
-  test("navigation offers only live destinations", async ({ page }) => {
+  test("the menu lists every live destination, and only those", async ({ page }) => {
     await page.goto("/");
     const header = page.locator("header.ds-header");
-    await header.getByRole("button", { name: "Learn" }).click();
-    for (const name of ["Start Here", "Frameworks", "Digital Disconnect Theory", "Connected Growth Framework"]) {
-      await expect(header.getByRole("link", { name, exact: true })).toBeVisible();
+    await header.getByRole("button", { name: "Menu" }).click();
+    const menu = page.getByRole("dialog", { name: "Menu" });
+    for (const name of ["Work", "About", "Work with me", "Think", "Research", "Start Here", "Frameworks", "Digital Disconnect Theory", "Connected Growth Framework", "Selected Work", "Self-assessment", "Advisory"]) {
+      await expect(menu.getByRole("link", { name, exact: true })).toBeVisible();
     }
-    await header.getByRole("button", { name: "Apply" }).click();
-    await expect(header.getByRole("link", { name: "Selected Work" })).toBeVisible();
-    await expect(header.getByRole("link", { name: "Self-assessment" })).toBeVisible();
-    await expect(header.getByRole("link", { name: "Advisory" })).toBeVisible();
+    await expect(menu.getByRole("link", { name: "Work with me" })).toHaveAttribute("href", "/advisory/");
     for (const missing of ["Newsletter", "Knowledge Library", "Perspectives", "Conversations", "Resources"]) {
       await expect(page.getByRole("link", { name: missing, exact: true })).toHaveCount(0);
     }
-    await header.getByRole("button", { name: "Think" }).click();
-    await expect(header.getByRole("link", { name: "Research", exact: true })).toBeVisible();
   });
 
-  test("each menu opens its own panel, one at a time", async ({ page }) => {
-    await page.goto("/");
-    const header = page.locator("header.ds-header");
-    await header.getByRole("button", { name: "Learn" }).click();
-    await expect(header.locator(".ds-menu:visible")).toHaveCount(1);
-    await header.getByRole("button", { name: "Apply" }).click();
-    await expect(header.locator(".ds-menu:visible")).toHaveCount(1);
-    await expect(header.getByRole("link", { name: "Start Here" })).toBeHidden();
-    await expect(header.getByRole("link", { name: "Work with me" })).toHaveAttribute("href", "/advisory/");
+  test("a menu link changes page behind the silk, which then opens again", async ({ page }) => {
+    await page.goto("/about/");
+    // The silk is closed for about half a second, so every state is written down with the page it covered.
+    await page.evaluate(() => {
+      const curtain = document.querySelector<HTMLElement>(".ds-passage")!;
+      const seen: string[] = ((window as unknown as { seen: string[] }).seen = []);
+      new MutationObserver(() => seen.push(`${curtain.dataset.state} ${location.pathname}`)).observe(curtain, { attributeFilter: ["data-state"] });
+    });
+    await page.getByRole("button", { name: "Menu" }).click();
+    await page.getByRole("dialog", { name: "Menu" }).getByRole("link", { name: "Work", exact: true }).click();
+    await expect(page).toHaveURL(/\/work\/$/);
+    await expect.poll(() => page.evaluate(() => (window as unknown as { seen: string[] }).seen)).toEqual(["closed /about/", "open /work/"]);
+    await expect(page.locator("h1")).toBeInViewport();
+    await expect(page.locator(".ds-passage")).toBeHidden();
+    await expect(page.getByRole("dialog", { name: "Menu" })).toBeHidden();
   });
 
-  test("the project directory searches and filters the approved case studies", async ({ page }) => {
+  test("the showcase lists the chosen websites in order and filters them by field", async ({ page }) => {
     await page.goto("/work/");
-    const cards = page.locator(".ds-projects > li");
-    await expect(cards).toHaveCount(9);
-    await page.getByLabel("Search projects").fill("skirt");
-    await expect(cards).toHaveCount(1);
-    await expect(page.getByRole("status")).toHaveText("1 of 9 projects");
-    await page.getByRole("button", { name: "Clear filters" }).click();
-    await page.getByLabel("Practice area").selectOption("Information Architecture");
-    await expect(cards).toHaveCount(3);
-    await page.getByLabel("Sector").selectOption("Education Technology");
-    await expect(page.getByText("No matching projects.")).toBeVisible();
+    const shown = page.locator(".ds-show > li:visible");
+    await expect(shown.getByRole("heading")).toContainText([
+      "RJ4",
+      "RJ4 MedSpa",
+      "Skirttique",
+      "CampusShelf",
+      "Interior Specifics",
+      "Total Blinds Concept",
+      "OffisDesign",
+      "Logos & Heart",
+    ]);
+    await expect(page.locator(".ds-projects > li")).toHaveCount(2);
+
+    const filters = page.getByRole("group", { name: "Filter websites by field" });
+    await filters.getByRole("button", { name: "Education" }).click();
+    await expect(shown).toHaveCount(1);
+    await expect(page.getByRole("status")).toHaveText("1 of 8 websites shown");
+    await expect(filters.getByRole("button", { name: "Education" })).toHaveAttribute("aria-pressed", "true");
+
+    // A name in the opening still reaches a project the filter had hidden.
+    await page.getByRole("navigation", { name: "Websites in the showcase" }).getByRole("link", { name: "Skirttique" }).click();
+    await expect(shown).toHaveCount(8);
+    await expect(page.locator("#work-skirttique")).toBeInViewport();
+  });
+
+  test("scrolling the homepage parts the silk on each website in turn, then on a client's words", async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await page.goto("/");
+    const stage = page.locator(".ds-theatre");
+    const to = (act: number) =>
+      page.evaluate((n) => {
+        const s = document.querySelector<HTMLElement>(".ds-theatre")!;
+        scrollTo({ top: (n / 6) * (s.offsetHeight - innerHeight), behavior: "instant" });
+      }, act);
+    await expect(stage).toHaveAttribute("data-scene", "opening");
+    await expect(stage.getByRole("article")).toHaveCount(5);
+    for (const [i, name] of ["Skirttique", "Interior Specifics", "RJ4", "Total Blinds Concept", "Logos & Heart"].entries()) {
+      await to(i + 0.95);
+      const act = stage.getByRole("article").nth(i);
+      await expect(act).toHaveAttribute("data-shown", "");
+      await expect(act).toHaveAttribute("data-named", "");
+      await expect(act.getByRole("link")).toHaveText(name);
+      await expect.poll(() => act.locator("video").evaluate((v: HTMLVideoElement) => !v.paused)).toBe(true);
+    }
+    await to(6);
+    await expect(stage).toHaveAttribute("data-scene", "words");
+
+    // One control stops the cloth and every recording.
+    await to(1.95);
+    await stage.getByRole("button", { name: "Pause motion" }).click();
+    await expect.poll(() => stage.locator("video").evaluateAll((all) => all.every((v) => (v as HTMLVideoElement).paused))).toBe(true);
+  });
+
+  test("tabbing to a website on the homepage brings it on stage", async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await page.goto("/");
+    await expect(page.locator(".ds-theatre")).toHaveAttribute("data-scene", "opening");
+    await page.getByRole("link", { name: "Discuss your business" }).focus();
+    await page.keyboard.press("Tab");
+    const act = page.locator(".ds-act").first();
+    await expect(act.getByRole("link")).toBeFocused();
+    await expect(act).toHaveAttribute("data-named", "");
+  });
+
+  test("with reduced motion, or without JavaScript, the homepage is an ordinary page", async ({ browser, baseURL }) => {
+    for (const options of [{ reducedMotion: "reduce" }, { javaScriptEnabled: false }] as const) {
+      const context = await browser.newContext({ baseURL, viewport: { width: 1280, height: 800 }, ...options });
+      const page = await context.newPage();
+      await page.goto("/");
+      for (const act of await page.locator(".ds-act").all()) {
+        await act.scrollIntoViewIfNeeded();
+        await expect(act.getByRole("link")).toBeInViewport();
+        await expect(act.getByRole("img")).toBeVisible();
+      }
+      await context.close();
+    }
+  });
+
+  test("recordings play only on screen and one button pauses them", async ({ page }) => {
+    await page.goto("/work/");
+    const paused = (slug: string) => page.locator(`#work-${slug} video`).evaluate((v: HTMLVideoElement) => v.paused);
+    await page.locator("#work-rj4 .ds-show-frame").scrollIntoViewIfNeeded();
+    await expect.poll(() => paused("rj4")).toBe(false);
+    expect(await paused("total-blinds")).toBe(true);
+    await page.getByRole("button", { name: "Pause recordings" }).click();
+    await expect.poll(() => paused("rj4")).toBe(true);
+    await expect(page.getByRole("button", { name: "Play recordings" })).toBeVisible();
+  });
+
+  // A file can load and still fail to decode, which leaves the visitor with a still.
+  for (const [label, width] of [["phone", 390], ["tablet", 768], ["desktop", 1280]] as const) {
+    test(`every recording decodes and runs on a ${label}`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 800 });
+      await page.goto("/work/");
+      for (const project of await page.locator(".ds-show > li").all()) {
+        await project.locator(".ds-show-frame").scrollIntoViewIfNeeded();
+        const video = project.locator("video");
+        await expect.poll(() => video.evaluate((v: HTMLVideoElement) => v.error?.message ?? v.currentTime > 0.5)).toBe(true);
+      }
+    });
+  }
+
+  test("with reduced motion the showcase stays still until asked", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto("/work/");
+    await expect(page.getByRole("button", { name: "Play recordings" })).toBeVisible();
+    await page.locator("#work-rj4 .ds-show-frame").scrollIntoViewIfNeeded();
+    await page.waitForTimeout(500);
+    const videos = await page.locator(".ds-show video").evaluateAll((all) => all.map((v) => (v as HTMLVideoElement).paused));
+    expect(videos).toEqual(Array(8).fill(true));
+  });
+
+  test("the showcase is complete without JavaScript", async ({ browser, baseURL }) => {
+    const context = await browser.newContext({ javaScriptEnabled: false, baseURL });
+    const page = await context.newPage();
+    await page.goto("/work/");
+    await expect(page.locator(".ds-show > li:visible")).toHaveCount(8);
+    await context.close();
   });
 
   test("jump links land on their section, although sections below the opening are drawn late", async ({ page }) => {

@@ -22,7 +22,7 @@ const THEORY_HREF = "/research/digital-disconnect/";
 /** Need-to-experience pathway: one need, two responses, one action. */
 function Pathway({ steps }: { steps: string[] }) {
   const [need, first, second, action] = steps;
-  const join = <span aria-hidden="true" className="mx-auto block h-7 w-px bg-[var(--ds-sage)]" />;
+  const join = <span aria-hidden="true" className="mx-auto block h-7 w-px bg-[var(--ds-rose)]" />;
   return (
     <figure className="ds-panel m-0 !bg-[var(--ds-paper)]">
       <Meta>Customer need → digital experience</Meta>

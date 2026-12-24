@@ -1,0 +1,302 @@
+/* Hallmark · shape: screening room · genre: editorial · theme: DamolaSavvy design system (locked, Board 10.20.17) · redesign: section · job: judge the work, then get in touch · signature: seven websites as one stack of sheets that parts at the name you point to, then the real sites playing · nav, footer: platform's own · imagery: recordings of the real websites · v2.0.0 */
+/* waive 3, 9: the italic word in the title and the mono labels are the platform's own approved type voice */
+/*
+ * The animated showcase on /work/. Loaded by that page only. Tokens: --ds-*.
+ * Motion is transform-only apart from the recording fading in over its still,
+ * and all of it stops under prefers-reduced-motion (platform.css).
+ */
+/* ------------------------------------------------ opening: the stack */
+.ds-stack-index {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  align-items: center;
+  min-width: 0;
+}
+
+.ds-stack-index > svg {
+  overflow: visible;
+}
+
+.ds-sheet {
+  translate: 0 var(--lift);
+  transition: translate 420ms var(--ds-ease);
+  animation: ds-deal 700ms var(--ds-ease) backwards;
+  animation-delay: calc(var(--deal) * 55ms);
+}
+
+/* The sheets settle onto the stack once, from the bottom up. */
+@keyframes ds-deal {
+  from {
+    transform: translateY(-110px);
+  }
+}
+
+.ds-sheet-art {
+  --art-bg: var(--ds-kola);
+  --art-a: var(--ds-quiet);
+}
+
+.ds-sheet-art[data-tone="light"] {
+  --art-bg: var(--ds-quiet);
+  --art-a: var(--ds-wine);
+}
+
+.ds-stack-index ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ds-root .ds-stack-index a {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: var(--ds-touch);
+  padding-left: 0;
+  color: var(--ds-muted);
+  font-family: var(--ds-display);
+  font-size: clamp(17px, 5.4vw, 21px);
+  font-variation-settings: "opsz" 11;
+  line-height: 1.15;
+  text-decoration: none;
+}
+
+.ds-stack-index a::before {
+  content: "";
+  flex: none;
+  width: 24px;
+  height: 1px;
+  margin-right: 10px;
+  background: var(--ds-brass);
+  transform: scaleX(0.25);
+  transform-origin: left;
+  transition: transform 260ms var(--ds-ease);
+}
+
+.ds-stack-index a[data-open]::before {
+  transform: scaleX(1);
+}
+
+.ds-root .ds-stack-index a[data-open] {
+  color: var(--ds-heading);
+}
+
+.ds-root .ds-stack-index a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 6px;
+}
+
+/* ------------------------------------------------- the websites, playing */
+/* Its own height is known from the first paint, so nothing below it jumps. */
+.ds-root main > .ds-show-section.ds-show-section.ds-show-section {
+  content-visibility: visible;
+}
+
+.ds-show-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  min-height: var(--ds-touch);
+  margin-bottom: 40px;
+}
+
+.ds-show-controls > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.ds-show-controls .ds-btn--ghost {
+  padding-inline: 0;
+}
+
+.ds-show {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 56px var(--ds-gutter);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ds-show > li {
+  min-width: 0;
+  scroll-margin-top: 32px;
+}
+
+.ds-show > li[hidden] {
+  display: none;
+}
+
+.ds-show article {
+  position: relative;
+}
+
+.ds-show article:hover .ds-show-frame::after {
+  border-color: var(--ds-brass);
+}
+
+/* The drawing is less wide than the frame: its own ground fills the rest. */
+.ds-show-frame:has(> .ds-art[data-tone="light"]) {
+  background: var(--ds-quiet);
+}
+
+.ds-show-frame > .ds-art {
+  height: 100%;
+}
+
+.ds-show-text {
+  display: grid;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.ds-show h3 {
+  font-size: clamp(30px, 3vw, 44px);
+}
+
+.ds-root .ds-show h3 a {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 14px;
+  min-height: var(--ds-touch);
+  color: var(--ds-heading);
+  text-decoration: none;
+}
+
+/* The whole project opens its case study; the outside link sits above. */
+.ds-show h3 a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.ds-show h3 .ds-arrow {
+  width: 18px;
+  height: 18px;
+  transition: transform 260ms var(--ds-ease);
+}
+
+.ds-show article:hover h3 .ds-arrow {
+  transform: translate(4px, -4px);
+}
+
+.ds-show .ds-action-link {
+  position: relative;
+  z-index: 1;
+  color: var(--ds-text);
+}
+
+.ds-show p {
+  margin: 0;
+  max-width: 46ch;
+}
+
+.ds-show dl {
+  display: grid;
+  gap: 6px;
+  margin: 16px 0 8px;
+  font-size: 14px;
+}
+
+.ds-show dl > div {
+  display: grid;
+  grid-template-columns: 76px minmax(0, 1fr);
+  gap: 12px;
+}
+
+.ds-show dt {
+  color: var(--ds-muted);
+}
+
+.ds-show dd {
+  margin: 0;
+}
+
+@media (min-width: 480px) {
+  .ds-stack-index {
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    gap: 28px;
+  }
+
+  .ds-stack-index ul {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (min-width: 640px) {
+  .ds-projects.ds-projects--two {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 900px) {
+  .ds-show {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    row-gap: 96px;
+  }
+
+  .ds-show > li {
+    grid-column: span 12;
+  }
+
+  .ds-show > li[data-place^="wide"] {
+    grid-column: span 7;
+  }
+
+  .ds-show > li[data-place^="narrow"] {
+    grid-column: span 5;
+    margin-top: 120px;
+  }
+
+  .ds-show > li[data-place="lead"] .ds-show-text {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: var(--ds-gutter);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Projects rise to meet the page as they enter; browsers without scroll
+     timelines simply show them in place. */
+  @supports (animation-timeline: view()) {
+    .ds-show article {
+      animation: ds-rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 90%;
+    }
+
+    .ds-show-frame > :is(img, video) {
+      animation: ds-settle linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 50%;
+    }
+  }
+
+  html[data-regrouping] .ds-show > li:not([hidden]) {
+    view-transition-name: var(--name);
+  }
+
+  html[data-regrouping]::view-transition-group(*) {
+    animation-duration: 460ms;
+    animation-timing-function: cubic-bezier(0.22, 0.8, 0.26, 1);
+  }
+}
+
+@keyframes ds-rise {
+  from {
+    transform: translateY(72px);
+  }
+}
+
+@keyframes ds-settle {
+  from {
+    transform: scale(1.09);
+  }
+}

@@ -1,7 +1,8 @@
 /**
- * Selected Work. Layout and drawings: Damola's website source package; the
- * projects are the approved case studies, with role and scope only (D4).
+ * Selected Work: an animated showcase of the websites, then the other approved
+ * case studies. Role and scope only (D4); motion stays within D12.
  */
+import "@/styles/ds/showcase.css";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Button } from "@/components/ds/Button";
@@ -9,11 +10,14 @@ import { Section, Wrap } from "@/components/ds/Layout";
 import { Lead, Meta, Note } from "@/components/ds/Text";
 import { Breadcrumbs } from "@/components/content/Breadcrumbs";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { DecisionField, WorkPlate, byPlate } from "@/components/site/Artwork";
+import { WorkPlate, WorkSheet, byPlate } from "@/components/site/Artwork";
 import { Arrow, Eyebrow, ProjectCard, SplitHeading } from "@/components/site/Editorial";
-import { ProjectFinder } from "@/components/site/ProjectFinder";
+import { Showcase } from "@/components/site/Showcase";
+import { WorkStack } from "@/components/site/WorkStack";
 import { getRenderable } from "@/lib/content/loader";
 import { liveRoutes } from "@/lib/ds/live";
+import { videoSources } from "@/lib/ds/recording";
+import { SHOWCASE, SHOWCASE_FIELDS, type ShowcaseField } from "@/lib/ds/showcase";
 import { breadcrumbLd, collectionLd } from "@/lib/seo/jsonld";
 import { pageMetadata } from "@/lib/seo/metadata";
 
@@ -31,13 +35,15 @@ const METHOD = [
   { meta: "04 / Evidence", title: "Learn.", text: "Separate observations, outcomes and open questions." },
 ];
 
-const two = (n: number) => String(n).padStart(2, "0");
-
 export default function WorkIndex() {
   const items = byPlate(getRenderable("work"));
   if (!items.length) notFound();
-  const featured = items.find((e) => e.slug === "total-blinds");
-  const sectors = new Set(items.map((e) => e.data.industry));
+  const sites = SHOWCASE.flatMap(({ slug, field, trim }) => {
+    const entry = items.find((e) => e.slug === slug);
+    return entry ? [{ entry, field, trim }] : [];
+  });
+  const others = items.filter((e) => !sites.some((s) => s.entry === e));
+  const fields = (Object.keys(SHOWCASE_FIELDS) as ShowcaseField[]).filter((f) => sites.some((s) => s.field === f));
   const trail = [
     { name: "Home", path: "/" },
     { name: TITLE, path: "/work/" },
@@ -57,84 +63,77 @@ export default function WorkIndex() {
               </h1>
               <Lead className="mt-6">{DESCRIPTION}</Lead>
               <div className="ds-row mt-8">
-                <Button href="#projects">
-                  Explore the projects <Arrow to="down" />
+                <Button href={sites.length ? "#websites" : "#more"}>
+                  See the work <Arrow to="down" />
                 </Button>
               </div>
-              <dl className="ds-counts">
-                <div>
-                  <dt>{items.length === 1 ? "Project" : "Projects"}</dt>
-                  <dd>{two(items.length)}</dd>
-                </div>
-                <div>
-                  <dt>{sectors.size === 1 ? "Sector" : "Sectors"}</dt>
-                  <dd>{two(sectors.size)}</dd>
-                </div>
-                <div>
-                  <dt>Connected approach</dt>
-                  <dd>01</dd>
-                </div>
-              </dl>
             </div>
-            <figure className="ds-plate">
-              <DecisionField />
-              <figcaption className="ds-note">
-                <span>The architecture of professional practice</span>
-                <span>Conceptual illustration</span>
-              </figcaption>
-            </figure>
+            {sites.length ? (
+              <WorkStack
+                items={sites.map(({ entry }) => ({
+                  slug: entry.slug,
+                  title: entry.data.title,
+                  sheet: <WorkSheet slug={entry.slug} />,
+                }))}
+              />
+            ) : null}
           </div>
         </Wrap>
       </Section>
 
-      {featured ? (
-        <Section tone="dark" aria-labelledby="featured">
+      {sites.length ? (
+        <Section tone="dark" aria-labelledby="websites" className="ds-show-section">
           <Wrap>
-            <div className="ds-opening">
-              <div className="border border-[var(--ds-hairline)]">
-                <WorkPlate slug={featured.slug} />
-              </div>
-              <div className="grid justify-items-start gap-5">
-                <Eyebrow>Featured case study / {featured.data.title}</Eyebrow>
-                <h2 id="featured" className="ds-title">
-                  Make the choice easier.
-                </h2>
-                <p className="ds-lead">{featured.data.description}</p>
-                <p className="ds-status-line">{featured.data.role}</p>
-                <Button href={featured.href} variant="outline">
-                  <span>
-                    Read the case study<span className="sr-only">: {featured.data.title}</span>
-                  </span>
-                  <Arrow />
-                </Button>
-              </div>
-            </div>
+            <SplitHeading
+              id="websites"
+              eyebrow="Websites"
+              title="See them running."
+              lead="Recorded from the live websites. Open a project for the brief, the approach and my role."
+            />
+            <Showcase
+              fields={fields.map((id) => ({ id, label: SHOWCASE_FIELDS[id] }))}
+              items={sites.map(({ entry: { slug, href, data }, field, trim }, i) => ({
+                slug,
+                field,
+                trim,
+                href,
+                title: data.title,
+                description: data.description,
+                industry: data.industry,
+                role: data.role,
+                liveUrl: data.liveUrl,
+                recording: data.video
+                  ? { sources: videoSources(data.video, { half: i > 0 && i < sites.length - 1 }), poster: data.poster }
+                  : undefined,
+                drawing: <WorkPlate slug={slug} />,
+              }))}
+            />
           </Wrap>
         </Section>
       ) : null}
 
-      <Section aria-labelledby="projects">
-        <Wrap>
-          <SplitHeading
-            id="projects"
-            eyebrow="Project directory"
-            title="Practice across industries."
-            lead="Explore selected projects by sector or area of practice."
-          />
-          <ProjectFinder
-            projects={items.map((entry, i) => ({
-              id: entry.slug,
-              name: `${entry.data.title} ${entry.data.description} ${entry.data.role}`,
-              sector: entry.data.industry,
-              practice: entry.data.scope,
-              card: <ProjectCard entry={entry} index={i} scope />,
-            }))}
-          />
-          <Note className="mt-10">Conceptual illustrations, not project photographs.</Note>
-        </Wrap>
-      </Section>
+      {others.length ? (
+        <Section aria-labelledby="more">
+          <Wrap>
+            <SplitHeading
+              id="more"
+              eyebrow="Beyond the build"
+              title="More selected work."
+              lead="Projects where my part was mainly strategy, search and content."
+            />
+            <ul className="ds-projects ds-projects--two">
+              {others.map((entry, i) => (
+                <li key={entry.slug}>
+                  <ProjectCard entry={entry} index={i} scope />
+                </li>
+              ))}
+            </ul>
+            <Note className="mt-10">Conceptual illustrations, not project photographs.</Note>
+          </Wrap>
+        </Section>
+      ) : null}
 
-      <Section tone="dark" aria-labelledby="method">
+      <Section tone="quiet" aria-labelledby="method">
         <Wrap>
           <SplitHeading
             id="method"
@@ -157,7 +156,7 @@ export default function WorkIndex() {
         </Wrap>
       </Section>
 
-      <Section tone="quiet" aria-labelledby="collaborate">
+      <Section aria-labelledby="collaborate">
         <Wrap>
           <div className="ds-opening">
             <div>

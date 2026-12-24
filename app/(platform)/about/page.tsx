@@ -11,10 +11,11 @@ import { Section, Wrap } from "@/components/ds/Layout";
 import { Lead, Meta, Note } from "@/components/ds/Text";
 import { Breadcrumbs } from "@/components/content/Breadcrumbs";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { ConnectedField, FieldBand, GapDrawing, LayersDrawing, TerritoryIcon, byPlate } from "@/components/site/Artwork";
+import { ConnectedField, FieldBand, GapDrawing, LayersDrawing, TerritoryIcon } from "@/components/site/Artwork";
 import { Arrow, ArrowLink, Eyebrow, Portrait, SplitHeading } from "@/components/site/Editorial";
 import { getRenderable } from "@/lib/content/loader";
 import { liveRoutes } from "@/lib/ds/live";
+import { byShowcase } from "@/lib/ds/showcase";
 import { BRAND } from "@/lib/ds/taxonomy";
 import { SITE } from "@/lib/constants";
 import { breadcrumbLd } from "@/lib/seo/jsonld";
@@ -27,10 +28,10 @@ export const metadata: Metadata = pageMetadata({
 });
 
 const DISCIPLINES = [
-  { meta: "01 / Discovery", title: "Digital marketing", text: "Understanding how businesses communicate and reach relevant audiences." },
-  { meta: "02 / Intent", title: "Search intelligence", text: "Examining how customer language and search behaviour inform discovery." },
-  { meta: "03 / Meaning", title: "Brand strategy", text: "Exploring positioning, storytelling and the communication of value." },
-  { meta: "04 / Architecture", title: "Digital experiences", text: "Connecting customer requirements to website structure and commercial pathways." },
+  { meta: "Discovery", title: "Digital marketing", text: "Understanding how businesses communicate and reach relevant audiences." },
+  { meta: "Intent", title: "Search intelligence", text: "Examining how customer language and search behaviour inform discovery." },
+  { meta: "Meaning", title: "Brand strategy", text: "Exploring positioning, storytelling and the communication of value." },
+  { meta: "Architecture", title: "Digital experiences", text: "Connecting customer requirements to website structure and commercial pathways." },
 ];
 
 const TERRITORIES = [
@@ -49,7 +50,7 @@ const TRAIL = [
 
 export default function AboutPage() {
   const live = liveRoutes();
-  const work = byPlate(getRenderable("work")).slice(0, 6);
+  const work = byShowcase(getRenderable("work")).slice(0, 6);
   const sections = [
     { id: "story", label: "My story" },
     { id: "philosophy", label: "Philosophy" },
@@ -97,7 +98,7 @@ export default function AboutPage() {
           <nav className="ds-index mt-14" aria-label="On this page">
             {sections.map((s) => (
               <a key={s.id} href={`#${s.id}`}>
-                {number(s.id)} / {s.label}
+                {s.label}
               </a>
             ))}
           </nav>
@@ -193,11 +194,9 @@ export default function AboutPage() {
             lead="My work brings together disciplines that can strengthen one another when they share a meaningful understanding of the customer and business."
           />
           <ol className="ds-territories">
-            {TERRITORIES.map((t, i) => (
+            {TERRITORIES.map((t) => (
               <li key={t.name}>
-                <Meta>
-                  {String(i + 1).padStart(2, "0")} / {t.meta}
-                </Meta>
+                <Meta>{t.meta}</Meta>
                 <TerritoryIcon name={t.name} />
                 <h3>{t.name}.</h3>
                 <p>{t.text}</p>
@@ -217,7 +216,7 @@ export default function AboutPage() {
           />
           <ul className="ds-pair m-0 list-none p-0">
             <li>
-              <article className="ds-idea ds-dark ds-idea--green">
+              <article className="ds-idea ds-dark ds-idea--wine">
                 <Meta>Working theory / DDT</Meta>
                 <GapDrawing />
                 <h3>The Digital Disconnect Theory.</h3>
@@ -301,11 +300,9 @@ export default function AboutPage() {
               lead="Selected projects across industries, framed around customer understanding, communication and digital experiences."
             />
             <ul className="ds-worklist">
-              {work.map(({ slug, href, data }, i) => (
+              {work.map(({ slug, href, data }) => (
                 <li key={slug}>
-                  <Meta>
-                    {String(i + 1).padStart(2, "0")} / {data.industry}
-                  </Meta>
+                  <Meta>{data.industry}</Meta>
                   <h3>{data.title}</h3>
                   <p className="text-[15px]">{data.role}</p>
                   <ArrowLink href={href} about={data.title}>

@@ -3,22 +3,15 @@
  * layouts in Damola's website source package.
  */
 import Link from "next/link";
-import type { ReactNode } from "react";
+import { Children, type ReactNode } from "react";
+import { Arrow } from "@/components/site/Arrow";
 import { AuthorField, WorkPlate } from "@/components/site/Artwork";
 import { PORTRAIT } from "@/lib/ds/portrait";
 import { BRAND } from "@/lib/ds/taxonomy";
 import type { Entry } from "@/lib/content/loader";
 import { cn } from "@/lib/cn";
 
-/** Small arrow after a link or button label. Decorative. */
-export function Arrow({ to = "out" }: { to?: "out" | "right" | "down" }) {
-  const d = { out: "M4 12L12 4M5 4h7v7", right: "M2 8h12M9 3l5 5-5 5", down: "M8 2v12M3 9l5 5 5-5" }[to];
-  return (
-    <svg className="ds-arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
-      <path d={d} fill="none" stroke="currentColor" strokeWidth="1.5" />
-    </svg>
-  );
-}
+export { Arrow };
 
 /** Bold text link with an arrow. `about` completes the label for screen readers. */
 export function ArrowLink({ href, about, children }: { href: string; about?: string; children: ReactNode }) {
@@ -33,9 +26,14 @@ export function ArrowLink({ href, about, children }: { href: string; about?: str
   );
 }
 
-/** Label with the short brass rule before it. */
+/** Pages number their sections in code; the number is not shown (D13). */
+const unnumbered = (label: string) => label.replace(/^\d{2} \/ /, "");
+
+/** Quiet label above a heading. */
 export function Eyebrow({ children, className }: { children: ReactNode; className?: string }) {
-  return <p className={cn("ds-meta ds-eyebrow", className)}>{children}</p>;
+  const parts = Children.toArray(children);
+  const plain = parts.every((p) => typeof p === "string" || typeof p === "number");
+  return <p className={cn("ds-meta", className)}>{plain ? unnumbered(parts.join("")) : children}</p>;
 }
 
 /** Links to the sections of a long page, under its opening. */
@@ -44,7 +42,7 @@ export function SectionIndex({ items, className }: { items: [id: string, label: 
     <nav className={cn("ds-index", className)} aria-label="On this page">
       {items.map(([id, label]) => (
         <a key={id} href={`#${id}`}>
-          {label}
+          {unnumbered(label)}
         </a>
       ))}
     </nav>
@@ -114,9 +112,7 @@ export function ProjectCard({ entry, index, scope = false }: { entry: Entry<"wor
       <div className="ds-project-art">
         <WorkPlate slug={entry.slug} />
       </div>
-      <p className="ds-meta">
-        {String(index + 1).padStart(2, "0")} / {data.industry}
-      </p>
+      <p className="ds-meta">{data.industry}</p>
       <h3>{data.title}</h3>
       {!entry.isPublic ? <p className="ds-note">Not published</p> : null}
       <p>{scope ? data.role : data.description}</p>

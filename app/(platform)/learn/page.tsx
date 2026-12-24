@@ -140,9 +140,8 @@ export default function LearnPage() {
             lead="Explore the relationships between six responsibilities that often operate separately."
           />
           <ol className="ds-territories">
-            {SUBJECTS.map(([name, text], i) => (
+            {SUBJECTS.map(([name, text]) => (
               <li key={name}>
-                <Meta>0{i + 1}</Meta>
                 <TerritoryIcon name={name} />
                 <h3>{name}</h3>
                 <p>{text}</p>

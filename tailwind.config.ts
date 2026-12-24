@@ -41,13 +41,13 @@ const config: Config = {
         "veil-strong": "var(--color-veil-strong)",
         success: "var(--color-success)",
         danger: "var(--color-danger)",
-        /* DamolaSavvy platform tokens (Board 10.20.17): bg-ds-forest, text-ds-ink… */
+        /* DamolaSavvy platform tokens (Board 10.20.17): bg-ds-kola, text-ds-ink… */
         ds: {
-          forest: "var(--ds-forest)",
+          kola: "var(--ds-kola)",
           paper: "var(--ds-paper)",
-          green: "var(--ds-green)",
+          wine: "var(--ds-wine)",
           ink: "var(--ds-ink)",
-          sage: "var(--ds-sage)",
+          rose: "var(--ds-rose)",
           quiet: "var(--ds-quiet)",
           brass: "var(--ds-brass)",
           earth: "var(--ds-earth)",

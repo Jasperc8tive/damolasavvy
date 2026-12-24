@@ -5,5 +5,5 @@ import { renderOgImage } from "@/lib/seo/og";
 export const dynamic = "force-static";
 
 export function GET() {
-  return renderOgImage({ eyebrow: BRAND.creativeDirection, title: BRAND.philosophy });
+  return renderOgImage({ eyebrow: BRAND.creativeDirection, title: "Websites for brands with a reputation to keep." });
 }

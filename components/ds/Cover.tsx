@@ -33,7 +33,7 @@ function FieldLines({ broken = false }: { broken?: boolean }) {
         const d = broken
           ? `M0 ${y} Q80 ${y} 140 80 M180 80 Q240 ${mirror} 320 ${mirror}`
           : `M0 ${y} C85 ${y} 110 80 160 80 S240 ${mirror} 320 ${mirror}`;
-        return <path key={y} d={d} style={line("sage", { strokeWidth: 0.8 })} />;
+        return <path key={y} d={d} style={line("rose", { strokeWidth: 0.8 })} />;
       })}
     </>
   );
@@ -62,10 +62,10 @@ function Motif({ motif }: { motif: CoverMotif }) {
       return (
         <>
           {Array.from({ length: 17 }, (_, i) => (
-            <path key={`v${i}`} d={`M${i * 20} 0V160`} style={line("sage", { opacity: 0.5 })} />
+            <path key={`v${i}`} d={`M${i * 20} 0V160`} style={line("rose", { opacity: 0.5 })} />
           ))}
           {Array.from({ length: 9 }, (_, i) => (
-            <path key={`h${i}`} d={`M0 ${i * 20}H320`} style={line("sage", { opacity: 0.5 })} />
+            <path key={`h${i}`} d={`M0 ${i * 20}H320`} style={line("rose", { opacity: 0.5 })} />
           ))}
           <rect x={30} y={20} width={110} height={110} style={line("quiet")} />
           <rect x={165} y={20} width={125} height={48} style={line("quiet")} />
@@ -84,9 +84,9 @@ function Motif({ motif }: { motif: CoverMotif }) {
               width={272 - i * 28}
               height={18}
               style={{
-                fill: "var(--ds-sage)",
+                fill: "var(--ds-rose)",
                 fillOpacity: 0.35 + i * 0.12,
-                stroke: "var(--ds-green)",
+                stroke: "var(--ds-wine)",
                 strokeWidth: 0.6,
               }}
             />
@@ -96,14 +96,14 @@ function Motif({ motif }: { motif: CoverMotif }) {
     case "loop":
       return (
         <>
-          <circle cx={160} cy={80} r={60} style={line("sage", { strokeDasharray: "3 4" })} />
+          <circle cx={160} cy={80} r={60} style={line("rose", { strokeDasharray: "3 4" })} />
           {[
             [160, 20],
             [212, 110],
             [108, 110],
           ].map(([cx, cy]) => (
             <g key={`${cx}-${cy}`}>
-              <circle cx={cx} cy={cy} r={20} style={line("green")} />
+              <circle cx={cx} cy={cy} r={20} style={line("wine")} />
               <circle cx={cx} cy={cy} r={4} style={dot("brass")} />
             </g>
           ))}

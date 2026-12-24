@@ -77,7 +77,7 @@ test("the page makes no promises and is linked from the menu, Contact and the ol
   await expect(main).toContainText("No price or availability is implied by this page.");
   await expect(main).not.toContainText(/prototype|preview|no live submission/i);
   const header = page.locator("header.ds-header");
-  await header.getByRole("button", { name: "Apply" }).click();
+  await header.getByRole("button", { name: "Menu" }).click();
   await expect(header.getByRole("link", { name: "Advisory" })).toHaveAttribute("href", "/advisory/");
   await page.goto("/contact/");
   await page.getByRole("link", { name: "Discuss your business" }).click();

@@ -1,7 +1,8 @@
 import type { Metadata, Viewport } from "next";
-import { IBM_Plex_Mono, Manrope, Newsreader } from "next/font/google";
+import { Bodoni_Moda, Manrope } from "next/font/google";
 import "@/styles/ds/platform.css";
 import { SiteHeader } from "@/components/ds/SiteHeader";
+import { Passage } from "@/components/site/Passage";
 import { SiteFooter } from "@/components/ds/SiteFooter";
 import { BRAND } from "@/lib/ds/taxonomy";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -11,29 +12,22 @@ import { SITE_URL, isIndexable } from "@/lib/seo/site";
 import { liveNav } from "@/lib/ds/live";
 
 /* Self-hosted at build time by next/font (decision: no third-party font CDN).
-   Newsreader and Plex Mono are only ever set at 400; one weight each keeps the
-   preloaded files small. Adding a weight here makes every page heavier. */
-const newsreader = Newsreader({
+   The optical-size axis thickens Bodoni's hairlines at small sizes, so a card
+   title stays as readable as the opening line. */
+const bodoni = Bodoni_Moda({
   subsets: ["latin"],
-  weight: "400",
   style: ["normal", "italic"],
+  axes: ["opsz"],
   display: "swap",
-  variable: "--font-newsreader",
+  variable: "--font-bodoni",
 });
 const manrope = Manrope({
   subsets: ["latin"],
   display: "swap",
   variable: "--font-manrope",
 });
-const plexMono = IBM_Plex_Mono({
-  subsets: ["latin"],
-  weight: "400",
-  display: "swap",
-  variable: "--font-plex-mono",
-});
-
 export const viewport: Viewport = {
-  themeColor: "#F1EEE5",
+  themeColor: "#14040A",
   width: "device-width",
   initialScale: 1,
 };
@@ -64,7 +58,7 @@ export default function RootLayout({
     <html lang="en-GB">
       <body>
         <div
-          className={`ds-root ${newsreader.variable} ${manrope.variable} ${plexMono.variable}`}
+          className={`ds-root ${bodoni.variable} ${manrope.variable}`}
         >
           <JsonLd data={[websiteLd(), organizationLd(), personLd()]} />
           <a href="#main" className="ds-skip">
@@ -79,6 +73,7 @@ export default function RootLayout({
             utility={nav.utility}
             legal={nav.legal}
           />
+          <Passage />
         </div>
       </body>
     </html>

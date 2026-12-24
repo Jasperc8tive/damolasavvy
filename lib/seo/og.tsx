@@ -1,10 +1,10 @@
 /**
- * Open Graph image template in the DamolaSavvy style: forest ground, paper
- * type, Newsreader headline, Plex Mono metadata, the Connected Field motif
- * and the brass dot. Fonts are read from the installed @fontsource packages
- * (OFL), so nothing is fetched at build time.
+ * Open Graph image template: kola wine ground, shell type, a Bodoni Moda
+ * headline and Manrope for the small lines, with the Connected Field motif.
+ * The two fonts in lib/seo/fonts/ are single weights cut from the same OFL
+ * files next/font serves, because ImageResponse cannot read woff2.
  *
- * ImageResponse cannot read CSS variables; colours mirror Board 17 tokens.
+ * ImageResponse cannot read CSS variables; colours mirror styles/ds/tokens.css.
  */
 import fs from "node:fs/promises";
 import path from "node:path";
@@ -13,22 +13,22 @@ import { BRAND } from "@/lib/ds/taxonomy";
 
 export const OG_SIZE = { width: 1200, height: 630 };
 
-const FOREST = "#172D24";
-const PAPER = "#F1EEE5";
-const QUIET = "#CDD7C9";
-const SAGE = "#648C76";
-const BRASS = "#B79563";
+const KOLA = "#3B0E1E";
+const PAPER = "#F4F0EE";
+const QUIET = "#E6DAD6";
+const ROSE = "#9B6C76";
+const BRASS = "#B48A5A";
 
-const fontFile = (pkg: string, file: string) => path.join(process.cwd(), "node_modules", "@fontsource", pkg, "files", file);
+const fontFile = (file: string) => path.join(process.cwd(), "lib", "seo", "fonts", file);
 
 async function fonts() {
-  const [serif, mono] = await Promise.all([
-    fs.readFile(fontFile("newsreader", "newsreader-latin-400-normal.woff")),
-    fs.readFile(fontFile("ibm-plex-mono", "ibm-plex-mono-latin-400-normal.woff")),
+  const [display, body] = await Promise.all([
+    fs.readFile(fontFile("bodoni-moda-400.woff")),
+    fs.readFile(fontFile("manrope-500.woff")),
   ]);
   return [
-    { name: "Newsreader", data: serif, weight: 400 as const, style: "normal" as const },
-    { name: "Plex Mono", data: mono, weight: 400 as const, style: "normal" as const },
+    { name: "Bodoni Moda", data: display, weight: 400 as const, style: "normal" as const },
+    { name: "Manrope", data: body, weight: 400 as const, style: "normal" as const },
   ];
 }
 
@@ -40,7 +40,7 @@ function FieldMotif() {
         <path
           key={y}
           d={`M0 ${y} C85 ${y} 110 80 160 80 S240 ${160 - y} 320 ${160 - y}`}
-          stroke={SAGE}
+          stroke={ROSE}
           strokeWidth="0.8"
           fill="none"
         />
@@ -62,26 +62,26 @@ export async function renderOgImage({ eyebrow, title }: { eyebrow: string; title
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          background: FOREST,
+          background: KOLA,
           color: PAPER,
           padding: "64px 72px",
-          fontFamily: "Newsreader",
+          fontFamily: "Bodoni Moda",
         }}
       >
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-          <div style={{ display: "flex", fontSize: 40, letterSpacing: -2 }}>
+          <div style={{ display: "flex", fontSize: 40, letterSpacing: -0.6 }}>
             DamolaSavvy<span style={{ color: BRASS }}>.</span>
           </div>
-          <div style={{ display: "flex", fontFamily: "Plex Mono", fontSize: 20, letterSpacing: 2, color: QUIET }}>
-            {eyebrow.toUpperCase()}
+          <div style={{ display: "flex", fontFamily: "Manrope", fontSize: 24, color: QUIET }}>
+            {eyebrow}
           </div>
         </div>
         <div style={{ display: "flex", alignItems: "flex-end", justifyContent: "space-between", gap: 40 }}>
-          <div style={{ display: "flex", fontSize: size, lineHeight: 1.08, letterSpacing: -2, maxWidth: 700 }}>{title}</div>
+          <div style={{ display: "flex", fontSize: size, lineHeight: 1.1, letterSpacing: -1.4, maxWidth: 700 }}>{title}</div>
           <FieldMotif />
         </div>
-        <div style={{ display: "flex", fontFamily: "Plex Mono", fontSize: 18, letterSpacing: 2, color: QUIET }}>
-          {`${BRAND.author.toUpperCase()} · ${BRAND.territory.toUpperCase()}`}
+        <div style={{ display: "flex", fontFamily: "Manrope", fontSize: 22, color: QUIET }}>
+          {`${BRAND.author}, ${BRAND.designation}`}
         </div>
       </div>
     ),

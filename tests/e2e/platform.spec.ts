@@ -13,7 +13,7 @@ test.describe("routes", () => {
     const res = await page.goto("/");
     expect(res?.status()).toBe(200);
     await expect(page.locator(".ds-root")).toHaveCount(1);
-    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Growth begins with understanding people.");
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Websites for brands with a reputation to keep.");
   });
 
   test("design-system catalogue renders and is not indexable", async ({ page }) => {

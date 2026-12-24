@@ -15,21 +15,27 @@ export const metadata: Metadata = pageMetadata({ title: "Search", description: L
 
 export default function SearchPage() {
   return (
-    <Section aria-labelledby="search-title" className="!pt-8">
-      <Wrap>
-        <Breadcrumbs
-          trail={[
-            { name: "Home", path: "/" },
-            { name: "Search", path: "/search/" },
-          ]}
-        />
-        <Eyebrow>Think / Discovery</Eyebrow>
-        <h1 id="search-title" className="ds-hero-title mt-6">
-          Explore <em>the thinking.</em>
-        </h1>
-        <Lead className="mb-10 mt-6">{LEAD}</Lead>
-        <SiteSearch pages={buildPageIndex()} />
-      </Wrap>
-    </Section>
+    <>
+      <Section aria-labelledby="search-title" className="!pb-16 !pt-8">
+        <Wrap>
+          <Breadcrumbs
+            trail={[
+              { name: "Home", path: "/" },
+              { name: "Search", path: "/search/" },
+            ]}
+          />
+          <Eyebrow>Think / Discovery</Eyebrow>
+          <h1 id="search-title" className="ds-hero-title mt-6">
+            Explore <em>the thinking.</em>
+          </h1>
+          <Lead className="mt-6">{LEAD}</Lead>
+        </Wrap>
+      </Section>
+      <Section aria-label="Everything on the website" className="!pt-16">
+        <Wrap>
+          <SiteSearch pages={buildPageIndex()} />
+        </Wrap>
+      </Section>
+    </>
   );
 }

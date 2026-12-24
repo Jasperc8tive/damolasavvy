@@ -20,7 +20,7 @@ test.describe("framework pages", () => {
       await expectValidJsonLd(page);
     }
     const header = page.locator("header.ds-header");
-    await header.getByRole("button", { name: "Learn" }).click();
+    await header.getByRole("button", { name: "Menu" }).click();
     for (const name of ["Frameworks", "Digital Disconnect Theory", "Connected Growth Framework"]) {
       await expect(header.getByRole("link", { name, exact: true })).toBeVisible();
     }

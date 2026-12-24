@@ -49,7 +49,7 @@ test.describe("self-assessment", () => {
     await expect(page.locator("main")).toContainText("produces no numerical alignment or disconnect score");
     await expect(page.locator("main")).not.toContainText(/prototype/i);
     const header = page.locator("header.ds-header");
-    await header.getByRole("button", { name: "Apply" }).click();
+    await header.getByRole("button", { name: "Menu" }).click();
     await expect(header.getByRole("link", { name: "Self-assessment" })).toHaveAttribute("href", TOOL);
     await page.goto("/research/digital-disconnect/");
     await expect(page.getByRole("link", { name: "Open the educational self-assessment" })).toBeVisible();

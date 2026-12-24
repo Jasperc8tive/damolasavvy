@@ -52,6 +52,7 @@ export const PRIMARY_NAV: NavGroup[] = [
 ];
 
 export const UTILITY_NAV: NavLink[] = [
+  { label: "Work", href: "/work/" },
   { label: "About", href: "/about/" },
   { label: "Search", href: "/search/" },
   { label: "Newsletter", href: "/newsletter/" },

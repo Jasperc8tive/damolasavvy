@@ -11,13 +11,14 @@ import { Wordmark } from "./Logo";
  */
 export function SiteFooter({ primary, utility, legal }: { primary: LiveGroup[]; utility: NavLink[]; legal: NavLink[] }) {
   const year = new Date().getFullYear();
+  const listed = new Set(primary.flatMap((g) => g.links.map((l) => l.href)));
   const groups = [
     ...primary.map((g) => ({
       id: g.id,
       title: g.label,
       links: g.href ? [{ label: "Overview", href: g.href }, ...g.links] : g.links,
     })),
-    { id: "more", title: "DamolaSavvy", links: [...utility, ...legal] },
+    { id: "more", title: "DamolaSavvy", links: [...utility.filter((l) => !listed.has(l.href)), ...legal] },
   ];
 
   return (
@@ -31,7 +32,7 @@ export function SiteFooter({ primary, utility, legal }: { primary: LiveGroup[]; 
           </div>
           {groups.map((group) => (
             <nav key={group.id} className="ds-footer-group" aria-labelledby={`footer-${group.id}`}>
-              <h2 id={`footer-${group.id}`} className="ds-meta ds-footer-heading !font-ds-mono !text-[12px] !tracking-[.06em]">
+              <h2 id={`footer-${group.id}`} className="ds-meta ds-footer-heading !font-ds-body !text-[13px] !tracking-normal">
                 {group.title}
               </h2>
               <ul>

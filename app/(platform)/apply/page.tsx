@@ -6,12 +6,13 @@ import type { Metadata } from "next";
 import { Button } from "@/components/ds/Button";
 import { Section, Wrap } from "@/components/ds/Layout";
 import { Meta } from "@/components/ds/Text";
-import { WorkPlate, byPlate } from "@/components/site/Artwork";
+import { WorkPlate } from "@/components/site/Artwork";
 import { numberer } from "@/components/site/Blocks";
 import { Arrow, ArrowLink, SplitHeading } from "@/components/site/Editorial";
 import { ContinueExploring, HubCard, HubOpening } from "@/components/site/Hub";
 import { getRenderable, getRenderableBySlug } from "@/lib/content/loader";
 import { liveRoutes } from "@/lib/ds/live";
+import { byShowcase, trimmed } from "@/lib/ds/showcase";
 import { pageMetadata } from "@/lib/seo/metadata";
 
 const LEAD =
@@ -23,7 +24,7 @@ export default function ApplyPage() {
   const live = liveRoutes();
   const [tool] = getRenderable("tools");
   const method = getRenderableBySlug("frameworks", "connected-growth");
-  const work = byPlate(getRenderable("work")).slice(0, 3);
+  const work = byShowcase(getRenderable("work")).slice(0, 3);
   const next = numberer();
 
   return (
@@ -101,7 +102,14 @@ export default function ApplyPage() {
             <ul className="ds-rows">
               {work.map((e) => (
                 <li key={e.slug}>
-                  <WorkPlate slug={e.slug} />
+                  {e.data.poster ? (
+                    <span className="ds-frame" data-trim={trimmed(e.slug)}>
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img src={e.data.poster} width={1600} height={742} alt="" loading="lazy" />
+                    </span>
+                  ) : (
+                    <WorkPlate slug={e.slug} />
+                  )}
                   <div>
                     <Meta>{e.data.industry}</Meta>
                     <h3>{e.data.title}</h3>

@@ -549,7 +549,7 @@ function ResultsView({
         {results.boundaries}
       </Alert>
 
-      <ResultSection number={1} eyebrow="Descriptive profile" title={results.profile.title} lead={results.profile.text}>
+      <ResultSection eyebrow="Descriptive profile" title={results.profile.title} lead={results.profile.text}>
         <ol className="m-0 list-none p-0">
           {rows.map((r) => (
             <li key={r.index} className="ds-profile-row">
@@ -571,7 +571,7 @@ function ResultsView({
         </ol>
       </ResultSection>
 
-      <ResultSection number={2} eyebrow="Practical reflection" title={results.priorities.title} lead={results.priorities.text}>
+      <ResultSection eyebrow="Practical reflection" title={results.priorities.title} lead={results.priorities.text}>
         {first.length ? (
           <ol className="ds-pair m-0 list-none p-0">
             {first.map((r) => (
@@ -595,7 +595,7 @@ function ResultsView({
         )}
       </ResultSection>
 
-      <ResultSection number={3} eyebrow="Evidence to gather" title={results.uncertainty.title}>
+      <ResultSection eyebrow="Evidence to gather" title={results.uncertainty.title}>
         {unsure.length ? (
           <ol className="m-0 list-none p-0">
             {unsure.map((r) => (
@@ -614,7 +614,7 @@ function ResultsView({
         <Note className="mt-4">{results.uncertainty.note}</Note>
       </ResultSection>
 
-      <ResultSection number={4} eyebrow="Continue learning" title={results.next.title}>
+      <ResultSection eyebrow="Continue learning" title={results.next.title}>
         <ul className="ds-pair m-0 list-none p-0">
           {(
             [
@@ -673,13 +673,11 @@ function Resource({ row, data, href }: { row: ProfileRow; data: Assessment; href
 }
 
 function ResultSection({
-  number,
   eyebrow,
   title,
   lead,
   children,
 }: {
-  number: number;
   eyebrow: string;
   title: string;
   lead?: string;
@@ -689,9 +687,7 @@ function ResultSection({
   return (
     <section aria-labelledby={id} className="mt-20">
       <div className="mb-8 grid max-w-[46rem] gap-3">
-        <Meta>
-          {two(number)} / {eyebrow}
-        </Meta>
+        <Meta>{eyebrow}</Meta>
         <h2 id={id}>{title}</h2>
         {lead ? <p className="!mt-0">{lead}</p> : null}
       </div>
