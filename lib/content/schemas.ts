@@ -265,7 +265,7 @@ const theorySchema = z
         lead: text,
         scenarios: z.array(
           z
-            .object({ sector: text, title: text, interface: z.enum(DDT_INTERFACES), disconnect: text, investigation: text })
+            .object({ sector: text, project: text, title: text, interface: z.enum(DDT_INTERFACES), connection: text, unknown: text })
             .strict(),
         ),
       })

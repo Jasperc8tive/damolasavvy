@@ -11,9 +11,10 @@ import { Lead, Meta } from "@/components/ds/Text";
 import { Breadcrumbs } from "@/components/content/Breadcrumbs";
 import { PublicationList } from "@/components/content/PublicationView";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { SectionHeading, Tile, TileGrid } from "@/components/site/Blocks";
+import { PathRows, SectionHeading, Tile, TileGrid } from "@/components/site/Blocks";
 import { byNewest, getRenderable } from "@/lib/content/loader";
 import { liveRoutes } from "@/lib/ds/live";
+import { READING_PATH } from "@/lib/ds/reading";
 import { BRAND, EVIDENCE_CLASSIFICATIONS } from "@/lib/ds/taxonomy";
 import { breadcrumbLd } from "@/lib/seo/jsonld";
 import { pageMetadata } from "@/lib/seo/metadata";
@@ -30,12 +31,20 @@ const TRAIL = [
   { name: "Start here", path: "/start-here/" },
 ];
 
+/** "Thirteen essays", as the introduction says it. */
+const COUNT = ["", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten", "Eleven", "Twelve", "Thirteen", "Fourteen", "Fifteen", "Sixteen", "Seventeen", "Eighteen", "Nineteen", "Twenty"];
+
 /** The foundational essay, once it can be read. */
 const FOUNDATION_SLUG = "growth-begins-with-understanding-people";
 
 export default function StartHerePage() {
   const live = liveRoutes();
   const essays = getRenderable("perspectives").sort(byNewest);
+  const path = READING_PATH.map((part) => ({
+    ...part,
+    essays: part.essays.flatMap((slug) => essays.find((e) => e.slug === slug) ?? []),
+  }));
+  const complete = path.every((part) => part.essays.length > 0);
   const foundation = essays.find((e) => e.slug === FOUNDATION_SLUG);
 
   return (
@@ -96,7 +105,47 @@ export default function StartHerePage() {
         </Wrap>
       </Section>
 
-      {essays.length ? (
+      {complete ? (
+        <Section aria-labelledby="essays">
+          <Wrap>
+            <SectionHeading
+              id="essays"
+              eyebrow="The Savvy Perspective"
+              title="Read the essays in this order."
+              lead={`${COUNT[essays.length] ?? essays.length} essays, in four parts. Each part begins with a question. Start with the one your business is asking now.`}
+            />
+            <PathRows
+              rows={path.map((part, i) => ({
+                key: part.title,
+                head: (
+                  <>
+                    <Meta>Part {i + 1}</Meta>
+                    <h3>{part.title}</h3>
+                    <p>{part.text}</p>
+                  </>
+                ),
+                body: (
+                  <ol className="m-0 grid list-none gap-6 p-0">
+                    {part.essays.map((e) => (
+                      <li key={e.slug} className="grid gap-1">
+                        <Link href={e.href} className="ds-action-link justify-self-start">
+                          {e.data.title}
+                        </Link>
+                        <p>{e.data.description}</p>
+                      </li>
+                    ))}
+                  </ol>
+                ),
+              }))}
+            />
+            {live.has("/insights/") ? (
+              <p className="mt-6">
+                Short of time? The <Link href="/insights/">insights</Link> make one argument each, in about two minutes.
+              </p>
+            ) : null}
+          </Wrap>
+        </Section>
+      ) : essays.length ? (
         <Section aria-labelledby="essays">
           <Wrap>
             <SectionHeading id="essays" eyebrow="The Savvy Perspective" title="Read the essays." />

@@ -88,6 +88,26 @@ export function Tile({
   );
 }
 
+/**
+ * Ruled rows for the hub pages: a statement on the left, where to go with it on
+ * the right (below it on phones). Callers pass only links that exist (D9).
+ */
+export function PathRows({ rows }: { rows: { key: string; head: ReactNode; body: ReactNode }[] }) {
+  return (
+    <ul className="m-0 list-none p-0">
+      {rows.map((r) => (
+        <li
+          key={r.key}
+          className="grid gap-x-12 gap-y-4 border-t border-[var(--ds-hairline)] py-7 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]"
+        >
+          <div className="grid content-start gap-3">{r.head}</div>
+          <div className="grid content-start gap-3">{r.body}</div>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 /** Ordered grid of tiles, stacking on small screens. */
 export function TileGrid({ children, count = 3 }: { children: ReactNode; count?: 2 | 3 }) {
   return <ul className={cn("m-0 list-none p-0", count === 3 ? "ds-thirds" : "ds-pair")}>{children}</ul>;

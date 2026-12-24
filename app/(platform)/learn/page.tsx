@@ -1,8 +1,10 @@
 /**
  * Learn. Layout and copy: Damola's website source package (Board 10.20.05).
- * The six subjects are not links until their series have something to read.
+ * Each subject gives the standout idea of one essay, and the worksheet that
+ * uses it (lib/ds/reading.ts).
  */
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Button } from "@/components/ds/Button";
 import { Section, Wrap } from "@/components/ds/Layout";
 import { Meta } from "@/components/ds/Text";
@@ -10,7 +12,9 @@ import { TerritoryIcon } from "@/components/site/Artwork";
 import { numberer } from "@/components/site/Blocks";
 import { Arrow, ArrowLink, SplitHeading } from "@/components/site/Editorial";
 import { ContinueExploring, HubCard, HubOpening } from "@/components/site/Hub";
-import { getRenderableBySlug } from "@/lib/content/loader";
+import { getRenderableBySlug, publicationBySlug } from "@/lib/content/loader";
+import { liveRoutes } from "@/lib/ds/live";
+import { SUBJECTS, toolHref } from "@/lib/ds/reading";
 import { pageMetadata } from "@/lib/seo/metadata";
 
 const LEAD =
@@ -18,18 +22,10 @@ const LEAD =
 
 export const metadata: Metadata = pageMetadata({ title: "Learn", description: LEAD, path: "/learn/" });
 
-const SUBJECTS = [
-  ["People", "Customer motivations and behaviour."],
-  ["Value", "Meaningful product and service outcomes."],
-  ["Story", "Brand meaning and credible promises."],
-  ["Content", "Communication with a defined purpose."],
-  ["Search", "Customer language and discovery."],
-  ["Experience", "Digital architecture and decision support."],
-];
-
 export default function LearnPage() {
   const theory = getRenderableBySlug("frameworks", "digital-disconnect");
   const method = getRenderableBySlug("frameworks", "connected-growth");
+  const live = liveRoutes();
   const next = numberer();
   const path = [
     {
@@ -137,16 +133,30 @@ export default function LearnPage() {
             id="subjects"
             eyebrow={`${next()} / Knowledge territories`}
             title="Six subjects. One connected philosophy."
-            lead="Explore the relationships between six responsibilities that often operate separately."
+            lead="One idea from each subject, the essay behind it and a worksheet to try it with."
           />
           <ol className="ds-territories">
-            {SUBJECTS.map(([name, text]) => (
-              <li key={name}>
-                <TerritoryIcon name={name} />
-                <h3>{name}</h3>
-                <p>{text}</p>
-              </li>
-            ))}
+            {SUBJECTS.map(({ name, idea, essay, tool }) => {
+              const read = publicationBySlug(essay);
+              const use = toolHref(tool, live);
+              return (
+                <li key={name}>
+                  <TerritoryIcon name={name} />
+                  <h3>{name}</h3>
+                  <p>{idea}</p>
+                  {read ? (
+                    <p>
+                      Read: <Link href={read.href}>{read.data.title}</Link>
+                    </p>
+                  ) : null}
+                  {use ? (
+                    <p>
+                      Use: <Link href={use}>{tool}</Link>
+                    </p>
+                  ) : null}
+                </li>
+              );
+            })}
           </ol>
           {method ? (
             <p className="mt-6">

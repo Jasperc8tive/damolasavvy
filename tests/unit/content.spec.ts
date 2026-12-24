@@ -1,3 +1,4 @@
+import { NOTICING, OPEN_QUESTIONS, READING_PATH, SELF_ASSESSMENT, SUBJECTS } from "@/lib/ds/reading";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
@@ -102,6 +103,28 @@ test.describe("schemas", () => {
   });
 });
 
+test.describe("reading path", () => {
+  test("Start Here places every published essay once", () => {
+    const placed = READING_PATH.flatMap((p) => [...p.essays] as string[]);
+    expect([...placed].sort()).toEqual(getPublic("perspectives").map((e) => e.slug).sort());
+  });
+
+  test("each idea on Learn is the standout quote of its essay", () => {
+    for (const s of SUBJECTS) {
+      const essay = getPublic("perspectives").find((e) => e.slug === s.essay)!;
+      expect(essay.body, s.name).toContain(`> **${s.idea}**`);
+    }
+  });
+
+  test("hub pages name only published pieces and real worksheets", () => {
+    const live = new Set([...getPublic("perspectives"), ...getPublic("insights")].map((e) => e.slug));
+    for (const slug of [...OPEN_QUESTIONS.map((x) => x.piece), ...NOTICING.map((x) => x.essay)]) expect(live).toContain(slug);
+    const [method] = getPublic("frameworks").filter((e) => e.data.kind === "methodology");
+    const tools = method.data.kind === "methodology" ? method.data.tools.items.map((t) => t.name) : [];
+    for (const { tool } of [...SUBJECTS, ...NOTICING]) if (tool !== SELF_ASSESSMENT) expect(tools).toContain(tool);
+  });
+});
+
 test.describe("publication gate", () => {
   test("only published, dated items are public", () => {
     const all = loadAll("perspectives", FIXTURES).map((e) => e.slug).sort();
@@ -158,7 +181,7 @@ test.describe("publication gate", () => {
       expect(() => loadAll(type)).not.toThrow();
     }
     expect(loadAll("perspectives").map((e) => e.slug)).toContain("draft-gate-check");
-    expect(getPublic("perspectives").map((e) => e.data.id).sort()).toEqual(["DS-BW-001", "DS-CD-001", "DS-CI-001", "DS-DD-001", "DS-HP-001", "DS-MB-001", "DS-PS-001", "DS-SP-001", "DS-SP-002", "DS-SP-004", "DS-SP-005", "DS-VI-001"]);
+    expect(getPublic("perspectives").map((e) => e.data.id).sort()).toEqual(["DS-AL-001", "DS-BW-001", "DS-CD-001", "DS-CI-001", "DS-DD-001", "DS-HP-001", "DS-MB-001", "DS-PS-001", "DS-SP-001", "DS-SP-002", "DS-SP-004", "DS-SP-005", "DS-VI-001"]);
     expect(getPublic("insights").map((e) => e.data.id).sort()).toEqual(["DS-HP-002", "DS-HP-003", "DS-MB-002"]);
     expect(getPublic("resources")).toHaveLength(2);
     expect(loadAll("frameworks").map((e) => e.href).sort()).toEqual(["/frameworks/connected-growth/", "/research/digital-disconnect/"]);

@@ -4,15 +4,17 @@
  * the opening mentions perspectives only once an essay is public.
  */
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Button } from "@/components/ds/Button";
 import { Cover } from "@/components/ds/Cover";
 import { Section, Wrap } from "@/components/ds/Layout";
 import { Meta } from "@/components/ds/Text";
-import { numberer } from "@/components/site/Blocks";
+import { PathRows, numberer } from "@/components/site/Blocks";
 import { Arrow, ArrowLink, SplitHeading } from "@/components/site/Editorial";
 import { ContinueExploring, HubCard, HubOpening } from "@/components/site/Hub";
-import { byNewest, getRenderable, getRenderableBySlug } from "@/lib/content/loader";
+import { byNewest, getRenderable, getRenderableBySlug, publicationBySlug } from "@/lib/content/loader";
 import { liveRoutes } from "@/lib/ds/live";
+import { OPEN_QUESTIONS } from "@/lib/ds/reading";
 import { RESEARCH_STATUSES } from "@/lib/ds/taxonomy";
 import { pageMetadata } from "@/lib/seo/metadata";
 
@@ -29,6 +31,10 @@ export default function ThinkPage() {
   const theory = getRenderableBySlug("frameworks", "digital-disconnect");
   const study = getRenderableBySlug("programme", "nigerian-digital-disconnect-study");
   const research = live.has("/research/");
+  const questions = OPEN_QUESTIONS.flatMap(({ question, piece }) => {
+    const entry = publicationBySlug(piece);
+    return entry ? [{ question, entry }] : [];
+  });
   const next = numberer();
 
   return (
@@ -105,6 +111,34 @@ export default function ThinkPage() {
             >
               Investigating possible gaps between customer understanding and digital execution.
             </HubCard>
+          </Wrap>
+        </Section>
+      ) : null}
+
+      {questions.length ? (
+        <Section aria-labelledby="questions" className="ds-ruled">
+          <Wrap>
+            <SplitHeading
+              id="questions"
+              eyebrow={`${next()} / Open questions`}
+              title="Questions I have not answered yet."
+              lead="Good thinking should show where it runs out. These are the questions I am still working on, and the piece where each one begins."
+            />
+            <PathRows
+              rows={questions.map(({ question, entry }) => ({
+                key: entry.slug,
+                head: <h3 className="!text-[24px]">{question}</h3>,
+                body: (
+                  <p>
+                    Begins in: <Link href={entry.href}>{entry.data.title}</Link>
+                  </p>
+                ),
+              }))}
+            />
+            <p className="mb-4 mt-6">
+              If you have evidence on any of these, from research or from your own business, I would like to hear about it.
+            </p>
+            <ArrowLink href="/contact/">Contact</ArrowLink>
           </Wrap>
         </Section>
       ) : null}

@@ -3,15 +3,17 @@
  * Selected work shows approved case studies only.
  */
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Button } from "@/components/ds/Button";
 import { Section, Wrap } from "@/components/ds/Layout";
-import { Meta } from "@/components/ds/Text";
+import { Meta, Note } from "@/components/ds/Text";
 import { WorkPlate } from "@/components/site/Artwork";
-import { numberer } from "@/components/site/Blocks";
+import { PathRows, numberer } from "@/components/site/Blocks";
 import { Arrow, ArrowLink, SplitHeading } from "@/components/site/Editorial";
 import { ContinueExploring, HubCard, HubOpening } from "@/components/site/Hub";
-import { getRenderable, getRenderableBySlug } from "@/lib/content/loader";
+import { getRenderable, getRenderableBySlug, publicationBySlug } from "@/lib/content/loader";
 import { liveRoutes } from "@/lib/ds/live";
+import { NOTICING, toolHref } from "@/lib/ds/reading";
 import { byShowcase, trimmed } from "@/lib/ds/showcase";
 import { pageMetadata } from "@/lib/seo/metadata";
 
@@ -26,6 +28,11 @@ export default function ApplyPage() {
   const method = getRenderableBySlug("frameworks", "connected-growth");
   const work = byShowcase(getRenderable("work")).slice(0, 3);
   const guide = (slug: string) => getRenderableBySlug("resources", slug)?.href;
+  const noticing = NOTICING.flatMap(({ saying, tool: name, essay }) => {
+    const href = toolHref(name, live);
+    const read = publicationBySlug(essay);
+    return href && read ? [{ saying, name, href, read }] : [];
+  });
   const next = numberer();
 
   return (
@@ -42,6 +49,38 @@ export default function ApplyPage() {
           </Button>
         ) : null}
       </HubOpening>
+
+      {noticing.length ? (
+        <Section aria-labelledby="noticing" className="ds-ruled">
+          <Wrap>
+            <SplitHeading
+              id="noticing"
+              eyebrow={`${next()} / Where to begin`}
+              title="Begin with what you are noticing."
+              lead="You do not need every tool. Find the sentence closest to your situation and start there."
+            />
+            <PathRows
+              rows={noticing.map(({ saying, name, href, read }) => ({
+                key: saying,
+                head: <h3 className="!text-[24px]">“{saying}”</h3>,
+                body: (
+                  <>
+                    <p>
+                      Start with: <Link href={href}>{name}</Link>
+                    </p>
+                    <p>
+                      Then read: <Link href={read.href}>{read.data.title}</Link>
+                    </p>
+                  </>
+                ),
+              }))}
+            />
+            <Note className="mt-4">
+              These are places to begin an investigation. The cause may be something else, such as price, supply or demand.
+            </Note>
+          </Wrap>
+        </Section>
+      ) : null}
 
       {tool && method ? (
         <Section aria-labelledby="tools" className="ds-ruled">

@@ -17,8 +17,8 @@ const RESEARCH_PAGES = ["/research/", "/research/nigerian-digital-disconnect-stu
 const TOOL_PAGES = ["/tools/digital-alignment-self-assessment/"];
 
 /** The published essays, in reading order, and the archives they open. */
-const ESSAYS = ["growth-begins-with-understanding-people", "the-human-behind-a-google-search", "a-website-can-be-beautiful-and-still-misunderstand-its-visitors", "the-digital-disconnect", "the-audience-you-think-you-know", "what-are-you-really-selling", "a-brand-promise-is-a-commercial-responsibility", "your-content-calendar-is-not-your-content-strategy", "the-knowledge-already-inside-your-business", "introducing-the-connected-growth-framework", "design-narrow-reach-wide", "satisfaction-is-not-the-end-of-wanting"].map((s) => `/perspectives/${s}/`);
-const SERIES_PAGES = ["the-savvy-perspective", "the-psychology-of-search", "beyond-the-beautiful-website", "the-digital-disconnect", "the-human-behind-the-purchase", "what-are-you-really-selling", "the-meaning-of-brands", "content-with-intent", "connect-the-dots-with-damola"].map((s) => `/insights/series/${s}/`);
+const ESSAYS = ["growth-begins-with-understanding-people", "the-human-behind-a-google-search", "a-website-can-be-beautiful-and-still-misunderstand-its-visitors", "the-digital-disconnect", "the-audience-you-think-you-know", "what-are-you-really-selling", "a-brand-promise-is-a-commercial-responsibility", "your-content-calendar-is-not-your-content-strategy", "the-knowledge-already-inside-your-business", "introducing-the-connected-growth-framework", "understanding-nigerian-business-from-within", "design-narrow-reach-wide", "satisfaction-is-not-the-end-of-wanting"].map((s) => `/perspectives/${s}/`);
+const SERIES_PAGES = ["the-savvy-perspective", "the-psychology-of-search", "beyond-the-beautiful-website", "the-digital-disconnect", "the-human-behind-the-purchase", "what-are-you-really-selling", "the-meaning-of-brands", "content-with-intent", "connect-the-dots-with-damola", "the-african-business-lens"].map((s) => `/insights/series/${s}/`);
 /** The published insights, in the order the Knowledge Library lists them. */
 const INSIGHTS = ["two-selling-ideas-that-failed-their-tests", "too-much-choice-is-not-always-the-problem", "before-you-make-a-bigger-claim"].map((s) => `/insights/${s}/`);
 const RESOURCES = ["/resources/customer-intelligence-canvas/", "/resources/customer-question-content-matrix/"];
@@ -301,10 +301,23 @@ test.describe("launch pages", () => {
   });
 
   test("Start here and The Savvy Perspective list every essay, the founding one first", async ({ page }) => {
-    for (const p of ["/start-here/", "/perspectives/"]) {
+    const listed = async (p: string) => {
       await page.goto(p);
-      const hrefs = await page.locator('main a[href^="/perspectives/"]').evaluateAll((as) => as.map((a) => a.getAttribute("href")));
-      expect([...new Set(hrefs)].filter((h) => h !== "/perspectives/"), p).toEqual(ESSAYS);
+      const hrefs = await page.locator('main a[href^="/perspectives/"]').evaluateAll((as) => as.map((a) => a.getAttribute("href")!));
+      return [...new Set(hrefs)].filter((h) => h !== "/perspectives/");
+    };
+    expect(await listed("/perspectives/")).toEqual(ESSAYS);
+    // Start here has its own order: four parts, each beginning with a question.
+    const path = await listed("/start-here/");
+    expect(path[0]).toBe(ESSAYS[0]);
+    expect([...path].sort()).toEqual([...ESSAYS].sort());
+    await expect(page.locator("main")).toContainText("Thirteen essays, in four parts.");
+  });
+
+  test("the hub pages lead into the published pieces", async ({ page }) => {
+    for (const [p, section, links] of [["/learn/", "subjects", 13], ["/think/", "questions", 5], ["/apply/", "noticing", 12]] as const) {
+      await page.goto(p);
+      await expect(page.locator(`section[aria-labelledby="${section}"] a`), p).toHaveCount(links);
     }
   });
 
@@ -335,13 +348,14 @@ test.describe("launch pages", () => {
       expect(await main.locator('a[href^="/perspectives/"]').count()).toBeGreaterThan(0);
     }
     await page.goto("/apply/");
-    for (const p of RESOURCES) await expect(page.locator(`main a[href="${p}"]`)).toHaveCount(1);
+    for (const p of RESOURCES) await expect(page.locator(`section[aria-labelledby="tools"] a[href="${p}"]`)).toHaveCount(1);
   });
 
-  // Two groups, so that neither runs out of time as the library grows.
+  // Three groups, so that none runs out of time as the library grows.
   for (const [group, paths] of [
     ["essays", ESSAYS],
-    ["insights, lists and worksheets", [...INSIGHTS, "/insights/", "/perspectives/", "/start-here/", "/resources/", ...RESOURCES]],
+    ["insights, lists and worksheets", [...INSIGHTS, "/insights/", "/perspectives/", "/resources/", ...RESOURCES]],
+    ["hub pages", ["/start-here/", "/learn/", "/think/", "/apply/"]],
   ] as const) {
     test(`${group} pass accessibility checks and fit a phone`, async ({ page }) => {
       test.slow();

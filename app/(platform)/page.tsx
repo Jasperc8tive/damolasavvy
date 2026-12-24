@@ -220,7 +220,10 @@ export default function HomePage() {
           <Wrap>
             <div className="ds-home-journal-head">
               <h2 id="perspective">The Savvy Perspective</h2>
-              <p>Observations, research and perspectives on business, brands, technology and human behaviour.</p>
+              <p>
+                Essays on why people choose, what a business promises them and how its website, content and search can
+                help. New here? Begin with the reading path. <Link href="/start-here/">Start here</Link>
+              </p>
             </div>
             <ul>
               {[lead, ...others.slice(0, 3)].map((e, i) => (

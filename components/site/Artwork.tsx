@@ -488,7 +488,7 @@ export function SystemField({ state, callout }: { state: "open" | "broken" | "re
   );
 }
 
-/** A hypothetical situation: what the customer needs and what the business answers. */
+/** What the customer needs and what the business answers. */
 export function ScenarioDrawing() {
   return (
     <Art box={[480, 290]} tone="dark" grid={24}>
