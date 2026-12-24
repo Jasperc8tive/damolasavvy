@@ -20,6 +20,7 @@ const REQUIRED: Record<string, string[]> = {
   Article: ["headline", "description", "datePublished", "dateModified", "author", "publisher", "mainEntityOfPage"],
   BreadcrumbList: ["itemListElement"],
   CollectionPage: ["name", "url"],
+  ProfessionalService: ["name", "url"],
 };
 
 function walk(value: unknown, at: string, problems: string[]) {

@@ -34,14 +34,13 @@ export const metadata: Metadata = pageMetadata({
 });
 
 const COLOURS = [
-  { token: "forest", name: "Forest Green", hex: "#172D24", role: "Primary brand / action", note: "12.59:1 on paper" },
-  { token: "paper", name: "Editorial Paper", hex: "#F1EEE5", role: "Primary surface", note: "Surface" },
-  { token: "green", name: "Intellectual Green", hex: "#254538", role: "Secondary heading / action", note: "7.13:1 on quiet sage" },
-  { token: "ink", name: "Graphite Ink", hex: "#222925", role: "Body text", note: "12.82:1 on paper" },
-  { token: "sage", name: "Connection Sage", hex: "#648C76", role: "Rules / graphics", note: "3.26:1 on paper: not for small text" },
-  { token: "quiet", name: "Quiet Sage", hex: "#CDD7C9", role: "Secondary surface", note: "9.85:1 as text on forest" },
-  { token: "brass", name: "Antique Brass", hex: "#B79563", role: "Editorial accent", note: "2.42:1 on paper: accent only" },
-  { token: "earth", name: "Human Earth", hex: "#BA7252", role: "Gap / interruption accent", note: "3.22:1 on paper: accent only" },
+  { token: "ink", name: "Architectural Ink", hex: "#141414", role: "Text and dark sections", note: "16.6:1 on ivory" },
+  { token: "ivory", name: "Warm Ivory", hex: "#F5F3EE", role: "The page", note: "Surface" },
+  { token: "limestone", name: "Limestone", hex: "#D9D7D2", role: "Second surface", note: "12.8:1 as text on ink" },
+  { token: "graphite", name: "Graphite", hex: "#74736E", role: "Lines and large type", note: "4.3:1 on ivory: not for small text" },
+  { token: "graphite-deep", name: "Graphite, for text", hex: "#53524E", role: "Quiet text", note: "7:1 on ivory" },
+  { token: "forest", name: "Deep Forest", hex: "#34463E", role: "Accent and one section a page", note: "9:1 on ivory" },
+  { token: "white", name: "White", hex: "#FFFFFF", role: "Reserved for photographs", note: "Surface" },
 ];
 
 const MOTIFS: { motif: CoverMotif; name: string }[] = [
@@ -98,7 +97,7 @@ export default function DesignSystemPage() {
                 <div style={{ background: `var(--ds-${c.token})` }} />
                 <div>
                   <p className="font-bold">{c.name}</p>
-                  <p className="ds-meta !text-ds-green">
+                  <p className="ds-meta !text-ds-graphite-deep">
                     {c.hex}
                     <span className="block normal-case">--ds-{c.token}</span>
                   </p>
@@ -114,24 +113,24 @@ export default function DesignSystemPage() {
       <Section aria-labelledby="type">
         <Wrap>
           <Heading id="type" eyebrow="02 · Typography">
-            Newsreader, Manrope, IBM Plex Mono
+            Newsreader, Manrope
           </Heading>
           <Stack className="gap-8">
             <div>
-              <Meta>Display · Newsreader · clamp(48px, 7vw, 112px)</Meta>
-              <p className="mt-2 font-ds-display text-[length:var(--ds-display-size)] leading-[1.02] tracking-[-0.04em] text-ds-heading">
+              <Meta>Display · Newsreader light · clamp(46px, 7.3vw, 124px)</Meta>
+              <p className="mt-2 font-ds-display text-[length:var(--ds-display-size)] leading-[1.02] tracking-[-0.02em] text-ds-heading">
                 {BRAND.philosophy}
               </p>
             </div>
             <div className="grid gap-4">
               <Meta>Headings · H1 / H2 / H3</Meta>
-              <p className="font-ds-display text-[length:var(--ds-h1)] leading-[1.1] tracking-[-0.035em] text-ds-heading">
+              <p className="font-ds-display text-[length:var(--ds-h1)] leading-[1.1] tracking-[-0.015em] text-ds-heading">
                 {BRAND.territory}
               </p>
-              <p className="font-ds-display text-[length:var(--ds-h2)] leading-[1.1] tracking-[-0.035em] text-ds-heading">
+              <p className="font-ds-display text-[length:var(--ds-h2)] leading-[1.1] tracking-[-0.015em] text-ds-heading">
                 {BRAND.creativeDirection}
               </p>
-              <p className="font-ds-display text-[length:var(--ds-h3)] leading-[1.1] tracking-[-0.035em] text-ds-heading">
+              <p className="font-ds-display text-[length:var(--ds-h3)] leading-[1.1] tracking-[-0.015em] text-ds-heading">
                 {BRAND.mantra}
               </p>
             </div>
@@ -139,8 +138,8 @@ export default function DesignSystemPage() {
               <div>
                 <Meta>UI and body · Manrope 16px / 1.6</Meta>
                 <p className="mt-2">
-                  Labels, navigation, forms and supporting copy use Manrope at the 16px UI size. Metadata uses IBM Plex
-                  Mono in uppercase at 12px.
+                  Labels, navigation, forms and supporting copy use Manrope at the 16px UI size. Metadata uses Manrope at
+                  13px, in sentence case.
                 </p>
                 <p className="ds-meta mt-4">DS-SP-001 · Essay · Working concept</p>
               </div>
@@ -166,11 +165,11 @@ export default function DesignSystemPage() {
           </Heading>
           <p className="mb-6 max-w-[60ch]">
             12 columns from 1024px, 8 from 640px, 4 below 640px. Margins 60 / 32 / 20px, gutters 24 / 24 / 16px,
-            section padding 96 / 72 / 56px, maximum content width 1320px. Components stack below 768px.
+            section padding 88 to 184px, maximum content width 1320px. Components stack below 768px.
           </p>
           <Grid data-testid="grid-demo" aria-hidden="true">
             {Array.from({ length: 12 }, (_, i) => (
-              <div key={i} className="flex h-16 items-end border border-ds-border bg-ds-paper p-2">
+              <div key={i} className="flex h-16 items-end border border-ds-border bg-ds-ivory p-2">
                 <span className="ds-meta">{i + 1}</span>
               </div>
             ))}
@@ -185,7 +184,7 @@ export default function DesignSystemPage() {
           </Heading>
           <Columns>
             <Panel>
-              <Meta className="mb-4">On paper</Meta>
+              <Meta className="mb-4">On ivory</Meta>
               <div className="ds-row">
                 <Button href="/perspectives">Explore my perspectives</Button>
                 <Button href="/frameworks" variant="outline">
@@ -196,7 +195,7 @@ export default function DesignSystemPage() {
               </div>
             </Panel>
             <Panel tone="dark">
-              <Meta className="mb-4">On forest</Meta>
+              <Meta className="mb-4">On ink</Meta>
               <div className="ds-row">
                 <Button href="/perspectives">Explore my perspectives</Button>
                 <Button href="/frameworks" variant="outline">
@@ -370,7 +369,7 @@ export default function DesignSystemPage() {
                 {BRAND.territory}
               </h2>
               <p className="mt-4 max-w-[52ch]">
-                On forest, text uses paper and quiet sage; brass is reserved for accents such as the wordmark dot.
+                On ink, text is ivory and limestone, and the accent is lightened so it can be seen.
               </p>
               <div className="ds-row mt-6">
                 <Button href="/start-here">Start here</Button>

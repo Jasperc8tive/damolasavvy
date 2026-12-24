@@ -110,10 +110,10 @@ export function BreakGlyph({ offset = 7 }: { offset?: number }) {
   return (
     <svg className="ds-glyph" viewBox="0 0 300 48" aria-hidden="true" focusable="false">
       <path d="M3 24H120M180 24H297" style={{ stroke: "var(--ds-border)", fill: "none" }} />
-      <path d="M120 24Q150 -10 180 24" style={{ stroke: "var(--ds-sage)", strokeDasharray: "3 4", fill: "none" }} />
-      <circle cx={120} cy={24} r={5} style={{ fill: "var(--ds-earth)" }} />
-      <circle cx={180} cy={24} r={5} style={{ fill: "var(--ds-earth)" }} />
-      <circle cx={150} cy={offset} r={3} style={{ fill: "var(--ds-brass)" }} />
+      <path d="M120 24Q150 -10 180 24" style={{ stroke: "var(--ds-graphite)", strokeDasharray: "3 4", fill: "none" }} />
+      <circle cx={120} cy={24} r={5} style={{ fill: "var(--ds-heading)" }} />
+      <circle cx={180} cy={24} r={5} style={{ fill: "var(--ds-heading)" }} />
+      <circle cx={150} cy={offset} r={3} style={{ fill: "var(--ds-mark)" }} />
     </svg>
   );
 }

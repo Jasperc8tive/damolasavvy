@@ -1,23 +1,29 @@
 /*
- * DamolaSavvy design tokens — Board 10.20.17, copied verbatim from
- * C:\Jasper\DamolaSavvy\specifications\design-system\DamolaSavvy_Design_System\tokens.css
- * Do not edit values here; change the source board and re-copy. Font
- * stacks are re-pointed to self-hosted next/font faces in platform.css.
+ * DamolaSavvy design tokens (decision D17). Six named colours, two typefaces,
+ * one spacing scale. This file is their source; docs/DESIGN_SYSTEM.md explains
+ * how to use them. Layout values come from Board 10.20.17. The font stacks are
+ * re-pointed to the self-hosted next/font faces in platform.css.
  */
 :root {
-  --ds-forest:#172D24; --ds-paper:#F1EEE5; --ds-green:#254538; --ds-ink:#222925;
-  --ds-sage:#648C76; --ds-quiet:#CDD7C9; --ds-brass:#B79563; --ds-earth:#BA7252;
-  --ds-bg:var(--ds-paper); --ds-text:var(--ds-ink); --ds-heading:var(--ds-forest);
-  --ds-muted:var(--ds-green); --ds-border:var(--ds-sage); --ds-action:var(--ds-forest); --ds-on-action:var(--ds-paper);
-  --ds-focus:var(--ds-forest); --ds-display:Newsreader,'Noto Serif Display',Georgia,serif;
-  --ds-body:Manrope,Lato,Arial,sans-serif; --ds-mono:'IBM Plex Mono','DejaVu Sans Mono',monospace;
+  /* Architectural Ink, Warm Ivory, Limestone, Graphite, Deep Forest, White. */
+  --ds-ink:#141414; --ds-ivory:#F5F3EE; --ds-limestone:#D9D7D2; --ds-graphite:#74736E; --ds-forest:#34463E; --ds-white:#FFFFFF;
+  /* Graphite is 4.3:1 on ivory: lines and large type only. Small text uses this. */
+  --ds-graphite-deep:#53524E;
+  /* Forest cannot be seen on ink, so the accent is mixed with ivory there. */
+  --ds-mark-on-dark:color-mix(in srgb, var(--ds-forest) 40%, var(--ds-ivory));
+
+  --ds-bg:var(--ds-ivory); --ds-text:var(--ds-ink); --ds-heading:var(--ds-ink);
+  --ds-muted:var(--ds-graphite-deep); --ds-border:var(--ds-graphite); --ds-mark:var(--ds-forest);
+  --ds-action:var(--ds-ink); --ds-on-action:var(--ds-ivory); --ds-focus:var(--ds-forest);
+
+  --ds-display:Newsreader,'Iowan Old Style',Georgia,serif;
+  --ds-body:Manrope,Arial,sans-serif; --ds-mono:ui-monospace,Consolas,'DejaVu Sans Mono',monospace;
   --ds-site:1320px; --ds-reading:720px; --ds-columns:12; --ds-margin:60px; --ds-gutter:24px;
   --ds-space-1:4px; --ds-space-2:8px; --ds-space-3:12px; --ds-space-4:16px; --ds-space-5:20px; --ds-space-6:24px; --ds-space-8:32px; --ds-space-10:40px; --ds-space-12:48px; --ds-space-16:64px; --ds-space-20:80px; --ds-space-24:96px; --ds-space-30:120px;
-  --ds-radius:4px; --ds-radius-max:8px; --ds-touch:44px; --ds-section:96px;
-  --ds-display-size:clamp(48px,7vw,112px); --ds-h1:clamp(36px,5vw,72px); --ds-h2:clamp(28px,3.4vw,48px); --ds-h3:clamp(22px,2.2vw,32px);
-  --ds-reading-size:20px; --ds-ui-size:16px; --ds-meta-size:12px; --ds-motion:160ms;
+  --ds-radius:0; --ds-touch:44px; --ds-section:clamp(88px,12vw,184px);
+  --ds-display-size:clamp(46px,7.3vw,124px); --ds-h1:clamp(42px,6vw,96px); --ds-h2:clamp(34px,4.4vw,68px); --ds-h3:clamp(24px,2.1vw,32px);
+  --ds-reading-size:20px; --ds-ui-size:16px; --ds-meta-size:14px; --ds-motion:180ms;
 }
-[data-theme=dark]{--ds-bg:var(--ds-forest);--ds-text:var(--ds-paper);--ds-heading:var(--ds-paper);--ds-muted:var(--ds-quiet);--ds-border:var(--ds-sage);--ds-action:var(--ds-paper);--ds-on-action:var(--ds-forest);--ds-focus:var(--ds-paper)}
-@media(max-width:1023px){:root{--ds-columns:8;--ds-margin:32px;--ds-gutter:24px;--ds-section:72px;--ds-reading-size:19px}}
-@media(max-width:639px){:root{--ds-columns:4;--ds-margin:20px;--ds-gutter:16px;--ds-section:56px;--ds-reading-size:18px}}
+@media(max-width:1023px){:root{--ds-columns:8;--ds-margin:32px;--ds-gutter:24px;--ds-reading-size:19px}}
+@media(max-width:639px){:root{--ds-columns:4;--ds-margin:20px;--ds-gutter:16px;--ds-reading-size:18px}}
 @media(prefers-reduced-motion:reduce){:root{--ds-motion:0ms}}

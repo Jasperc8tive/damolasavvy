@@ -77,11 +77,11 @@ test("the page makes no promises and is linked from the menu, Contact and the ol
   await expect(main).toContainText("No price or availability is implied by this page.");
   await expect(main).not.toContainText(/prototype|preview|no live submission/i);
   const header = page.locator("header.ds-header");
-  await header.getByRole("button", { name: "Apply" }).click();
+  await header.getByRole("button", { name: "Menu" }).click();
   await expect(header.getByRole("link", { name: "Advisory" })).toHaveAttribute("href", "/advisory/");
   await page.goto("/contact/");
-  await page.getByRole("link", { name: "Discuss your business" }).click();
-  await expect(page).toHaveURL(/\/advisory\/$/);
+  await page.getByRole("link", { name: "Tell me about your business" }).click();
+  await expect(page).toHaveURL(/\/advisory\/#enquiry$/);
   await page.goto("/#enquiry");
   await expect(page).toHaveURL(/\/advisory\/#enquiry$/);
 });
@@ -98,12 +98,12 @@ test("the suitability reflection never decides eligibility", async ({ page }) =>
 test("missing and mistyped answers are explained beside the field", async ({ page }) => {
   await page.goto("/advisory/");
   await page.getByLabel("Contact email").fill("ada@example");
-  await page.getByLabel("Website").fill("not a site");
+  await page.getByRole("textbox", { name: "Website" }).fill("not a site");
   await page.getByRole("button", { name: "Continue" }).click();
   await expect(page.getByLabel("Your name")).toBeFocused();
   await expect(page.getByLabel("Your name")).toHaveAccessibleDescription("Enter your name.");
   await expect(page.getByLabel("Contact email")).toHaveAccessibleDescription(/name@example\.com/);
-  await expect(page.getByLabel("Website")).toHaveAccessibleDescription(/www\.example\.com/);
+  await expect(page.getByRole("textbox", { name: "Website" })).toHaveAccessibleDescription(/www\.example\.com/);
 });
 
 test("consent is required, then the enquiry is emailed and confirmed", async ({ page }) => {

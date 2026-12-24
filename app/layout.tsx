@@ -1,7 +1,9 @@
 import type { Metadata, Viewport } from "next";
-import { IBM_Plex_Mono, Manrope, Newsreader } from "next/font/google";
+import { Manrope } from "next/font/google";
+import localFont from "next/font/local";
 import "@/styles/ds/platform.css";
 import { SiteHeader } from "@/components/ds/SiteHeader";
+import { Turn } from "@/components/site/Turn";
 import { SiteFooter } from "@/components/ds/SiteFooter";
 import { BRAND } from "@/lib/ds/taxonomy";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -11,12 +13,12 @@ import { SITE_URL, isIndexable } from "@/lib/seo/site";
 import { liveNav } from "@/lib/ds/live";
 
 /* Self-hosted at build time by next/font (decision: no third-party font CDN).
-   Newsreader and Plex Mono are only ever set at 400; one weight each keeps the
-   preloaded files small. Adding a weight here makes every page heavier. */
-const newsreader = Newsreader({
-  subsets: ["latin"],
-  weight: "400",
-  style: ["normal", "italic"],
+   Newsreader's optical-size axis gives fine strokes to large titles and
+   sturdier ones to small text. */
+const newsreader = localFont({
+  src: "../styles/fonts/newsreader-latin.woff2",
+  weight: "300 400",
+  adjustFontFallback: "Times New Roman",
   display: "swap",
   variable: "--font-newsreader",
 });
@@ -25,15 +27,8 @@ const manrope = Manrope({
   display: "swap",
   variable: "--font-manrope",
 });
-const plexMono = IBM_Plex_Mono({
-  subsets: ["latin"],
-  weight: "400",
-  display: "swap",
-  variable: "--font-plex-mono",
-});
-
 export const viewport: Viewport = {
-  themeColor: "#F1EEE5",
+  themeColor: "#F5F3EE",
   width: "device-width",
   initialScale: 1,
 };
@@ -64,21 +59,19 @@ export default function RootLayout({
     <html lang="en-GB">
       <body>
         <div
-          className={`ds-root ${newsreader.variable} ${manrope.variable} ${plexMono.variable}`}
+          className={`ds-root ${newsreader.variable} ${manrope.variable}`}
+          id="top"
         >
           <JsonLd data={[websiteLd(), organizationLd(), personLd()]} />
           <a href="#main" className="ds-skip">
             Skip to content
           </a>
-          <SiteHeader primary={nav.primary} utility={nav.utility} action={nav.action} />
+          <SiteHeader main={nav.main} primary={nav.primary} utility={nav.utility} action={nav.action} />
+          <Turn />
           <main id="main" tabIndex={-1}>
             {children}
           </main>
-          <SiteFooter
-            primary={nav.primary}
-            utility={nav.utility}
-            legal={nav.legal}
-          />
+          <SiteFooter {...nav} />
         </div>
       </body>
     </html>

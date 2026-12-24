@@ -1,0 +1,187 @@
+/*
+ * The websites on /work/ (components/site/Showcase.tsx). Loaded by that page
+ * only. Tokens: --ds-*. All motion stops under prefers-reduced-motion.
+ */
+/* ------------------------------------------------- the websites, playing */
+/* Its own height is known from the first paint, so nothing below it jumps. */
+.ds-root main > .ds-show-section.ds-show-section.ds-show-section {
+  content-visibility: visible;
+}
+
+.ds-show-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 24px;
+  margin-bottom: clamp(28px, 3vw, 48px);
+  border-block: 1px solid var(--ds-hairline);
+}
+
+.ds-show-controls > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 clamp(18px, 2.4vw, 36px);
+}
+
+.ds-filter {
+  min-height: 52px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ds-muted);
+  font-size: 15px;
+}
+
+.ds-filter:hover {
+  color: var(--ds-heading);
+}
+
+.ds-filter[aria-pressed="true"] {
+  color: var(--ds-heading);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 8px;
+}
+
+.ds-show-controls .ds-btn--ghost {
+  padding-inline: 0;
+}
+
+.ds-show {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 72px var(--ds-gutter);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ds-show > li {
+  min-width: 0;
+  scroll-margin-top: 0;
+}
+
+.ds-show > li[hidden] {
+  display: none;
+}
+
+.ds-show article {
+  position: relative;
+}
+
+/* The drawing is less wide than the frame: its own ground fills the rest. */
+.ds-show-frame:has(> .ds-art[data-tone="light"]) {
+  background: var(--ds-limestone);
+}
+
+.ds-show-frame > .ds-art {
+  height: 100%;
+}
+
+.ds-show-text {
+  display: grid;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.ds-show h3 {
+  font-size: clamp(34px, 3.8vw, 60px);
+  font-weight: 300;
+  line-height: 1.02;
+  letter-spacing: -0.032em;
+}
+
+.ds-root .ds-show h3 a {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 14px;
+  min-height: var(--ds-touch);
+  color: var(--ds-heading);
+  text-decoration: none;
+}
+
+/* The whole project opens its case study; the outside link sits above. */
+.ds-show h3 a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.ds-show h3 .ds-arrow {
+  width: 18px;
+  height: 18px;
+  transition: transform 260ms var(--ds-ease);
+}
+
+.ds-show article:hover h3 .ds-arrow {
+  transform: translate(4px, -4px);
+}
+
+.ds-show .ds-action-link {
+  position: relative;
+  z-index: 1;
+  color: var(--ds-text);
+}
+
+.ds-show p {
+  margin: 0;
+  max-width: 46ch;
+}
+
+.ds-show dl {
+  display: grid;
+  gap: 6px;
+  margin: 16px 0 8px;
+  font-size: 14px;
+}
+
+.ds-show dl > div {
+  display: grid;
+  grid-template-columns: 76px minmax(0, 1fr);
+  gap: 12px;
+}
+
+.ds-show dt {
+  color: var(--ds-muted);
+}
+
+.ds-show dd {
+  margin: 0;
+}
+
+@media (min-width: 900px) {
+  .ds-show {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    row-gap: clamp(96px, 10vw, 160px);
+  }
+
+  .ds-show > li {
+    grid-column: span 12;
+  }
+
+  .ds-show > li[data-place^="wide"] {
+    grid-column: span 7;
+  }
+
+  .ds-show > li[data-place^="narrow"] {
+    grid-column: span 5;
+    margin-top: 120px;
+  }
+
+  .ds-show > li[data-place="lead"] .ds-show-text {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: var(--ds-gutter);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html[data-regrouping] .ds-show > li:not([hidden]) {
+    view-transition-name: var(--name);
+  }
+
+  html[data-regrouping]::view-transition-group(*) {
+    animation-duration: 460ms;
+    animation-timing-function: cubic-bezier(0.22, 0.8, 0.26, 1);
+  }
+}

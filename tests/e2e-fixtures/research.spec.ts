@@ -21,7 +21,7 @@ test.describe("research pages", () => {
       expect(xml).toContain(`<loc>https://damolasavvy.vercel.app${p}</loc>`);
     }
     const header = page.locator("header.ds-header");
-    await header.getByRole("button", { name: "Think" }).click();
+    await header.getByRole("button", { name: "Menu" }).click();
     await expect(header.getByRole("link", { name: "Research", exact: true })).toBeVisible();
   });
 

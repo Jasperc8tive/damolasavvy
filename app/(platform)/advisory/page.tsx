@@ -94,7 +94,7 @@ export default function AdvisoryPage() {
       <Section aria-labelledby="pathways">
         <Wrap>
           <SectionHeading id="pathways" number={next()} eyebrow="Engagement architecture" title={pathways.title} lead={pathways.lead} />
-          <Steps items={pathways.items} columns="3" />
+          <Steps items={pathways.items} columns="3" ordered={false} />
         </Wrap>
       </Section>
 
@@ -170,13 +170,23 @@ export default function AdvisoryPage() {
   );
 }
 
-function Steps({ items, columns }: { items: { step: string; name: string; text: string }[]; columns: "2" | "3" }) {
+/** Numbered when the items follow one another; pathways are alternatives. */
+function Steps({
+  items,
+  columns,
+  ordered = true,
+}: {
+  items: { step: string; name: string; text: string }[];
+  columns: "2" | "3";
+  ordered?: boolean;
+}) {
   return (
     <ol className={`m-0 list-none p-0 ${columns === "3" ? "ds-thirds" : "ds-pair"}`}>
       {items.map((s, i) => (
-        <li key={s.step} className="border-t-2 border-[var(--ds-border)] pb-4 pt-5">
+        <li key={s.step} className="border-t border-[var(--ds-border)] pb-4 pt-5">
           <Meta>
-            0{i + 1} / {s.step}
+            {ordered ? `0${i + 1} / ` : ""}
+            {s.step}
           </Meta>
           <h3 className="mt-3 !text-[28px]">{s.name}</h3>
           <p className="mt-3">{s.text}</p>

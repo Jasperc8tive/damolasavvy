@@ -52,7 +52,7 @@ export function StudyView({ entry, data }: { entry: Entry<"programme">; data: Re
                 </Button>
               </div>
             </div>
-            <div className="ds-quiet p-6 md:p-8">
+            <div className="ds-dark p-6 md:p-8">
               <Meta>Full title</Meta>
               <p className="mt-2">{data.fullTitle}</p>
               <dl className="ds-review mt-5">
@@ -167,7 +167,7 @@ export function StudyView({ entry, data }: { entry: Entry<"programme">; data: Re
               </li>
             ))}
           </ul>
-          <Alert className="mt-8 max-w-[52rem] !bg-[var(--ds-paper)]">{participation.note}</Alert>
+          <Alert className="mt-8 max-w-[52rem] !bg-[var(--ds-ivory)]">{participation.note}</Alert>
         </Wrap>
       </Section>
     </>

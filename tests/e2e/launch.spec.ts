@@ -8,7 +8,7 @@ import { expectValidJsonLd } from "../helpers/seo";
  * unfinished pages (D9), keyboard and mobile critical paths, accessibility,
  * the platform 404, and the old portfolio anchors.
  */
-const LAUNCH_PAGES = ["/", "/think/", "/learn/", "/apply/", "/search/", "/about/", "/start-here/", "/contact/", "/work/", "/advisory/"];
+const LAUNCH_PAGES = ["/", "/expertise/", "/think/", "/learn/", "/apply/", "/search/", "/about/", "/start-here/", "/contact/", "/work/", "/advisory/"];
 /** Layout and accessibility of these three: tests/e2e-fixtures/frameworks.spec.ts. */
 const FRAMEWORK_PAGES = ["/frameworks/", "/frameworks/connected-growth/", "/research/digital-disconnect/"];
 /** Layout and accessibility: tests/e2e-fixtures/research.spec.ts. */
@@ -39,64 +39,192 @@ test.describe("launch pages", () => {
     });
   }
 
-  test("every internal link on the site leads to a page that exists", async ({ page, request }) => {
+  test("every internal link on the site leads to a page that exists", async ({ page }) => {
+    test.slow(); // Visits every page in turn, so one page's time limit is too short.
     const seen = new Set<string>();
     const queue = ["/"];
     while (queue.length && seen.size < 60) {
       const path = queue.shift()!;
       if (seen.has(path)) continue;
       seen.add(path);
-      const res = await request.get(path);
-      expect(res.status(), `link target ${path}`).toBe(200);
-      await page.goto(path);
+      const res = await page.goto(path, { waitUntil: "domcontentloaded" });
+      expect(res?.status(), `link target ${path}`).toBe(200);
       for (const link of await internalLinks(page)) if (!seen.has(link)) queue.push(link);
     }
-    const work = [...["rj4", "campusshelf", "rj4-medspa", "interior-specifics", "skirttique", "total-blinds", "offisdesign", "restination", "zyonel-academy"].map((s) => `/work/${s}/`)];
+    const work = [...["rj4", "campusshelf", "rj4-medspa", "interior-specifics", "skirttique", "total-blinds", "offisdesign", "logos-and-heart", "restination", "zyonel-academy"].map((s) => `/work/${s}/`)];
     const policies = ["/privacy/", "/terms/", "/editorial-policy/"];
     expect([...seen].sort()).toEqual([...LAUNCH_PAGES, ...FRAMEWORK_PAGES, ...RESEARCH_PAGES, ...TOOL_PAGES, ...work, ...policies].sort());
   });
 
-  test("navigation offers only live destinations", async ({ page }) => {
+  test("the header shows four sections, one action and where you are", async ({ page }) => {
+    await page.goto("/work/rj4/");
+    const nav = page.getByRole("navigation", { name: "Main" });
+    await expect(nav.getByRole("link")).toHaveText([/^Work$/, /^Expertise$/, /^Thinking$/, /^About$/, /^Start a conversation/]);
+    await expect(nav.locator('[aria-current="page"]')).toHaveText("Work");
+    await expect(nav.getByRole("link", { name: "Start a conversation" })).toHaveAttribute("href", "/advisory/");
+  });
+
+  test("the menu lists every live destination, and only those", async ({ page }) => {
     await page.goto("/");
-    const header = page.locator("header.ds-header");
-    await header.getByRole("button", { name: "Learn" }).click();
-    for (const name of ["Start Here", "Frameworks", "Digital Disconnect Theory", "Connected Growth Framework"]) {
-      await expect(header.getByRole("link", { name, exact: true })).toBeVisible();
+    await page.locator("header.ds-header").getByRole("button", { name: "Menu" }).click();
+    const menu = page.getByRole("dialog", { name: "Menu" });
+    for (const name of ["Work", "Expertise", "Thinking", "About", "Start a conversation", "Think", "Research", "Learn", "Start Here", "Frameworks", "Digital Disconnect Theory", "Connected Growth Framework", "Apply", "Selected Work", "Self-assessment", "Advisory", "Search", "Contact"]) {
+      await expect(menu.getByRole("link", { name, exact: true })).toBeVisible();
     }
-    await header.getByRole("button", { name: "Apply" }).click();
-    await expect(header.getByRole("link", { name: "Selected Work" })).toBeVisible();
-    await expect(header.getByRole("link", { name: "Self-assessment" })).toBeVisible();
-    await expect(header.getByRole("link", { name: "Advisory" })).toBeVisible();
     for (const missing of ["Newsletter", "Knowledge Library", "Perspectives", "Conversations", "Resources"]) {
       await expect(page.getByRole("link", { name: missing, exact: true })).toHaveCount(0);
     }
-    await header.getByRole("button", { name: "Think" }).click();
-    await expect(header.getByRole("link", { name: "Research", exact: true })).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(menu).toBeHidden();
+    await expect(page.getByRole("button", { name: "Menu" })).toBeFocused();
   });
 
-  test("each menu opens its own panel, one at a time", async ({ page }) => {
+  test("a menu link changes page and closes the menu", async ({ page }) => {
+    await page.goto("/about/");
+    await page.getByRole("button", { name: "Menu" }).click();
+    await page.getByRole("dialog", { name: "Menu" }).getByRole("link", { name: "Work", exact: true }).click();
+    await expect(page).toHaveURL(/\/work\/$/);
+    await expect(page.getByRole("dialog", { name: "Menu" })).toBeHidden();
+    await expect(page.locator("h1")).toBeInViewport();
+    await expect.poll(() => page.locator("#main").evaluate((el) => getComputedStyle(el).opacity)).toBe("1");
+  });
+
+  test("the header leaves on the way down and returns on the way up, or when something in it takes focus", async ({ page }) => {
     await page.goto("/");
-    const header = page.locator("header.ds-header");
-    await header.getByRole("button", { name: "Learn" }).click();
-    await expect(header.locator(".ds-menu:visible")).toHaveCount(1);
-    await header.getByRole("button", { name: "Apply" }).click();
-    await expect(header.locator(".ds-menu:visible")).toHaveCount(1);
-    await expect(header.getByRole("link", { name: "Start Here" })).toBeHidden();
-    await expect(header.getByRole("link", { name: "Work with me" })).toHaveAttribute("href", "/advisory/");
+    const header = page.locator(".ds-header");
+    await page.mouse.wheel(0, 900);
+    await expect(header).not.toBeInViewport();
+    await page.mouse.wheel(0, -200);
+    await expect(header).toBeInViewport({ ratio: 0.9 });
+    await page.mouse.wheel(0, 600);
+    await expect(header).not.toBeInViewport();
+    await page.getByRole("button", { name: "Menu" }).focus();
+    await expect(header).toBeInViewport({ ratio: 0.9 });
   });
 
-  test("the project directory searches and filters the approved case studies", async ({ page }) => {
+  test("the showcase lists the chosen websites in order and filters them by field", async ({ page }) => {
     await page.goto("/work/");
-    const cards = page.locator(".ds-projects > li");
-    await expect(cards).toHaveCount(9);
-    await page.getByLabel("Search projects").fill("skirt");
-    await expect(cards).toHaveCount(1);
-    await expect(page.getByRole("status")).toHaveText("1 of 9 projects");
-    await page.getByRole("button", { name: "Clear filters" }).click();
-    await page.getByLabel("Practice area").selectOption("Information Architecture");
-    await expect(cards).toHaveCount(3);
-    await page.getByLabel("Sector").selectOption("Education Technology");
-    await expect(page.getByText("No matching projects.")).toBeVisible();
+    const shown = page.locator(".ds-show > li:visible");
+    await expect(shown.getByRole("heading")).toContainText([
+      "RJ4",
+      "RJ4 MedSpa",
+      "Skirttique",
+      "CampusShelf",
+      "Interior Specifics",
+      "Total Blinds Concept",
+      "OffisDesign",
+      "Logos & Heart",
+    ]);
+    await expect(page.locator(".ds-ledger > li")).toHaveCount(2);
+
+    const filters = page.getByRole("group", { name: "Filter websites by field" });
+    await filters.getByRole("button", { name: "Education" }).click();
+    await expect(shown).toHaveCount(1);
+    await expect(page.getByRole("status")).toHaveText("1 of 8 websites shown");
+    await expect(filters.getByRole("button", { name: "Education" })).toHaveAttribute("aria-pressed", "true");
+
+    await filters.getByRole("button", { name: "All" }).click();
+    await expect(shown).toHaveCount(8);
+  });
+
+  test("the homepage opens with eight client sites, each leading to its case study", async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await page.goto("/");
+    const sites = page.getByRole("list", { name: /Client websites/ }).getByRole("link");
+    await expect(sites).toHaveText(["RJ4 MedSpa", "Skirttique", "RJ4", "OffisDesign", "CampusShelf", "Logos & Heart", "Total Blinds Concept", "Interior Specifics"]);
+    // Headline, introduction and both actions fit the first screen, clear of the sites.
+    const lowest = await sites.nth(2).evaluate((el) => el.getBoundingClientRect().top);
+    for (const name of ["Explore selected work", "Explore my thinking"]) {
+      const link = page.getByRole("main").getByRole("link", { name }).first();
+      await expect(link).toBeInViewport();
+      expect((await link.boundingBox())!.y).toBeLessThan(lowest);
+    }
+    await sites.nth(7).click();
+    await expect(page).toHaveURL(/\/work\/interior-specifics\/$/);
+  });
+
+  test("on a phone the sites are wide enough to tap", async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 700 });
+    await page.goto("/");
+    const widths = await page.locator(".ds-elev a:visible").evaluateAll((all) => all.map((a) => a.getBoundingClientRect().width));
+    expect(widths).toHaveLength(6);
+    expect(Math.min(...widths)).toBeGreaterThanOrEqual(40);
+  });
+
+  test("with reduced motion, or without JavaScript, the homepage is complete", async ({ browser, baseURL }) => {
+    for (const options of [{ reducedMotion: "reduce" }, { javaScriptEnabled: false }] as const) {
+      const context = await browser.newContext({ baseURL, viewport: { width: 1280, height: 800 }, ...options });
+      const page = await context.newPage();
+      await page.goto("/");
+      await expect(page.locator(".ds-elev a")).toHaveCount(8);
+      for (const project of await page.locator(".ds-exhibit > li").all()) {
+        await project.scrollIntoViewIfNeeded();
+        await expect(project.getByRole("img")).toBeVisible();
+        await expect(project.getByRole("link")).toBeVisible();
+      }
+      await page.getByText("Brand & Strategic Thinking").first().click();
+      await expect(page.getByText("Positioning, differentiation, audience intelligence")).toBeVisible();
+      await context.close();
+    }
+  });
+
+  test("homepage recordings play on screen, and one button pauses them", async ({ page }) => {
+    await page.goto("/");
+    const first = page.locator(".ds-exhibit video").first();
+    await first.scrollIntoViewIfNeeded();
+    await expect.poll(() => first.evaluate((v: HTMLVideoElement) => v.error?.message ?? v.currentTime > 0.3)).toBe(true);
+    await page.getByRole("button", { name: "Pause recordings" }).click();
+    await expect.poll(() => first.evaluate((v: HTMLVideoElement) => v.paused)).toBe(true);
+  });
+
+  test("expertise shows each capability with the projects whose scope records it", async ({ page }) => {
+    await page.goto("/expertise/");
+    await expect(page.locator(".ds-expertise h2")).toHaveText(["Website Architecture", "Brand & Strategic Thinking", "Search & Digital Growth", "Consumer & Conversion Intelligence"]);
+    const brand = page.getByRole("list", { name: "Projects that used Brand & Strategic Thinking" });
+    await expect(brand.getByRole("link", { name: "Skirttique" })).toBeVisible();
+    await expect(brand.getByRole("link", { name: "Interior Specifics" })).toHaveCount(0);
+  });
+
+  test("recordings play only on screen and one button pauses them", async ({ page }) => {
+    await page.goto("/work/");
+    const paused = (slug: string) => page.locator(`#work-${slug} video`).evaluate((v: HTMLVideoElement) => v.paused);
+    await page.locator("#work-rj4 .ds-show-frame").scrollIntoViewIfNeeded();
+    await expect.poll(() => paused("rj4")).toBe(false);
+    expect(await paused("total-blinds")).toBe(true);
+    await page.getByRole("button", { name: "Pause recordings" }).click();
+    await expect.poll(() => paused("rj4")).toBe(true);
+    await expect(page.getByRole("button", { name: "Play recordings" })).toBeVisible();
+  });
+
+  // A file can load and still fail to decode, which leaves the visitor with a still.
+  for (const [label, width] of [["phone", 390], ["tablet", 768], ["desktop", 1280]] as const) {
+    test(`every recording decodes and runs on a ${label}`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 800 });
+      await page.goto("/work/");
+      for (const project of await page.locator(".ds-show > li").all()) {
+        await project.locator(".ds-show-frame").scrollIntoViewIfNeeded();
+        const video = project.locator("video");
+        await expect.poll(() => video.evaluate((v: HTMLVideoElement) => v.error?.message ?? v.currentTime > 0.5)).toBe(true);
+      }
+    });
+  }
+
+  test("with reduced motion the showcase stays still until asked", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto("/work/");
+    await expect(page.getByRole("button", { name: "Play recordings" })).toBeVisible();
+    await page.locator("#work-rj4 .ds-show-frame").scrollIntoViewIfNeeded();
+    await page.waitForTimeout(500);
+    const videos = await page.locator(".ds-show video").evaluateAll((all) => all.map((v) => (v as HTMLVideoElement).paused));
+    expect(videos).toEqual(Array(8).fill(true));
+  });
+
+  test("the showcase is complete without JavaScript", async ({ browser, baseURL }) => {
+    const context = await browser.newContext({ javaScriptEnabled: false, baseURL });
+    const page = await context.newPage();
+    await page.goto("/work/");
+    await expect(page.locator(".ds-show > li:visible")).toHaveCount(8);
+    await context.close();
   });
 
   test("jump links land on their section, although sections below the opening are drawn late", async ({ page }) => {
@@ -104,7 +232,7 @@ test.describe("launch pages", () => {
       await page.goto("about:blank");
       await page.goto(`/about/#${id}`);
       await expect
-        .poll(() => page.locator(`#${id}`).evaluate((el) => Math.abs(el.getBoundingClientRect().top - 24)))
+        .poll(() => page.locator(`#${id}`).evaluate((el) => Math.abs(el.getBoundingClientRect().top - 92)))
         .toBeLessThanOrEqual(40); // one line of text: fonts can arrive after the jump
     }
   });
@@ -168,10 +296,10 @@ test.describe("launch pages", () => {
       await page.goto(p);
       const img = page.locator(".ds-portrait img");
       await expect(img).toHaveCount(1);
-      await expect(img).toHaveAttribute("src", "/images/damola-doyin-felix.webp");
+      await expect(img).toHaveAttribute("src", "/portraits/damola-doyin-felix.webp");
       await expect(img).toHaveAttribute("alt", /Portrait of Damola/);
     }
-    const res = await page.request.get("/images/damola-doyin-felix.webp");
+    const res = await page.request.get("/portraits/damola-doyin-felix.webp");
     expect(res.status()).toBe(200);
     expect(res.headers()["content-type"]).toContain("image/webp");
   });
@@ -194,7 +322,7 @@ test.describe("launch pages", () => {
 
   test("contact offers working channels and no form", async ({ page }) => {
     await page.goto("/contact/");
-    await expect(page.locator('a[href^="mailto:"]')).toHaveCount(1);
+    await expect(page.locator('main a[href^="mailto:"]')).toHaveCount(1);
     await expect(page.locator("form")).toHaveCount(0);
   });
 });
@@ -214,6 +342,17 @@ test.describe("launch pages: accessibility and layout", () => {
       }
     });
   }
+
+  test("no page is wider than the screen at the widths visitors use", async ({ page }) => {
+    test.setTimeout(120_000);
+    for (const width of [320, 375, 390, 430, 768, 1024, 1280, 1440, 1920]) {
+      await page.setViewportSize({ width, height: 900 });
+      for (const p of ["/", "/work/", "/expertise/", "/work/restination/", "/work/interior-specifics/", "/advisory/"]) {
+        await page.goto(p);
+        expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), `${p} at ${width}`).toBeLessThanOrEqual(0);
+      }
+    }
+  });
 
   test("360px: tables stay inside the text column and scroll in their own box", async ({ page }) => {
     await page.setViewportSize({ width: 360, height: 900 });

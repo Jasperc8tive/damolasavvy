@@ -51,14 +51,21 @@ export const PRIMARY_NAV: NavGroup[] = [
   },
 ];
 
-export const UTILITY_NAV: NavLink[] = [
+/** The header (decision D18). "Thinking" opens the Think pathway. */
+export const MAIN_NAV: NavLink[] = [
+  { label: "Work", href: "/work/" },
+  { label: "Expertise", href: "/expertise/" },
+  { label: "Thinking", href: "/think/" },
   { label: "About", href: "/about/" },
+];
+
+export const UTILITY_NAV: NavLink[] = [
   { label: "Search", href: "/search/" },
+  { label: "Contact", href: "/contact/" },
   { label: "Newsletter", href: "/newsletter/" },
 ];
 
 export const FOOTER_LEGAL: NavLink[] = [
-  { label: "Contact", href: "/contact/" },
   { label: "Editorial Policy", href: "/editorial-policy/" },
   { label: "Privacy", href: "/privacy/" },
   { label: "Terms", href: "/terms/" },

@@ -1,7 +1,7 @@
 import type { ComponentPropsWithoutRef, ElementType, ReactNode } from "react";
 import { cn } from "@/lib/cn";
 
-/** Mono uppercase metadata label (IDs, series, dates). */
+/** Small metadata label (IDs, series, dates). */
 export function Meta<T extends ElementType = "p">({
   as,
   className,

@@ -198,7 +198,7 @@ test.describe("work and standalone pages", () => {
   test("navigation shows destinations once they have public content", async ({ page }) => {
     await page.goto("/");
     const header = page.locator("header.ds-header");
-    await header.getByRole("button", { name: "Think" }).click();
+    await header.getByRole("button", { name: "Menu" }).click();
     await expect(header.getByRole("link", { name: "Perspectives", exact: true })).toBeVisible();
     await expect(page.locator("footer").getByRole("link", { name: "Selected Work" })).toBeVisible();
     await expect(page.locator("footer").getByRole("link", { name: "Privacy" })).toBeVisible();
@@ -207,8 +207,9 @@ test.describe("work and standalone pages", () => {
 
   test("the homepage features public perspectives", async ({ page }) => {
     await page.goto("/");
-    await expect(page.getByRole("link", { name: "Fixture: published essay" })).toBeVisible();
-    await expect(page.getByRole("link", { name: "Explore my perspectives" })).toBeVisible();
+    const essay = page.getByRole("link", { name: "Fixture: published essay" });
+    await expect(essay).toBeVisible();
+    await expect(essay).toHaveAttribute("href", /^\/perspectives\/.+\/$/);
   });
 
   test("no serious accessibility issues on work and page templates", async ({ page }) => {

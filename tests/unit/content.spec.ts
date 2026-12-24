@@ -166,7 +166,7 @@ test.describe("publication gate", () => {
     expect(loadAll("programme").map((e) => e.href).sort()).toEqual(["/research/", "/research/nigerian-digital-disconnect-study/"]);
     expect(getPublic("programme")).toHaveLength(2);
     const urls = buildSitemap().map((e) => e.url);
-    expect(urls.slice(0, 7)).toEqual(["/", "/think/", "/learn/", "/apply/", "/about/", "/start-here/", "/contact/"].map((p) => absoluteUrl(p)));
+    expect(urls.slice(0, 8)).toEqual(["/", "/expertise/", "/think/", "/learn/", "/apply/", "/about/", "/start-here/", "/contact/"].map((p) => absoluteUrl(p)));
     expect(urls).toContain(absoluteUrl("/work/rj4/"));
     for (const p of ["/privacy/", "/terms/", "/editorial-policy/"]) expect(urls).toContain(absoluteUrl(p));
     expect(urls.join(" ")).not.toMatch(/perspectives|draft-gate/);

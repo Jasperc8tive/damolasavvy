@@ -82,15 +82,21 @@ export function IndexPage({ type }: { type: PubType }) {
     { name: title, path: `/${type}/` },
   ];
   return (
-    <Section>
-      <JsonLd data={[collectionLd({ path: `/${type}/`, name: title, description }), breadcrumbLd(trail)]} />
-      <Wrap>
-        <Breadcrumbs trail={trail} />
-        <Meta>{type === "perspectives" ? "Think" : "Think · Knowledge Library"}</Meta>
-        <h1 className="mt-4">{title}</h1>
-        <Lead className="mb-12 mt-6">{description}</Lead>
-        <PublicationList items={items} />
-      </Wrap>
-    </Section>
+    <>
+      <Section>
+        <JsonLd data={[collectionLd({ path: `/${type}/`, name: title, description }), breadcrumbLd(trail)]} />
+        <Wrap>
+          <Breadcrumbs trail={trail} />
+          <Meta>{type === "perspectives" ? "Think" : "Think · Knowledge Library"}</Meta>
+          <h1 className="mt-4">{title}</h1>
+          <Lead className="mt-6">{description}</Lead>
+        </Wrap>
+      </Section>
+      <Section aria-label={title}>
+        <Wrap>
+          <PublicationList items={items} />
+        </Wrap>
+      </Section>
+    </>
   );
 }

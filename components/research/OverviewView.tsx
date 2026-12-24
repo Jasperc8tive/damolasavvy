@@ -126,7 +126,7 @@ export function OverviewView({ entry, data }: { entry: Entry<"programme">; data:
             {roadmap.items.map((r, i) => (
               <li key={r.step}>
                 <Meta>Phase {two(i + 1)} / Proposed</Meta>
-                <p className="ds-figure-number !text-[var(--ds-brass)]">{r.step}</p>
+                <p className="ds-figure-number !text-[var(--ds-mark)]">{r.step}</p>
                 <h3 className="!text-[28px]">{r.name}</h3>
                 <p>{r.text}</p>
               </li>

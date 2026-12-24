@@ -39,27 +39,33 @@ export async function StandardPage({ slug }: { slug: string }) {
   const updated = data.updatedAt ?? data.publishedAt;
 
   return (
-    <Section>
-      {entry.isPublic ? <JsonLd data={breadcrumbLd(trail)} /> : null}
-      <Wrap>
-        <Breadcrumbs trail={trail} />
-        {!entry.isPublic ? (
-          <Alert title="Not published" className="mb-8">
-            Status: {PUBLICATION_STATUSES[data.status]}. This page is visible only on a local development server.
-          </Alert>
-        ) : null}
-        <Reading className="!mx-0">
-          <Meta>{"DamolaSavvy"}</Meta>
-          <h1 className="mt-4">{data.title}</h1>
-          <Lead className="mt-6">{data.description}</Lead>
-          {updated ? (
-            <p className="ds-note mt-4">
-              Last updated <time dateTime={updated}>{formatDate(updated)}</time>
-            </p>
+    <>
+      <Section>
+        {entry.isPublic ? <JsonLd data={breadcrumbLd(trail)} /> : null}
+        <Wrap>
+          <Breadcrumbs trail={trail} />
+          {!entry.isPublic ? (
+            <Alert title="Not published" className="mb-8">
+              Status: {PUBLICATION_STATUSES[data.status]}. This page is visible only on a local development server.
+            </Alert>
           ) : null}
-        </Reading>
-        <Reading className="ds-prose !mx-0 mt-12">{content}</Reading>
-      </Wrap>
-    </Section>
+          <Reading className="!mx-0">
+            <Meta>{"DamolaSavvy"}</Meta>
+            <h1 className="mt-4">{data.title}</h1>
+            <Lead className="mt-6">{data.description}</Lead>
+            {updated ? (
+              <p className="ds-note mt-4">
+                Last updated <time dateTime={updated}>{formatDate(updated)}</time>
+              </p>
+            ) : null}
+          </Reading>
+        </Wrap>
+      </Section>
+      <Section>
+        <Wrap>
+          <Reading className="ds-prose !mx-0">{content}</Reading>
+        </Wrap>
+      </Section>
+    </>
   );
 }

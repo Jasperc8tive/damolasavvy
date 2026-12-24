@@ -1,0 +1,737 @@
+/*
+ * Homepage (decision D17). Loaded by that page only. Tokens: --ds-*.
+ * The page is one descent: client homepages stand on the ground, the ground
+ * shows what a website rests on, and the rest follows on ivory. Everything is
+ * in place without motion or JavaScript.
+ */
+
+/* ------------------------------------------------- opening: the elevation */
+.ds-home-open {
+  --cols: 6;
+  --gap: 6px;
+  --names: 156px;
+  padding: clamp(20px, 3vw, 44px) 0 clamp(48px, 7vw, 96px);
+}
+
+.ds-home-open:has(.ds-elev) {
+  padding-bottom: 0;
+  /* The names sit in the ground the sites stand on. */
+  background: linear-gradient(to top, var(--ds-ink) var(--names), transparent var(--names));
+}
+
+.ds-home-text {
+  position: relative;
+  z-index: 1;
+  /* Links and words stay usable where the tall sites pass behind them. */
+  pointer-events: none;
+}
+
+.ds-home-text a {
+  pointer-events: auto;
+}
+
+.ds-root .ds-home-text h1 {
+  margin-top: 24px;
+  font-size: clamp(44px, 12.6vw, 72px);
+  line-height: 1;
+  letter-spacing: -0.038em;
+}
+
+.ds-home-text .ds-lead {
+  margin-top: 24px;
+}
+
+.ds-home-text .ds-ctas {
+  margin-top: 20px;
+}
+
+.ds-elev {
+  display: grid;
+  grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+  align-items: end;
+  gap: 0 var(--gap);
+  margin: -64px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ds-root .ds-elev a {
+  display: block;
+  color: var(--ds-ivory);
+  text-decoration: none;
+}
+
+.ds-elev-face {
+  display: block;
+  aspect-ratio: 1 / var(--tall);
+  overflow: clip;
+  background: color-mix(in srgb, var(--ds-limestone) 65%, var(--ds-ivory));
+}
+
+.ds-elev-face img {
+  width: 100%;
+  height: 100%;
+  filter: grayscale(1) contrast(0.94);
+  mix-blend-mode: multiply;
+  transition: filter 520ms;
+}
+
+.ds-elev a:is(:hover, :focus-visible) .ds-elev-face {
+  background: none;
+}
+
+.ds-elev a:is(:hover, :focus-visible) img {
+  filter: none;
+  mix-blend-mode: normal;
+}
+
+.ds-elev-name {
+  display: block;
+  height: var(--names);
+  padding-top: 14px;
+  font-size: 14px;
+  line-height: 1.35;
+}
+
+@media (max-width: 767px) {
+  .ds-elev > li:not([data-small]) {
+    display: none;
+  }
+
+  /* Too narrow for a line of text, so the names run down the page. */
+  .ds-elev-name {
+    display: flex;
+    align-items: center;
+    padding-top: 12px;
+    writing-mode: vertical-rl;
+    font-size: 15px;
+    white-space: nowrap;
+  }
+}
+
+@media (min-width: 768px) {
+  .ds-home-open {
+    --cols: 8;
+    --gap: clamp(6px, 0.85vw, 12px);
+    --names: 84px;
+  }
+
+  .ds-home-open > .ds-wrap {
+    position: relative;
+  }
+
+  /* The words stand in the open sky over the shorter sites. */
+  .ds-home-text:has(+ .ds-elev) {
+    position: absolute;
+    inset: 0 0 auto;
+  }
+
+  .ds-root .ds-home-text h1 {
+    font-size: clamp(42px, 5.75vw, 84px);
+  }
+
+  .ds-home-text h1 span {
+    display: block;
+    width: max-content;
+  }
+
+  .ds-home-text .ds-lead {
+    max-width: calc(50% - 32px);
+    margin-top: clamp(16px, 2.4vw, 36px);
+    font-size: clamp(16px, 1.45vw, 21px);
+  }
+
+  .ds-home-text .ds-ctas {
+    max-width: 50%;
+    margin-top: clamp(8px, 1.6vw, 24px);
+  }
+
+  .ds-elev {
+    margin-top: 0;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 959px) {
+  .ds-elev-name {
+    font-size: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* The sites rise from the ground, tallest first. */
+  .ds-elev-face img {
+    animation: ds-build 1500ms calc(var(--i) * 80ms) cubic-bezier(0.2, 0.7, 0.1, 1) backwards;
+  }
+
+  .ds-elev-face {
+    animation: ds-site 1500ms calc(var(--i) * 80ms) step-start backwards;
+  }
+}
+
+@keyframes ds-build {
+  from {
+    transform: translateY(min(100%, 90vh));
+  }
+}
+
+@keyframes ds-site {
+  from,
+  to {
+    background: none;
+  }
+}
+
+/* ---------------------------------------------------------- the ground */
+.ds-ground {
+  padding-block: clamp(56px, 8vw, 128px) 0;
+}
+
+.ds-ground-head {
+  display: grid;
+  gap: 24px var(--ds-gutter);
+}
+
+.ds-root .ds-ground h2 {
+  max-width: 9.5em;
+  font-size: var(--ds-display-size);
+  line-height: 0.98;
+  letter-spacing: -0.036em;
+}
+
+.ds-ground-head p {
+  max-width: 24em;
+  color: var(--ds-limestone);
+  font-size: clamp(18px, 1.5vw, 21px);
+  line-height: 1.5;
+}
+
+/* Six courses, each a step further in and closer to the one above. */
+.ds-strata {
+  margin: clamp(56px, 9vw, 152px) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ds-strata li {
+  padding-block: clamp(10px, 1vw, 16px);
+  border-top: 1px solid var(--ds-hairline);
+  font: 300 clamp(26px, 3vw, 46px) / 1.2 var(--ds-display);
+  letter-spacing: -0.024em;
+}
+
+.ds-bedrock {
+  padding-block: clamp(28px, 4vw, 64px) clamp(56px, 8vw, 128px);
+  border-top: 1px solid var(--ds-ivory);
+  font: 300 clamp(40px, 6.5vw, 104px) / 1 var(--ds-display);
+  letter-spacing: -0.038em;
+  text-wrap: balance;
+}
+
+@media (min-width: 768px) {
+  .ds-ground-head {
+    grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+    align-items: end;
+  }
+
+  .ds-strata li {
+    padding-left: calc(var(--step) * 100% / 8);
+  }
+
+  .ds-strata li:nth-child(1) {
+    --step: 0;
+  }
+  .ds-strata li:nth-child(2) {
+    --step: 1;
+  }
+  .ds-strata li:nth-child(3) {
+    --step: 2;
+  }
+  .ds-strata li:nth-child(4) {
+    --step: 3;
+  }
+  .ds-strata li:nth-child(5) {
+    --step: 4;
+  }
+  .ds-strata li:nth-child(6) {
+    --step: 5;
+  }
+}
+
+/* -------------------------------------------------------- selected work */
+.ds-exhibit-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 24px;
+  margin-bottom: clamp(28px, 3.4vw, 52px);
+}
+
+.ds-exhibit-head .ds-btn {
+  padding-inline: 0;
+}
+
+.ds-exhibit {
+  display: grid;
+  gap: clamp(72px, 10vw, 168px) var(--ds-gutter);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ds-exhibit > li {
+  width: min(var(--ds-site), calc(100% - 2 * var(--ds-margin)));
+  margin-inline: auto;
+}
+
+.ds-exhibit > li[data-frame="full"] {
+  width: 100%;
+}
+
+.ds-exhibit > li[data-frame="full"] .ds-exhibit-text {
+  margin-top: clamp(20px, 2.4vw, 36px);
+  width: min(var(--ds-site), calc(100% - 2 * var(--ds-margin)));
+  margin-inline: auto;
+}
+
+.ds-exhibit article {
+  position: relative;
+}
+
+.ds-exhibit [data-frame="tall"] .ds-frame {
+  aspect-ratio: 780 / 1120;
+}
+
+.ds-exhibit-text {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+.ds-exhibit-text p {
+  max-width: 34em;
+  margin: 0;
+}
+
+.ds-root .ds-exhibit h3 {
+  margin-bottom: 4px;
+  font-size: clamp(38px, 5vw, 76px);
+  font-weight: 300;
+  line-height: 1;
+  letter-spacing: -0.034em;
+}
+
+/* The whole project opens its case study. */
+.ds-exhibit h3 a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.ds-root :is(.ds-exhibit, .ds-ledger, .ds-home-ideas, .ds-home-journal) h3 a {
+  color: var(--ds-heading);
+  text-decoration: none;
+  background: linear-gradient(currentColor, currentColor) 0 96% / 0 1px no-repeat;
+  transition: background-size 620ms var(--ds-ease);
+}
+
+.ds-root :is(.ds-exhibit article:hover h3 a, .ds-ledger li:hover h3 a, .ds-home-ideas h3 a:hover, .ds-home-journal h3 a:hover) {
+  background-size: 100% 1px;
+}
+
+@media (min-width: 768px) {
+  .ds-exhibit > li[data-frame="full"] .ds-exhibit-text {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    column-gap: var(--ds-gutter);
+  }
+
+  .ds-exhibit > li[data-frame="full"] h3 {
+    grid-row: span 3;
+  }
+
+  .ds-exhibit > li[data-frame="full"] p {
+    grid-column: 2;
+  }
+
+  /* Tall: the phone recording on the left third, its words at the foot. */
+  .ds-exhibit > li[data-frame="tall"] article {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    column-gap: calc((100% + var(--ds-gutter)) / 12);
+    align-items: end;
+  }
+
+  /* Wide: against the right edge, words hung from the top on the left. */
+  .ds-exhibit > li[data-frame="wide"] article {
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    column-gap: var(--ds-gutter);
+    align-items: start;
+  }
+
+  .ds-exhibit > li[data-frame="wide"] .ds-frame {
+    grid-column: 2;
+    grid-row: 1;
+    /* Runs off the page on that side. */
+    margin-right: calc((min(var(--ds-site), 100vw - 2 * var(--ds-margin)) - 100vw) / 2);
+    aspect-ratio: 16 / 9;
+  }
+
+  .ds-exhibit > li[data-frame="wide"] .ds-exhibit-text {
+    grid-column: 1;
+    grid-row: 1;
+    margin-top: 0;
+    padding-right: 16px;
+  }
+
+  /* The second tall piece mirrors the first. */
+  .ds-exhibit > li[data-frame="tall"]:nth-child(4) article {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  }
+
+  .ds-exhibit > li[data-frame="tall"]:nth-child(4) .ds-frame {
+    order: 1;
+  }
+}
+
+/* -------------------------------------------------------- capabilities */
+.ds-home-capabilities {
+  border-top: 1px solid var(--ds-hairline);
+}
+
+.ds-home-capabilities > .ds-wrap {
+  display: grid;
+  gap: 40px var(--ds-gutter);
+}
+
+.ds-home-capabilities > .ds-wrap > div:first-child {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: 24px;
+}
+
+.ds-capabilities details {
+  border-top: 1px solid var(--ds-hairline);
+}
+
+.ds-capabilities details:last-child {
+  border-bottom: 1px solid var(--ds-hairline);
+}
+
+.ds-capabilities summary {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr) 20px;
+  align-items: baseline;
+  padding-block: clamp(18px, 1.9vw, 28px);
+  cursor: pointer;
+  list-style: none;
+}
+
+.ds-capabilities summary::-webkit-details-marker {
+  display: none;
+}
+
+.ds-capabilities summary > span {
+  color: var(--ds-muted);
+  font-size: 14px;
+}
+
+.ds-root .ds-capabilities h3 {
+  font-size: clamp(25px, 2.7vw, 42px);
+  font-weight: 300;
+  letter-spacing: -0.026em;
+}
+
+.ds-capabilities summary > i {
+  position: relative;
+  align-self: center;
+  width: 17px;
+  height: 17px;
+  background: linear-gradient(currentColor, currentColor) center / 100% 1px no-repeat;
+}
+
+.ds-capabilities summary > i::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(currentColor, currentColor) center / 1px 100% no-repeat;
+  transition: transform 320ms var(--ds-ease);
+}
+
+.ds-capabilities details[open] summary > i::after {
+  transform: scaleY(0);
+}
+
+.ds-capabilities details > div {
+  display: grid;
+  gap: 14px;
+  padding: 0 0 clamp(24px, 2.6vw, 40px) 40px;
+}
+
+.ds-capabilities details p {
+  max-width: 34em;
+  margin: 0;
+  font-size: clamp(17px, 1.35vw, 19px);
+}
+
+.ds-root .ds-capabilities .ds-capabilities-seen {
+  color: var(--ds-muted);
+  font-size: 15px;
+}
+
+.ds-capabilities-seen a {
+  color: var(--ds-heading);
+}
+
+@media (min-width: 1024px) {
+  .ds-home-capabilities > .ds-wrap {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  }
+}
+
+/* ------------------------------------------------------ a client's words */
+.ds-home-words {
+  padding-bottom: var(--ds-section);
+}
+
+.ds-home-words figure {
+  max-width: 62rem;
+  margin: 0 0 0 auto;
+}
+
+.ds-home-words blockquote {
+  margin: 0;
+  font: 300 clamp(28px, 3.5vw, 54px) / 1.18 var(--ds-display);
+  letter-spacing: -0.026em;
+  text-wrap: pretty;
+}
+
+.ds-home-words figcaption {
+  margin-top: 24px;
+  color: var(--ds-muted);
+}
+
+/* --------------------------------------------------------------- ideas */
+.ds-root .ds-home-ideas h2 {
+  max-width: 12em;
+}
+
+.ds-home-ideas article {
+  display: grid;
+  gap: 32px var(--ds-gutter);
+  margin-top: clamp(64px, 9vw, 144px);
+}
+
+.ds-home-ideas article > div {
+  display: grid;
+  align-content: end;
+  gap: 14px;
+}
+
+.ds-home-ideas p {
+  max-width: 32em;
+  margin: 0;
+}
+
+.ds-root .ds-home-ideas h3 {
+  font-size: clamp(30px, 3.2vw, 48px);
+  font-weight: 300;
+  line-height: 1.06;
+  letter-spacing: -0.028em;
+}
+
+.ds-home-ideas .ds-cta {
+  margin-top: clamp(48px, 6vw, 96px);
+}
+
+.ds-figure {
+  display: block;
+  width: 100%;
+  max-width: 620px;
+  height: auto;
+  fill: none;
+}
+
+.ds-figure text {
+  fill: var(--ds-heading);
+  font: 400 25px var(--ds-display);
+  letter-spacing: -0.01em;
+}
+
+.ds-figure .sheet {
+  fill: color-mix(in srgb, var(--ds-bg) 72%, transparent);
+  stroke: var(--ds-ink);
+}
+
+.ds-figure .sheet[data-base] {
+  fill: var(--ds-mark);
+}
+
+.ds-figure .rule {
+  stroke: var(--ds-graphite);
+}
+
+.ds-figure .loop {
+  stroke: var(--ds-ink);
+  stroke-dasharray: 3 5;
+}
+
+.ds-figure .point {
+  fill: var(--ds-ink);
+}
+
+.ds-figure .on-base {
+  fill: var(--ds-ivory);
+}
+
+/* Eight lines, each broken where the connection may be lost. */
+.ds-gaps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ds-gaps li {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: clamp(44px, 4vw, 58px);
+  font: 400 clamp(18px, 1.7vw, 25px) / 1.15 var(--ds-display);
+  letter-spacing: -0.01em;
+}
+
+.ds-gaps i {
+  flex: 1;
+  height: 13px;
+  min-width: 40px;
+  background: linear-gradient(var(--ds-ink), var(--ds-ink)) 0 0 / calc(50% - 5px) 1px no-repeat,
+    linear-gradient(var(--ds-ink), var(--ds-ink)) 100% 100% / calc(50% - 5px) 1px no-repeat;
+}
+
+@media (min-width: 900px) {
+  .ds-home-ideas article {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    column-gap: clamp(40px, 7vw, 112px);
+  }
+
+  .ds-home-ideas article:nth-of-type(2) {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  }
+
+  .ds-home-ideas article:nth-of-type(2) > .ds-figure {
+    order: 1;
+    justify-self: end;
+  }
+}
+
+/* ------------------------------------------------ the Savvy Perspective */
+.ds-home-journal-head {
+  display: grid;
+  gap: 16px var(--ds-gutter);
+  margin-bottom: 40px;
+}
+
+.ds-home-journal-head p {
+  max-width: 28em;
+  margin: 0;
+}
+
+.ds-home-journal ul {
+  display: grid;
+  margin: 0 0 24px;
+  padding: 0;
+  list-style: none;
+}
+
+.ds-home-journal li {
+  display: grid;
+  align-content: start;
+  gap: 12px;
+  padding-block: 24px;
+  border-top: 1px solid var(--ds-hairline);
+}
+
+.ds-home-journal li p {
+  max-width: 34em;
+  margin: 0;
+}
+
+.ds-root .ds-home-journal [data-lead] h3 {
+  font-size: clamp(38px, 5vw, 76px);
+  font-weight: 300;
+  line-height: 1;
+  letter-spacing: -0.034em;
+}
+
+@media (min-width: 1024px) {
+  .ds-home-journal-head {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    align-items: end;
+  }
+
+  .ds-home-journal ul:has(li + li) {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    column-gap: var(--ds-gutter);
+  }
+
+  .ds-home-journal [data-lead] {
+    grid-row: span 3;
+  }
+}
+
+/* ---------------------------------------------------------- the author */
+.ds-home-author > .ds-wrap {
+  display: grid;
+  gap: 40px var(--ds-gutter);
+}
+
+.ds-home-author > .ds-wrap > div {
+  display: grid;
+  align-content: end;
+  justify-items: start;
+  gap: 20px;
+}
+
+.ds-home-author p {
+  max-width: 34em;
+  margin: 0;
+}
+
+.ds-root .ds-home-author h2 {
+  max-width: 11em;
+}
+
+@media (min-width: 900px) {
+  .ds-home-author > .ds-wrap {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    column-gap: calc((100% + var(--ds-gutter)) / 12);
+  }
+}
+
+/* --------------------------------------------------------- the enquiry */
+.ds-home-close > .ds-wrap {
+  display: grid;
+  gap: 40px var(--ds-gutter);
+}
+
+.ds-root .ds-home-close h2 {
+  max-width: 9em;
+  font-size: var(--ds-display-size);
+  line-height: 0.98;
+  letter-spacing: -0.036em;
+}
+
+.ds-home-close .ds-wrap > div {
+  display: grid;
+  justify-items: start;
+  gap: 24px;
+}
+
+@media (min-width: 1024px) {
+  .ds-home-close > .ds-wrap {
+    grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+    align-items: end;
+  }
+}

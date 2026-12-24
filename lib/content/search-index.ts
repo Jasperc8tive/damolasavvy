@@ -48,6 +48,7 @@ const CODE_PAGES: PageRecord[] = [
   page("/learn/", "Learn", "Understand customers, communicate value and make more intentional digital decisions."),
   page("/apply/", "Apply", "Educational tools, selected work and opportunities for professional collaboration."),
   page("/start-here/", "Start here", "Begin with the foundations, connect the disciplines, then apply the principles."),
+  page("/expertise/", "Expertise", "Website architecture, brand and strategic thinking, search and digital growth, and consumer and conversion intelligence."),
   page("/about/", "About Damola", "The person, the professional practice and the thinking behind DamolaSavvy."),
   page("/contact/", "Contact", "How to reach Damola about DamolaSavvy, a research question or your digital strategy."),
   page("/perspectives/", "The Savvy Perspective", "Original essays on people, brands and business growth."),

@@ -1,19 +1,22 @@
 /**
- * Selected Work. Layout and drawings: Damola's website source package; the
- * projects are the approved case studies, with role and scope only (D4).
+ * Selected Work: an animated showcase of the websites, then the other approved
+ * case studies. Role and scope only (D4); motion stays within D12.
  */
+import "@/styles/ds/showcase.css";
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Button } from "@/components/ds/Button";
 import { Section, Wrap } from "@/components/ds/Layout";
 import { Lead, Meta, Note } from "@/components/ds/Text";
 import { Breadcrumbs } from "@/components/content/Breadcrumbs";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { DecisionField, WorkPlate, byPlate } from "@/components/site/Artwork";
-import { Arrow, Eyebrow, ProjectCard, SplitHeading } from "@/components/site/Editorial";
-import { ProjectFinder } from "@/components/site/ProjectFinder";
+import { WorkPlate, byPlate } from "@/components/site/Artwork";
+import { Cta, SplitHeading } from "@/components/site/Editorial";
+import { Showcase } from "@/components/site/Showcase";
 import { getRenderable } from "@/lib/content/loader";
 import { liveRoutes } from "@/lib/ds/live";
+import { videoSources } from "@/lib/ds/recording";
+import { SHOWCASE, SHOWCASE_FIELDS, type ShowcaseField } from "@/lib/ds/showcase";
 import { breadcrumbLd, collectionLd } from "@/lib/seo/jsonld";
 import { pageMetadata } from "@/lib/seo/metadata";
 
@@ -31,13 +34,15 @@ const METHOD = [
   { meta: "04 / Evidence", title: "Learn.", text: "Separate observations, outcomes and open questions." },
 ];
 
-const two = (n: number) => String(n).padStart(2, "0");
-
 export default function WorkIndex() {
   const items = byPlate(getRenderable("work"));
   if (!items.length) notFound();
-  const featured = items.find((e) => e.slug === "total-blinds");
-  const sectors = new Set(items.map((e) => e.data.industry));
+  const sites = SHOWCASE.flatMap(({ slug, field, trim }) => {
+    const entry = items.find((e) => e.slug === slug);
+    return entry ? [{ entry, field, trim }] : [];
+  });
+  const others = items.filter((e) => !sites.some((s) => s.entry === e));
+  const fields = (Object.keys(SHOWCASE_FIELDS) as ShowcaseField[]).filter((f) => sites.some((s) => s.field === f));
   const trail = [
     { name: "Home", path: "/" },
     { name: TITLE, path: "/work/" },
@@ -46,95 +51,67 @@ export default function WorkIndex() {
   return (
     <>
       <JsonLd data={[collectionLd({ path: "/work/", name: TITLE, description: DESCRIPTION }), breadcrumbLd(trail)]} />
-      <Section aria-labelledby="work-title" className="!pt-8">
+      <Section aria-labelledby="work-title" className="ds-page-open">
         <Wrap>
           <Breadcrumbs trail={trail} />
-          <div className="ds-opening">
-            <div>
-              <Eyebrow>{TITLE}</Eyebrow>
-              <h1 id="work-title" className="ds-hero-title mt-6">
-                Thinking through <em>real businesses.</em>
-              </h1>
-              <Lead className="mt-6">{DESCRIPTION}</Lead>
-              <div className="ds-row mt-8">
-                <Button href="#projects">
-                  Explore the projects <Arrow to="down" />
-                </Button>
-              </div>
-              <dl className="ds-counts">
-                <div>
-                  <dt>{items.length === 1 ? "Project" : "Projects"}</dt>
-                  <dd>{two(items.length)}</dd>
-                </div>
-                <div>
-                  <dt>{sectors.size === 1 ? "Sector" : "Sectors"}</dt>
-                  <dd>{two(sectors.size)}</dd>
-                </div>
-                <div>
-                  <dt>Connected approach</dt>
-                  <dd>01</dd>
-                </div>
-              </dl>
-            </div>
-            <figure className="ds-plate">
-              <DecisionField />
-              <figcaption className="ds-note">
-                <span>The architecture of professional practice</span>
-                <span>Conceptual illustration</span>
-              </figcaption>
-            </figure>
-          </div>
+          <h1 id="work-title">Thinking through real businesses.</h1>
+          <Lead>{DESCRIPTION}</Lead>
         </Wrap>
       </Section>
 
-      {featured ? (
-        <Section tone="dark" aria-labelledby="featured">
+      {sites.length ? (
+        <Section aria-labelledby="websites" className="ds-show-section">
           <Wrap>
-            <div className="ds-opening">
-              <div className="border border-[var(--ds-hairline)]">
-                <WorkPlate slug={featured.slug} />
-              </div>
-              <div className="grid justify-items-start gap-5">
-                <Eyebrow>Featured case study / {featured.data.title}</Eyebrow>
-                <h2 id="featured" className="ds-title">
-                  Make the choice easier.
-                </h2>
-                <p className="ds-lead">{featured.data.description}</p>
-                <p className="ds-status-line">{featured.data.role}</p>
-                <Button href={featured.href} variant="outline">
-                  <span>
-                    Read the case study<span className="sr-only">: {featured.data.title}</span>
-                  </span>
-                  <Arrow />
-                </Button>
-              </div>
-            </div>
+            <h2 id="websites" className="sr-only">
+              Websites
+            </h2>
+            <Showcase
+              fields={fields.map((id) => ({ id, label: SHOWCASE_FIELDS[id] }))}
+              items={sites.map(({ entry: { slug, href, data }, field, trim }, i) => ({
+                slug,
+                field,
+                trim,
+                href,
+                title: data.title,
+                description: data.description,
+                industry: data.industry,
+                role: data.role,
+                liveUrl: data.liveUrl,
+                recording: data.video
+                  ? { sources: videoSources(data.video, { half: i > 0 && i < sites.length - 1 }), poster: data.poster }
+                  : undefined,
+                drawing: <WorkPlate slug={slug} />,
+              }))}
+            />
           </Wrap>
         </Section>
       ) : null}
 
-      <Section aria-labelledby="projects">
-        <Wrap>
-          <SplitHeading
-            id="projects"
-            eyebrow="Project directory"
-            title="Practice across industries."
-            lead="Explore selected projects by sector or area of practice."
-          />
-          <ProjectFinder
-            projects={items.map((entry, i) => ({
-              id: entry.slug,
-              name: `${entry.data.title} ${entry.data.description} ${entry.data.role}`,
-              sector: entry.data.industry,
-              practice: entry.data.scope,
-              card: <ProjectCard entry={entry} index={i} scope />,
-            }))}
-          />
-          <Note className="mt-10">Conceptual illustrations, not project photographs.</Note>
-        </Wrap>
-      </Section>
+      {others.length ? (
+        <Section aria-labelledby="more" className="ds-more-work">
+          <Wrap>
+            <SplitHeading
+              id="more"
+              eyebrow="Beyond the build"
+              title="Strategy, search and content."
+              lead="Projects where my part was mainly strategy, search and content."
+            />
+            <ul className="ds-ledger">
+              {others.map(({ slug, href, data }) => (
+                <li key={slug}>
+                  <h3>
+                    <Link href={href}>{data.title}</Link>
+                  </h3>
+                  <p>{data.industry}</p>
+                  <p>{data.role}</p>
+                </li>
+              ))}
+            </ul>
+          </Wrap>
+        </Section>
+      ) : null}
 
-      <Section tone="dark" aria-labelledby="method">
+      <Section tone="quiet" aria-labelledby="method">
         <Wrap>
           <SplitHeading
             id="method"
@@ -157,25 +134,16 @@ export default function WorkIndex() {
         </Wrap>
       </Section>
 
-      <Section tone="quiet" aria-labelledby="collaborate">
+      <Section aria-labelledby="collaborate">
         <Wrap>
           <div className="ds-opening">
-            <div>
-              <Eyebrow>Professional collaboration</Eyebrow>
-              <h2 id="collaborate" className="ds-title mt-4">
-                Build what matters.
-              </h2>
-            </div>
+            <h2 id="collaborate">Build what matters.</h2>
             <div className="grid gap-6">
               <p className="ds-lead">
                 Work with Damola on connecting customer understanding, brand communication, discovery and digital
                 experience. Start by identifying the business decision you need to make.
               </p>
-              <div className="ds-row">
-                <Button href={liveRoutes().has("/advisory/") ? "/advisory/" : "/contact/"}>
-                  Work with me <Arrow />
-                </Button>
-              </div>
+              <Cta href={liveRoutes().has("/advisory/") ? "/advisory/" : "/contact/"}>Start a conversation</Cta>
             </div>
           </div>
         </Wrap>

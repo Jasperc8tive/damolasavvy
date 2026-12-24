@@ -20,7 +20,7 @@ test.describe("framework pages", () => {
       await expectValidJsonLd(page);
     }
     const header = page.locator("header.ds-header");
-    await header.getByRole("button", { name: "Learn" }).click();
+    await header.getByRole("button", { name: "Menu" }).click();
     for (const name of ["Frameworks", "Digital Disconnect Theory", "Connected Growth Framework"]) {
       await expect(header.getByRole("link", { name, exact: true })).toBeVisible();
     }
@@ -114,10 +114,10 @@ test.describe("framework pages", () => {
     await expect(dialog.getByLabel("01. Proposed brand claim")).toHaveValue("");
   });
 
-  test("without JavaScript every interface is readable", async ({ browser }) => {
-    const context = await browser.newContext({ javaScriptEnabled: false });
+  test("without JavaScript every interface is readable", async ({ browser, baseURL }) => {
+    const context = await browser.newContext({ javaScriptEnabled: false, baseURL });
     const page = await context.newPage();
-    await page.goto(`http://localhost:3101${THEORY}`);
+    await page.goto(THEORY);
     await expect(page.locator(".ds-explorer-panel:visible")).toHaveCount(8);
     await context.close();
   });

@@ -30,7 +30,7 @@ yarn-error.log*
 next-env.d.ts
 
 # raw media — kept on disk, never committed (decision D8, 2026-12-17).
-# Optimised, web-ready video lives in public/videos/.
+# Optimised, web-ready video lives in public/projects/.
 /Assets/Live Completed Projects/
 /Assets/Selected Work in Development/
 /Trion website.mp4
@@ -44,3 +44,7 @@ next-env.d.ts
 # fixture build (npm run build:fixtures)
 /.next-fixtures/
 /.fixtures-content/
+
+# brand strategy and reference boards: this repository is public (24 December 2026)
+/brand/
+/references/
