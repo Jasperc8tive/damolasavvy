@@ -2,7 +2,7 @@
 
 The website of **DamolaSavvy**, the knowledge platform of Damola Savvy (Damola Doyin Felix), Brand & Digital Growth Architect.
 
-> **Status (24 December 2026):** the platform is live from `main` at https://damolasavvy.vercel.app. The redesign (decisions D17 and D18) is on `redesign/kola-silk`, waiting for Damola's approval. See `DECISIONS.md`, `CLAUDE.md` and `docs/PRODUCTION_HANDOVER.md`.
+> **Status (24 December 2026):** live from `main` at https://damolasavvy.vercel.app, with the redesign in decisions D17 and D18. See `DECISIONS.md`, `CLAUDE.md` and `docs/PRODUCTION_HANDOVER.md`.
 
 ## Stack
 - Next.js 15 (App Router) · React 19 · TypeScript
