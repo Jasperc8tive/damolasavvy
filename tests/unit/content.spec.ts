@@ -158,7 +158,8 @@ test.describe("publication gate", () => {
       expect(() => loadAll(type)).not.toThrow();
     }
     expect(loadAll("perspectives").map((e) => e.slug)).toContain("draft-gate-check");
-    expect(getPublic("perspectives").map((e) => e.data.id).sort()).toEqual(["DS-BW-001", "DS-DD-001", "DS-HP-001", "DS-MB-001", "DS-PS-001", "DS-SP-001", "DS-SP-004", "DS-SP-005", "DS-VI-001"]);
+    expect(getPublic("perspectives").map((e) => e.data.id).sort()).toEqual(["DS-BW-001", "DS-CD-001", "DS-CI-001", "DS-DD-001", "DS-HP-001", "DS-MB-001", "DS-PS-001", "DS-SP-001", "DS-SP-002", "DS-SP-004", "DS-SP-005", "DS-VI-001"]);
+    expect(getPublic("insights").map((e) => e.data.id).sort()).toEqual(["DS-HP-002", "DS-HP-003", "DS-MB-002"]);
     expect(getPublic("resources")).toHaveLength(2);
     expect(loadAll("frameworks").map((e) => e.href).sort()).toEqual(["/frameworks/connected-growth/", "/research/digital-disconnect/"]);
     expect(getPublic("frameworks")).toHaveLength(2);

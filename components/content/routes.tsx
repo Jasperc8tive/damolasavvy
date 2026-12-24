@@ -7,10 +7,11 @@ import { notFound } from "next/navigation";
 import { Section, Wrap } from "@/components/ds/Layout";
 import { Lead, Meta } from "@/components/ds/Text";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { classification, getRenderable, getRenderableBySlug } from "@/lib/content/loader";
+import { byNewest, classification, getRenderable, getRenderableBySlug } from "@/lib/content/loader";
 import { breadcrumbLd, collectionLd } from "@/lib/seo/jsonld";
 import { pageMetadata } from "@/lib/seo/metadata";
 import { renderOgImage } from "@/lib/seo/og";
+import { SectionHeading } from "@/components/site/Blocks";
 import { Breadcrumbs } from "./Breadcrumbs";
 import { PublicationList, PublicationView } from "./PublicationView";
 
@@ -24,7 +25,7 @@ const SECTION = {
   },
   insights: {
     title: "Knowledge Library",
-    description: "Notes, insights and essays across the twelve DamolaSavvy editorial series.",
+    description: "Insights and essays across the DamolaSavvy editorial series.",
   },
 } as const;
 
@@ -72,10 +73,14 @@ export function indexMetadata(type: PubType): Metadata {
   return pageMetadata({ ...SECTION[type], path: `/${type}/`, noindex: !items.some((e) => e.isPublic) });
 }
 
-/** Archive page. Renders 404 when it has nothing to show (no empty archives). */
+/**
+ * Archive page. Renders 404 when it has nothing to show (no empty archives).
+ * The Knowledge Library holds every published piece: insights, then essays.
+ */
 export function IndexPage({ type }: { type: PubType }) {
-  const items = getRenderable(type);
+  const items = getRenderable(type).sort(byNewest);
   if (!items.length) notFound();
+  const essays = type === "insights" ? getRenderable("perspectives").sort(byNewest) : [];
   const { title, description } = SECTION[type];
   const trail = [
     { name: "Home", path: "/" },
@@ -92,11 +97,28 @@ export function IndexPage({ type }: { type: PubType }) {
           <Lead className="mt-6">{description}</Lead>
         </Wrap>
       </Section>
-      <Section aria-label={title}>
-        <Wrap>
-          <PublicationList items={items} />
-        </Wrap>
-      </Section>
+      {essays.length ? (
+        <>
+          <Section aria-labelledby="insights">
+            <Wrap>
+              <SectionHeading id="insights" eyebrow="A focused argument" title="Insights." />
+              <PublicationList items={items} headingLevel={3} />
+            </Wrap>
+          </Section>
+          <Section aria-labelledby="essays">
+            <Wrap>
+              <SectionHeading id="essays" eyebrow="A developed perspective" title="Essays." />
+              <PublicationList items={essays} headingLevel={3} />
+            </Wrap>
+          </Section>
+        </>
+      ) : (
+        <Section aria-label={title}>
+          <Wrap>
+            <PublicationList items={items} />
+          </Wrap>
+        </Section>
+      )}
     </>
   );
 }

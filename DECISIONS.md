@@ -18,6 +18,7 @@ Full audit and roadmap: `C:\Jasper\DamolaSavvy\IMPLEMENTATION_PLAN.md` (outside 
 | D20 | **The approved essays are published now.** Damola asked for all written content to go on the website (24 December 2026). Six approved essays went live together, ahead of the 7 January 2027 plan (D9). Essays still awaiting approval stay off the site. |
 | D21 | **Three more essays and two worksheets are published.** Approved by Damola on 24 December 2026. Worksheets with guidance live at `/resources/`; the editable sheets stay on the Connected Growth Framework page. |
 | D22 | **The Value Translation Ladder follows the essay.** Feature, Function, Circumstance and Meaning, with "Evidence and limitations" as a fifth field (24 December 2026). It replaces Product feature, Functional benefit, and Customer outcome and meaning. |
+| D23 | **Three more essays, and the first three insights.** Approved by Damola on 24 December 2026. The insights open the Knowledge Library at `/insights/`, which lists every published insight and essay. Its description no longer says "twelve" series, because not all of them have a published piece yet. |
 
 ## 2026-12-17
 
