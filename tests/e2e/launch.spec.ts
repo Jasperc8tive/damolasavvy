@@ -17,10 +17,12 @@ const RESEARCH_PAGES = ["/research/", "/research/nigerian-digital-disconnect-stu
 const TOOL_PAGES = ["/tools/digital-alignment-self-assessment/"];
 
 /** The published essays, in reading order, and the archives they open. */
-const ESSAYS = ["growth-begins-with-understanding-people", "the-human-behind-a-google-search", "a-website-can-be-beautiful-and-still-misunderstand-its-visitors", "the-digital-disconnect", "the-audience-you-think-you-know", "what-are-you-really-selling", "a-brand-promise-is-a-commercial-responsibility", "design-narrow-reach-wide", "satisfaction-is-not-the-end-of-wanting"].map((s) => `/perspectives/${s}/`);
-const SERIES_PAGES = ["the-savvy-perspective", "the-psychology-of-search", "beyond-the-beautiful-website", "the-digital-disconnect", "the-human-behind-the-purchase", "what-are-you-really-selling", "the-meaning-of-brands"].map((s) => `/insights/series/${s}/`);
+const ESSAYS = ["growth-begins-with-understanding-people", "the-human-behind-a-google-search", "a-website-can-be-beautiful-and-still-misunderstand-its-visitors", "the-digital-disconnect", "the-audience-you-think-you-know", "what-are-you-really-selling", "a-brand-promise-is-a-commercial-responsibility", "your-content-calendar-is-not-your-content-strategy", "the-knowledge-already-inside-your-business", "introducing-the-connected-growth-framework", "design-narrow-reach-wide", "satisfaction-is-not-the-end-of-wanting"].map((s) => `/perspectives/${s}/`);
+const SERIES_PAGES = ["the-savvy-perspective", "the-psychology-of-search", "beyond-the-beautiful-website", "the-digital-disconnect", "the-human-behind-the-purchase", "what-are-you-really-selling", "the-meaning-of-brands", "content-with-intent", "connect-the-dots-with-damola"].map((s) => `/insights/series/${s}/`);
+/** The published insights, in the order the Knowledge Library lists them. */
+const INSIGHTS = ["two-selling-ideas-that-failed-their-tests", "too-much-choice-is-not-always-the-problem", "before-you-make-a-bigger-claim"].map((s) => `/insights/${s}/`);
 const RESOURCES = ["/resources/customer-intelligence-canvas/", "/resources/customer-question-content-matrix/"];
-const ESSAY_PAGES = ["/perspectives/", ...ESSAYS, ...SERIES_PAGES, "/resources/", ...RESOURCES];
+const ESSAY_PAGES = ["/perspectives/", ...ESSAYS, "/insights/", ...INSIGHTS, ...SERIES_PAGES, "/resources/", ...RESOURCES];
 
 async function internalLinks(page: Page): Promise<string[]> {
   const hrefs = await page.locator("a[href]").evaluateAll((as) => as.map((a) => (a as HTMLAnchorElement).href));
@@ -49,7 +51,7 @@ test.describe("launch pages", () => {
     test.slow(); // Visits every page in turn, so one page's time limit is too short.
     const seen = new Set<string>();
     const queue = ["/"];
-    while (queue.length && seen.size < 60) {
+    while (queue.length && seen.size < 90) {
       const path = queue.shift()!;
       if (seen.has(path)) continue;
       seen.add(path);
@@ -74,10 +76,10 @@ test.describe("launch pages", () => {
     await page.goto("/");
     await page.locator("header.ds-header").getByRole("button", { name: "Menu" }).click();
     const menu = page.getByRole("dialog", { name: "Menu" });
-    for (const name of ["Work", "Expertise", "Thinking", "About", "Start a conversation", "Think", "Perspectives", "Research", "Learn", "Start Here", "Frameworks", "Digital Disconnect Theory", "Connected Growth Framework", "Apply", "Resources", "Selected Work", "Self-assessment", "Advisory", "Search", "Contact"]) {
+    for (const name of ["Work", "Expertise", "Thinking", "About", "Start a conversation", "Think", "Perspectives", "Knowledge Library", "Research", "Learn", "Start Here", "Frameworks", "Digital Disconnect Theory", "Connected Growth Framework", "Apply", "Resources", "Selected Work", "Self-assessment", "Advisory", "Search", "Contact"]) {
       await expect(menu.getByRole("link", { name, exact: true })).toBeVisible();
     }
-    for (const missing of ["Newsletter", "Knowledge Library", "Conversations"]) {
+    for (const missing of ["Newsletter", "Conversations"]) {
       await expect(page.getByRole("link", { name: missing, exact: true })).toHaveCount(0);
     }
     await page.keyboard.press("Escape");
@@ -285,8 +287,9 @@ test.describe("launch pages", () => {
 
     const box = page.getByLabel("Search the website");
     await box.fill("skirttique");
-    await expect(results).toHaveCount(1);
-    await expect(results.getByRole("link")).toHaveAttribute("href", "/work/skirttique/");
+    // Title matches come first, then pages that only mention the name.
+    await expect(results.getByRole("link", { name: "What are you really selling?" })).toBeVisible();
+    await expect(results.first().getByRole("link")).toHaveAttribute("href", "/work/skirttique/");
     // "Semi-structured interviews" appears only inside the study.
     await box.fill("interviews");
     await expect(results.getByRole("link", { name: "The Nigerian Digital Disconnect Study" })).toBeVisible();
@@ -305,8 +308,15 @@ test.describe("launch pages", () => {
     }
   });
 
-  test("each essay has one standout quote, its sources or note, and no internal file codes", async ({ page }) => {
-    for (const p of ESSAYS) {
+  test("the Knowledge Library lists every insight, then every essay", async ({ page }) => {
+    await page.goto("/insights/");
+    const hrefs = await page.locator("main article a[href], main li a[href]").evaluateAll((as) => as.map((a) => a.getAttribute("href") ?? ""));
+    const pieces = [...new Set(hrefs)].filter((h) => /^\/(insights|perspectives)\/[a-z-]+\/$/.test(h));
+    expect(pieces).toEqual([...INSIGHTS, ...ESSAYS]);
+  });
+
+  test("each essay and insight has one standout quote, its sources or note, and no internal file codes", async ({ page }) => {
+    for (const p of [...ESSAYS, ...INSIGHTS]) {
       await page.goto(p);
       await expect(page.locator("main blockquote strong"), p).toHaveCount(1);
       await expect(page.locator("main"), p).toContainText("Editorial note:");
@@ -328,16 +338,22 @@ test.describe("launch pages", () => {
     for (const p of RESOURCES) await expect(page.locator(`main a[href="${p}"]`)).toHaveCount(1);
   });
 
-  test("essays pass accessibility checks and fit a phone", async ({ page }) => {
-    test.slow();
-    await page.setViewportSize({ width: 320, height: 700 });
-    for (const p of [...ESSAYS, "/perspectives/", "/start-here/", "/resources/", ...RESOURCES]) {
-      await page.goto(p);
-      const { violations } = await (await axe(page)).withTags(["wcag2a", "wcag2aa", "wcag21aa"]).analyze();
-      expect(violations.filter((v) => v.impact === "serious" || v.impact === "critical").map((v) => `${p}: ${v.id}`)).toEqual([]);
-      expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), p).toBeLessThanOrEqual(0);
-    }
-  });
+  // Two groups, so that neither runs out of time as the library grows.
+  for (const [group, paths] of [
+    ["essays", ESSAYS],
+    ["insights, lists and worksheets", [...INSIGHTS, "/insights/", "/perspectives/", "/start-here/", "/resources/", ...RESOURCES]],
+  ] as const) {
+    test(`${group} pass accessibility checks and fit a phone`, async ({ page }) => {
+      test.slow();
+      await page.setViewportSize({ width: 320, height: 700 });
+      for (const p of paths) {
+        await page.goto(p);
+        const { violations } = await (await axe(page)).withTags(["wcag2a", "wcag2aa", "wcag21aa"]).analyze();
+        expect(violations.filter((v) => v.impact === "serious" || v.impact === "critical").map((v) => `${p}: ${v.id}`)).toEqual([]);
+        expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), p).toBeLessThanOrEqual(0);
+      }
+    });
+  }
 
   test("the author portrait is Damola's own photograph", async ({ page }) => {
     for (const p of ["/", "/about/"]) {

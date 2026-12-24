@@ -184,8 +184,8 @@ export function getRenderableBySlug<T extends ContentType>(type: T, slug: string
   return getRenderable(type, opts).find((e) => e.slug === slug);
 }
 
-/** Reading order for essays published on the same day (Stage 11 calendar order). */
-const READING_ORDER = ["DS-SP-001", "DS-PS-001", "DS-BW-001", "DS-DD-001", "DS-HP-001", "DS-VI-001", "DS-MB-001", "DS-SP-004", "DS-SP-005"];
+/** Reading order for essays and insights published on the same day (Stage 11 calendar order). */
+const READING_ORDER = ["DS-SP-001", "DS-PS-001", "DS-BW-001", "DS-DD-001", "DS-HP-001", "DS-VI-001", "DS-MB-001", "DS-CI-001", "DS-SP-002", "DS-CD-001", "DS-SP-004", "DS-SP-005", "DS-HP-002", "DS-HP-003", "DS-MB-002"];
 
 /** Newest first; essays from the same day keep the reading order. */
 export function byNewest(a: Entry<"perspectives" | "insights">, b: Entry<"perspectives" | "insights">): number {
