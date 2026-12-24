@@ -314,6 +314,27 @@ test.describe("launch pages", () => {
     await expect(page.locator("main")).toContainText("Thirteen essays, in four parts.");
   });
 
+  test("the self-assessment shows a real project at each step, or says why not", async ({ page, request }) => {
+    await page.goto(TOOL_PAGES[0]);
+    await page.getByRole("button", { name: "Begin self-assessment" }).click();
+    await page.getByRole("button", { name: "Start questions" }).click();
+    const main = page.locator("main");
+    for (let step = 1; step <= 8; step++) {
+      for (const i of [0, 1]) await main.locator("fieldset").nth(i).getByRole("radio").first().check();
+      await main.getByText(step < 8 ? "See a real project" : "Why there is no example here").click();
+      await expect(main.getByText("In your business:")).toBeVisible();
+      const link = main.getByRole("link", { name: /^Read the case study/ });
+      await expect(link).toHaveCount(step < 8 ? 1 : 0);
+      if (step < 8) expect((await request.get((await link.getAttribute("href"))!)).status()).toBe(200);
+      await expect(main).not.toContainText(/hypothetical/i);
+      if (step === 1) {
+        const { violations } = await (await axe(page)).withTags(["wcag2a", "wcag2aa", "wcag21aa"]).analyze();
+        expect(violations).toEqual([]);
+      }
+      if (step < 8) await main.getByRole("button", { name: "Next interface" }).click();
+    }
+  });
+
   test("the hub pages lead into the published pieces", async ({ page }) => {
     for (const [p, section, links] of [["/learn/", "subjects", 13], ["/think/", "questions", 5], ["/apply/", "noticing", 12]] as const) {
       await page.goto(p);

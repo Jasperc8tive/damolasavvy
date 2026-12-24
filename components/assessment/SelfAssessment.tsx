@@ -42,7 +42,8 @@ let session: Session | null = null;
 const two = (n: number) => String(n).padStart(2, "0");
 const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
 
-export type AssessmentLinks = { theory?: string; framework?: string };
+/** Links to live pages only. `work` maps a case study's slug to its page and client. */
+export type AssessmentLinks = { theory?: string; framework?: string; work: Record<string, { href: string; client: string }> };
 
 export function SelfAssessment({ data, links }: { data: Assessment; links: AssessmentLinks }) {
   const { interfaces } = data;
@@ -274,6 +275,7 @@ export function SelfAssessment({ data, links }: { data: Assessment; links: Asses
     );
   } else if (stage < REVIEW) {
     const p = interfaces[stage];
+    const study = p.project ? links.work[p.project] : undefined;
     screen = (
       <>
         <Meta>
@@ -309,8 +311,25 @@ export function SelfAssessment({ data, links }: { data: Assessment; links: Asses
             </fieldset>
           );
         })}
-        <Accordion key={p.name} className="mt-9" summary="See an illustrative business example">
-          <p>{p.example} This is hypothetical, not a finding.</p>
+        <Accordion key={p.name} className="mt-9" summary={p.project ? "See a real project" : "Why there is no example here"}>
+          <div className="grid gap-3">
+            <p>{p.example}</p>
+            <p>
+              <strong>In your business:</strong> {p.question}
+            </p>
+            {p.project ? (
+              <Note>
+                These examples come from published case studies. They claim no results, and they are not model answers.
+              </Note>
+            ) : null}
+            {study ? (
+              <p>
+                <Link href={study.href}>
+                  Read the case study<span className="sr-only">: {study.client}</span>
+                </Link>
+              </p>
+            ) : null}
+          </div>
         </Accordion>
         <div role="alert">{error ? <p className="ds-error">{error}</p> : null}</div>
         <Controls>

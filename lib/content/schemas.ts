@@ -367,6 +367,9 @@ export const toolSchema = z
           intro: text,
           prompts: z.array(z.object({ text, hint: text }).strict()).length(2),
           example: text,
+          /** Slug of the case study the example comes from; none when no project fits. */
+          project: text.optional(),
+          question: text,
           operations: z.array(z.enum(CGF_OPERATIONS)).min(1),
           tools: z.array(text).min(1),
           action: text,
