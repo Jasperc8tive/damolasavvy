@@ -17,6 +17,7 @@ Full audit and roadmap: `C:\Jasper\DamolaSavvy\IMPLEMENTATION_PLAN.md` (outside 
 | D19 | **Five movements added to D17.** Damola approved these (24 December 2026). A client website opens into its case study; large headlines rise line by line; work images open like a shutter; the layers under the homepage are laid one at a time; pointing at one website quiets the others. D12 still holds: no loading screens, custom cursors, marquees, blur-in text or counting numbers, nothing loops for decoration, and scrolling is never taken over. |
 | D20 | **The approved essays are published now.** Damola asked for all written content to go on the website (24 December 2026). Six approved essays went live together, ahead of the 7 January 2027 plan (D9). Essays still awaiting approval stay off the site. |
 | D21 | **Three more essays and two worksheets are published.** Approved by Damola on 24 December 2026. Worksheets with guidance live at `/resources/`; the editable sheets stay on the Connected Growth Framework page. |
+| D22 | **The Value Translation Ladder follows the essay.** Feature, Function, Circumstance and Meaning, with "Evidence and limitations" as a fifth field (24 December 2026). It replaces Product feature, Functional benefit, and Customer outcome and meaning. |
 
 ## 2026-12-17
 
