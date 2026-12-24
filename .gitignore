@@ -44,3 +44,7 @@ next-env.d.ts
 # fixture build (npm run build:fixtures)
 /.next-fixtures/
 /.fixtures-content/
+
+# brand strategy and reference boards: this repository is public (24 December 2026)
+/brand/
+/references/
