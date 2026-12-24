@@ -40,6 +40,14 @@ test.describe("framework pages", () => {
     }
   });
 
+  test("examples come from real projects, and claim no result", async ({ page }) => {
+    for (const p of [THEORY, FRAMEWORK]) {
+      await page.goto(p);
+      await expect(page.locator("main"), p).not.toContainText(/hypothetical (example|business|implementation|Nigerian)|If I owned|flooring/i);
+      await expect(page.locator("main"), p).toContainText(/no results are claimed/);
+    }
+  });
+
   test("the eight interfaces keep their order and open one at a time", async ({ page }) => {
     await page.goto(THEORY);
     const buttons = page.locator("ol.ds-explorer .ds-explorer-btn");
@@ -50,7 +58,7 @@ test.describe("framework pages", () => {
       await page.keyboard.press("Enter");
       await expect(buttons.nth(i)).toHaveAttribute("aria-expanded", "true");
       await expect(page.locator(".ds-explorer-panel:visible")).toHaveCount(1);
-      await expect(page.getByRole("region", { name })).toContainText("Hypothetical example");
+      await expect(page.getByRole("region", { name })).toContainText("In a real project");
     }
   });
 

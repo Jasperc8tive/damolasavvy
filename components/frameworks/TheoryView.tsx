@@ -127,7 +127,7 @@ export function TheoryView({ entry, data }: { entry: Entry<"frameworks">; data: 
                     items={[
                       ["Possible signal", f.signal],
                       ["Evidence to investigate", f.evidence],
-                      ["Hypothetical example", f.example],
+                      ["In a real project", f.example],
                     ]}
                   />
                 </>
@@ -166,21 +166,21 @@ export function TheoryView({ entry, data }: { entry: Entry<"frameworks">; data: 
           <SectionHeading
             id="applications"
             number={next()}
-            eyebrow="Illustrative application"
+            eyebrow="Real projects"
             title={applications.title}
             lead={applications.lead}
           />
           <Tabs
-            label="Hypothetical business situations"
+            label="Real projects"
             items={applications.scenarios.map((s, i) => ({
               id: `scenario-${i + 1}`,
-              label: s.sector,
+              label: s.project,
               content: (
                 <div className="ds-panel ds-quiet grid items-start gap-8 md:!p-8 lg:grid-cols-2 lg:gap-12">
                   <ScenarioDrawing />
                   <div className="grid content-start gap-4">
                     <Meta>
-                      Scenario {two(i + 1)} / {s.sector}
+                      {s.sector} / {s.project}
                     </Meta>
                     <h3>{s.title}.</h3>
                     <p>
@@ -188,8 +188,8 @@ export function TheoryView({ entry, data }: { entry: Entry<"frameworks">; data: 
                     </p>
                     <Facts
                       items={[
-                        ["Potential disconnect", s.disconnect],
-                        ["Possible investigation", s.investigation],
+                        ["The connection", s.connection],
+                        ["Still to find out", s.unknown],
                       ]}
                     />
                   </div>

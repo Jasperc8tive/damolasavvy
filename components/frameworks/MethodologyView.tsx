@@ -3,13 +3,14 @@
  * content/frameworks/connected-growth.mdx; only interface labels live here.
  * Always labelled as a proposed methodology: no claim of efficacy (knowledge/04).
  */
+import Link from "next/link";
 import { Button } from "@/components/ds/Button";
 import { Section, Wrap } from "@/components/ds/Layout";
 import { Alert, Meta, Note } from "@/components/ds/Text";
 import { ToolGlyph } from "@/components/site/Artwork";
 import { SectionHeading, numberer } from "@/components/site/Blocks";
 import { Arrow, ArrowLink } from "@/components/site/Editorial";
-import type { Entry } from "@/lib/content/loader";
+import { publicationBySlug, type Entry } from "@/lib/content/loader";
 import type { Methodology } from "@/lib/content/schemas";
 import { isLive } from "@/lib/ds/live";
 import { Explorer } from "./Explorer";
@@ -43,6 +44,7 @@ function Pathway({ steps }: { steps: string[] }) {
 
 export function MethodologyView({ entry, data }: { entry: Entry<"frameworks">; data: Methodology }) {
   const next = numberer();
+  const essay = publicationBySlug("introducing-the-connected-growth-framework");
   const { idea, layers, operations, tools, application, learning, system } = data;
   /** The last operation, Evolve, uses the learning register. */
   const register = operations.items[operations.items.length - 1].tool;
@@ -169,7 +171,7 @@ export function MethodologyView({ entry, data }: { entry: Entry<"frameworks">; d
                   <Facts
                     items={[
                       ["Expected working output", o.output],
-                      ["Illustrative application", o.example],
+                      ["In a real project", o.example],
                     ]}
                   />
                   <p>
@@ -230,12 +232,17 @@ export function MethodologyView({ entry, data }: { entry: Entry<"frameworks">; d
               <SectionHeading
                 id="application"
                 number={next()}
-                eyebrow="Illustrative Nigerian application"
+                eyebrow="In a real project"
                 title={application.title}
                 className="!mb-6"
               />
               <p className="mb-8 max-w-[44rem]">{application.body}</p>
               <Pathway steps={application.pathway} />
+              {essay ? (
+                <p className="mt-6">
+                  Read the full example in <Link href={essay.href}>{essay.data.title}</Link>.
+                </p>
+              ) : null}
             </div>
             <ol className="m-0 list-none p-0">
               {operations.items.map((o, i) => (
