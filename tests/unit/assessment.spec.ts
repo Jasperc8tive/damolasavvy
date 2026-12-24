@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 import { categorise, coverage, priorities, profile, uncertain, type Answer } from "@/lib/assessment";
-import { loadAll } from "@/lib/content/loader";
+import { getPublic, loadAll } from "@/lib/content/loader";
 import { toolSchema, type Assessment, type Methodology } from "@/lib/content/schemas";
 
 /** Result rules of the educational self-assessment (Board 10.20.12, knowledge/03). */
@@ -60,6 +60,17 @@ test.describe("self-assessment content", () => {
     expect(toolSchema.safeParse({ ...d, score: 0 }).success).toBe(false);
     d.interfaces.reverse();
     expect(toolSchema.safeParse(d).success).toBe(false);
+  });
+
+  test("examples come from published case studies and name the client", () => {
+    const work = getPublic("work");
+    const used = data().interfaces.filter((i) => i.project);
+    expect(used).toHaveLength(7);
+    for (const i of used) {
+      const study = work.find((w) => w.slug === i.project);
+      expect(study, i.project).toBeDefined();
+      expect(i.example).toContain(study!.data.client);
+    }
   });
 
   test("suggests only worksheets and operations the framework really has", () => {

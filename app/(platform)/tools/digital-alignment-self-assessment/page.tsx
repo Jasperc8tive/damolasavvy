@@ -10,7 +10,7 @@ import { Breadcrumbs } from "@/components/content/Breadcrumbs";
 import { Wrap } from "@/components/ds/Layout";
 import { Alert } from "@/components/ds/Text";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { getRenderableBySlug } from "@/lib/content/loader";
+import { getPublic, getRenderableBySlug } from "@/lib/content/loader";
 import { isLive } from "@/lib/ds/live";
 import { PUBLICATION_STATUSES } from "@/lib/ds/taxonomy";
 import { breadcrumbLd } from "@/lib/seo/jsonld";
@@ -50,6 +50,7 @@ export default function Page() {
         links={{
           theory: liveLink("/research/digital-disconnect/"),
           framework: liveLink("/frameworks/connected-growth/"),
+          work: Object.fromEntries(getPublic("work").map((e) => [e.slug, { href: e.href, client: e.data.client }])),
         }}
       />
     </>

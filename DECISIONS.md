@@ -20,6 +20,7 @@ Full audit and roadmap: `C:\Jasper\DamolaSavvy\IMPLEMENTATION_PLAN.md` (outside 
 | D22 | **The Value Translation Ladder follows the essay.** Feature, Function, Circumstance and Meaning, with "Evidence and limitations" as a fifth field (24 December 2026). It replaces Product feature, Functional benefit, and Customer outcome and meaning. |
 | D23 | **Three more essays, and the first three insights.** Approved by Damola on 24 December 2026. The insights open the Knowledge Library at `/insights/`, which lists every published insight and essay. Its description no longer says "twelve" series, because not all of them have a published piece yet. |
 | D24 | **Hub pages lead into published work, and framework examples are real.** Approved by Damola on 24 December 2026, with the essay DS-AL-001. Start Here is a reading path in four parts; Learn, Think and Apply link each idea, question and problem to a published piece (`lib/ds/reading.ts`). Both framework pages use published case studies instead of invented businesses, and claim no results. New essays must be placed in the reading path: a unit test checks. |
+| D25 | **The self-assessment uses real projects.** Approved by Damola on 24 December 2026. Seven steps show a published case study and link to it; Performance–Strategy says why it has none. Each step adds one reflection question, which is not answered on the page, recorded or counted. |
 
 ## 2026-12-17
 
