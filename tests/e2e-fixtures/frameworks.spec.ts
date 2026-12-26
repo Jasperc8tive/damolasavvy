@@ -136,12 +136,16 @@ test.describe("framework pages", () => {
       await page.setViewportSize({ width, height: 900 });
       for (const p of PAGES) {
         await page.goto(p);
-        if (p === FRAMEWORK) await page.getByRole("button", { name: "Open worksheet Business Reality Brief" }).click();
+        const opener = page.getByRole("button", { name: "Open worksheet Business Reality Brief" });
+        if (p === FRAMEWORK) await opener.click();
         const results = await (await axe(page)).withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"]).analyze();
         const serious = results.violations.filter((v) => v.impact === "serious" || v.impact === "critical");
         expect(serious.map((v) => `${p}: ${v.id} ${v.nodes[0]?.target}`)).toEqual([]);
         if (p === FRAMEWORK) {
           await page.keyboard.press("Escape");
+          // The pointer is on the button again, which fades to its hover colours: judge them once they are reached.
+          await opener.hover();
+          await opener.evaluate((el) => Promise.all(el.getAnimations({ subtree: true }).map((a) => a.finished)));
           const behind = await (await axe(page)).withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"]).analyze();
           expect(behind.violations.map((v) => `${p}: ${v.id} ${v.nodes[0]?.target}`)).toEqual([]);
         }
