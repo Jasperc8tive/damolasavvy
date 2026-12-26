@@ -4,6 +4,12 @@ Decisions made by Damola for the DamolaSavvy platform. Newest first within each 
 
 Full audit and roadmap: `C:\Jasper\DamolaSavvy\IMPLEMENTATION_PLAN.md` (outside this repo).
 
+## 2026-12-26
+
+| ID | Decision |
+|---|---|
+| D27 | **Damola developed the client websites, and "My role" says so.** Website development is now in the role and scope of Interior Specifics, RJ4 MedSpa, Skirttique and Total Blinds Concept; the other four websites already said it. Restination Apartments and Zyonel Academy are unchanged: their recorded work is content, search and marketing. |
+
 ## 2026-12-24
 
 | ID | Decision |
