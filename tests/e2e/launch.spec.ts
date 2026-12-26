@@ -185,6 +185,15 @@ test.describe("launch pages", () => {
     await expect.poll(() => first.evaluate((v: HTMLVideoElement) => v.paused)).toBe(true);
   });
 
+  test("every website on the work page says that Damola developed it (D27)", async ({ page }) => {
+    await page.goto("/work/");
+    const roles = await page.locator(".ds-show > li").evaluateAll((all) =>
+      all.map((li) => [...li.querySelectorAll("dl > div")].find((d) => d.querySelector("dt")?.textContent === "My role")?.querySelector("dd")?.textContent),
+    );
+    expect(roles).toHaveLength(8);
+    for (const role of roles) expect(role).toMatch(/development/i);
+  });
+
   test("expertise shows each capability with the projects whose scope records it", async ({ page }) => {
     await page.goto("/expertise/");
     await expect(page.locator(".ds-expertise h2")).toHaveText(["Website Architecture", "Brand & Strategic Thinking", "Search & Digital Growth", "Consumer & Conversion Intelligence"]);
