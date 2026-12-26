@@ -30,7 +30,7 @@ export const SHOWCASE: { slug: string; field: ShowcaseField; trim?: true }[] = [
   { slug: "rj4", field: "retail" },
   { slug: "rj4-medspa", field: "wellness", trim: true },
   { slug: "skirttique", field: "retail" },
-  { slug: "campusshelf", field: "education", trim: true },
+  { slug: "campusshelf", field: "education" },
   { slug: "interior-specifics", field: "interiors" },
   { slug: "total-blinds", field: "interiors" },
   { slug: "offisdesign", field: "interiors" },
