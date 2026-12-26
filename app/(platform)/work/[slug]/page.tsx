@@ -4,6 +4,7 @@ import { CaseStudyView } from "@/components/content/CaseStudyView";
 import type { SlugParams } from "@/components/content/routes";
 import { getRenderable, getRenderableBySlug } from "@/lib/content/loader";
 import { pageMetadata } from "@/lib/seo/metadata";
+import "@/styles/ds/case.css";
 
 /** Only renderable case studies are built; every other slug is a 404. */
 export const dynamicParams = false;

@@ -21,6 +21,7 @@ Not wanted: stock photographs, computer-generated people, and mock-ups of laptop
 | `public/portraits/damola-doyin-felix.webp` | Damola's own photograph |
 | `public/projects/<slug>/` recordings and posters | Recorded from the live client websites |
 | `public/projects/<slug>/<slug>-elevation-{160,320,720}.webp` | Whole homepages captured on 24 December 2026. For Interior Specifics, repeated scroll scenes were left out |
+| `public/projects/<slug>/pages/` | Screens of the live client websites, captured on 26 December 2026 |
 | `public/projects/logos/` | Client logos |
 | `app/icon.png`, `app/apple-icon.png`, `public/icon-*.png` | "D." drawn from Newsreader |
 | `public/brand-assets/logo-mark.png` | The earlier gold mark. Kept, not used on the site |

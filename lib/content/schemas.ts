@@ -126,6 +126,10 @@ export const caseStudySchema = z
     liveUrl: z.url().optional(),
     video: z.string().startsWith("/").optional(),
     poster: z.string().startsWith("/").optional(),
+    /** Screens of the live website, in order (lib/ds/pages.ts). */
+    pages: z
+      .array(z.object({ file: z.string().regex(/^[a-z0-9-]+$/), view: z.enum(["wide", "page", "phone"]), caption: z.string().min(1) }).strict())
+      .default([]),
     /** How the role and scope are known. */
     verification: z.enum(["documented", "client-confirmed", "unverified"]),
     /** D4/D5: what the client has agreed may be shown. */

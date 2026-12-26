@@ -1,0 +1,508 @@
+/*
+ * One project (decision D28). Loaded by /work/<slug>/ only. Tokens: --ds-*.
+ * The client's colour carries the opening, the bar, the phones and the way on
+ * to the next project; their own pages fill everything between.
+ */
+.ds-case {
+  --edge: 12px;
+  --bar: 56px;
+}
+
+.ds-case-ground {
+  --ds-bg: var(--ds-client);
+  background: var(--ds-client);
+}
+
+/* The site header above a project is part of the same ground. */
+.ds-root:has(.ds-case) .ds-header {
+  background: var(--ds-client);
+}
+
+.ds-root:has(.ds-case) .ds-header > .ds-header-bar {
+  --ds-heading: var(--ds-ivory);
+  --ds-text: var(--ds-ivory);
+  --ds-muted: var(--ds-limestone);
+  --ds-focus: var(--ds-ivory);
+  --ds-mark: var(--ds-ivory);
+  --ds-action: var(--ds-ivory);
+}
+
+/* ------------------------------------------------------------------- bar -- */
+.ds-case-bar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+/* The details dialog sits inside the bar, so only its own row is matched. */
+.ds-case-bar > .ds-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: var(--bar);
+}
+
+.ds-case-bar nav {
+  min-width: 0;
+  margin: 0;
+}
+
+.ds-root .ds-case-bar nav :is(a, span) {
+  color: var(--ds-muted);
+}
+
+.ds-root .ds-case-bar nav [aria-current] {
+  color: var(--ds-heading);
+}
+
+.ds-case-more {
+  flex: none;
+}
+
+/* A plus, where the site menu has two lines. */
+.ds-case-more i:not([data-close]) {
+  width: 13px;
+  height: 13px;
+}
+
+.ds-case-more i:not([data-close])::before,
+.ds-case-more i:not([data-close])::after {
+  inset: 6px 0 auto;
+}
+
+.ds-case-more i:not([data-close])::after {
+  transform: rotate(90deg);
+}
+
+.ds-case-more:hover i:not([data-close])::before {
+  transform: rotate(90deg);
+}
+
+.ds-case-more:hover i:not([data-close])::after {
+  transform: rotate(180deg);
+}
+
+@media (max-width: 639px) {
+  .ds-case-bar nav li:first-child,
+  .ds-case-bar nav li:nth-child(2) > span {
+    display: none;
+  }
+
+  .ds-case-bar nav li:last-child {
+    display: none;
+  }
+}
+
+/* --------------------------------------------------------------- opening -- */
+.ds-case-open.ds-section {
+  padding-block: clamp(40px, 5vw, 72px) clamp(56px, 7vw, 112px);
+}
+
+/* The name and what it is, one after the other in the same voice. */
+.ds-root .ds-case-open :is(h1, h1 + p) {
+  max-width: 17em;
+  font: 300 clamp(36px, 5.1vw, 76px) / 1.12 var(--ds-display);
+  letter-spacing: -0.028em;
+  color: var(--ds-heading);
+  text-wrap: balance;
+}
+
+.ds-case-open h1::after {
+  content: ":";
+  content: ":" / "";
+}
+
+.ds-case-open .ds-cta {
+  margin-top: clamp(28px, 3vw, 48px);
+}
+
+.ds-case-film {
+  margin: 0;
+  background: none;
+  color: inherit;
+}
+
+.ds-case-film .ds-frame {
+  width: 100%;
+  max-height: 100svh;
+}
+
+/* Matches TALL in lib/ds/recording.ts. */
+@media (max-width: 767px) {
+  .ds-case-film[data-tall] .ds-frame {
+    aspect-ratio: 780 / 1120;
+  }
+}
+
+.ds-case-film figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 24px;
+  width: min(var(--ds-site), calc(100% - 2 * var(--ds-margin)));
+  margin-inline: auto;
+  padding-top: 8px;
+  color: var(--ds-graphite-deep);
+  font-size: 14px;
+}
+
+.ds-root .ds-case-film .ds-btn--ghost {
+  padding-inline: 0;
+  color: var(--ds-ink);
+}
+
+/* --------------------------------------------------- facts and the brief -- */
+.ds-case-summary.ds-section {
+  padding-block: clamp(56px, 6vw, 96px) clamp(64px, 8vw, 128px);
+}
+
+.ds-case-summary .ds-wrap {
+  display: grid;
+  gap: 48px var(--ds-gutter);
+}
+
+.ds-case-facts {
+  display: grid;
+  align-content: start;
+  gap: 20px;
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.ds-case-facts dt {
+  color: var(--ds-heading);
+  font-weight: 600;
+}
+
+.ds-case-facts dd {
+  margin: 2px 0 0;
+  color: var(--ds-muted);
+}
+
+.ds-case-facts ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ds-case-summary .ds-prose {
+  max-width: 25em;
+  font: 300 clamp(24px, 2.5vw, 36px) / 1.34 var(--ds-display);
+  letter-spacing: -0.014em;
+}
+
+.ds-root .ds-case-summary .ds-prose h2 {
+  margin: 0 0 14px;
+  font: 600 15px / 1.5 var(--ds-body);
+  letter-spacing: 0;
+}
+
+.ds-case-summary .ds-prose h2 + * {
+  margin-top: 0;
+}
+
+/* --------------------------------------------------------------- screens -- */
+.ds-case-screens {
+  display: grid;
+  gap: clamp(20px, 2vw, 32px);
+  padding-inline: var(--edge);
+}
+
+.ds-case-screens > div,
+.ds-case-screens li {
+  min-width: 0;
+}
+
+.ds-case-screens ul {
+  display: grid;
+  gap: clamp(20px, 2vw, 32px) var(--edge);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ds-case-screens figure {
+  margin: 0;
+}
+
+.ds-case-screen {
+  position: relative;
+  overflow: clip;
+  background: var(--ds-limestone);
+}
+
+.ds-case-screen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1px solid var(--ds-hairline);
+  pointer-events: none;
+}
+
+.ds-case-screen img {
+  width: 100%;
+  height: auto;
+}
+
+.ds-case-screens figcaption {
+  padding: 10px 2px 0;
+  color: var(--ds-muted);
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.ds-case-screens > .ds-note {
+  width: min(var(--ds-site), calc(100% - 2 * (var(--ds-margin) - var(--edge))));
+  margin-inline: auto;
+}
+
+/* The phones: a row that scrolls in its own box where there is no room. */
+.ds-case-phones {
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  padding: clamp(32px, 7vw, 112px) clamp(20px, 7vw, 112px);
+}
+
+.ds-case-phones:focus-visible {
+  outline-offset: -6px;
+}
+
+.ds-case-phones ul {
+  grid-template-columns: repeat(3, minmax(0, 300px));
+  justify-content: space-between;
+  gap: clamp(20px, 5vw, 72px);
+}
+
+@media (max-width: 767px) {
+  .ds-case-phones ul {
+    grid-template-columns: repeat(3, 58vw);
+    justify-content: start;
+    width: max-content;
+  }
+}
+
+@media (min-width: 768px) {
+  .ds-case-screens ul[data-view="page"] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ds-case-summary .ds-wrap {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+    column-gap: calc((100% + var(--ds-gutter)) / 12);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .ds-case-screens ul:not([data-view="phone"]) .ds-case-screen {
+      view-timeline: --screen block;
+      animation: ds-shutter linear both;
+      animation-timeline: --screen;
+      animation-range: entry 0% entry 70%;
+    }
+  }
+}
+
+/* ---------------------------------------------- the approach, half way in -- */
+.ds-case-story {
+  display: grid;
+  gap: 48px var(--ds-gutter);
+}
+
+.ds-case-story > div {
+  display: grid;
+  align-content: start;
+  gap: 40px;
+  min-width: 0;
+}
+
+.ds-case-story .ds-prose {
+  max-width: 36em;
+  font-size: var(--ds-reading-size);
+  line-height: 1.66;
+}
+
+.ds-root .ds-case-story :is(.ds-prose h2, section h2) {
+  margin-top: 1.7em;
+  margin-bottom: 0.5em;
+  font-size: clamp(32px, 3.4vw, 52px);
+}
+
+.ds-root .ds-case-story .ds-prose > h2:first-child {
+  margin-top: 0;
+}
+
+.ds-case-story figure {
+  margin: 0;
+}
+
+.ds-case-story figcaption {
+  margin-top: 12px;
+}
+
+/* The client's homepage, longer than its window. The page's own scroll
+   moves it where that is supported; elsewhere the top of it stands still. */
+.ds-case-elevation {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: clip;
+  background: var(--ds-limestone);
+}
+
+.ds-case-elevation img {
+  position: absolute;
+  inset: 0 0 auto;
+  width: 100%;
+}
+
+@media (min-width: 900px) {
+  .ds-case-story {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    column-gap: calc((100% + var(--ds-gutter)) / 12);
+  }
+
+  .ds-case-elevation {
+    aspect-ratio: auto;
+    height: min(78vh, 760px);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .ds-case-story[data-elevation] {
+      view-timeline: --story block;
+    }
+
+    .ds-case-elevation {
+      container-type: size;
+    }
+
+    .ds-case-elevation img {
+      animation: ds-lift linear both;
+      animation-timeline: --story;
+      animation-range: entry 60% exit 20%;
+    }
+  }
+}
+
+/* ------------------------------------------------- a word from the client -- */
+.ds-case-words figure {
+  max-width: 50rem;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.ds-case-words blockquote {
+  margin: 0;
+  font: 300 clamp(26px, 2.8vw, 40px) / 1.3 var(--ds-display);
+  letter-spacing: -0.018em;
+  text-wrap: pretty;
+}
+
+.ds-case-words figcaption {
+  margin-top: 24px;
+  color: var(--ds-muted);
+}
+
+/* ------------------------------------------------------------ what is next -- */
+.ds-case-next {
+  padding-top: clamp(32px, 4vw, 56px);
+}
+
+.ds-case:has(> .ds-case-screens:last-child) {
+  padding-bottom: var(--ds-section);
+}
+
+.ds-case-next > .ds-wrap > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 24px;
+  color: var(--ds-muted);
+}
+
+/* The whole block leads on, and its picture opens into the next project. */
+.ds-case-onward {
+  position: relative;
+  padding-top: clamp(32px, 4vw, 64px);
+}
+
+.ds-case-onward p {
+  max-width: 17em;
+  padding-bottom: clamp(48px, 6vw, 96px);
+  font: 300 clamp(32px, 4.2vw, 62px) / 1.14 var(--ds-display);
+  letter-spacing: -0.026em;
+  text-wrap: balance;
+}
+
+.ds-case-onward p span {
+  display: block;
+  color: var(--ds-muted);
+}
+
+.ds-case-onward a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.ds-case-onward .ds-frame {
+  height: clamp(180px, 26vw, 420px);
+  aspect-ratio: auto;
+}
+
+/* ------------------------------------------------------- project details -- */
+.ds-case-pane::backdrop {
+  background: var(--ds-client);
+}
+
+.ds-case-pane {
+  --bar: 56px;
+}
+
+.ds-case-pane-text {
+  display: grid;
+  gap: 48px var(--ds-gutter);
+  padding-block: clamp(24px, 5vw, 72px) 72px;
+}
+
+.ds-case-pane-text > div {
+  display: grid;
+  align-content: start;
+  gap: 32px;
+}
+
+.ds-case-pane .ds-prose {
+  max-width: 36em;
+  font-size: 18px;
+  line-height: 1.62;
+}
+
+.ds-root .ds-case-pane .ds-prose h2 {
+  display: block;
+  min-height: 0;
+  margin: 1.6em 0 0.4em;
+  font-size: 26px;
+}
+
+.ds-root .ds-case-pane .ds-prose h2:first-child {
+  margin-top: 0;
+}
+
+@media (min-width: 900px) {
+  .ds-case-pane-text {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+    column-gap: calc((100% + var(--ds-gutter)) / 12);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ds-case-pane[open] .ds-case-pane-text {
+    animation: ds-appear 520ms var(--ds-ease) backwards;
+  }
+}

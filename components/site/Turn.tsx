@@ -16,7 +16,7 @@ const useBeforePaint = typeof window === "undefined" ? useEffect : useLayoutEffe
 const still = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /** What holds a picture and the link it belongs to, and the picture itself. */
-const HOLDERS = ".ds-elev li, .ds-exhibit article, .ds-show article";
+const HOLDERS = ".ds-elev li, .ds-exhibit article, .ds-show article, .ds-case-onward";
 const PICTURE = ".ds-elev-face, .ds-frame";
 /** The screen stands still while the next page is fetched, so not for long. */
 const PATIENCE = 800;
