@@ -35,10 +35,11 @@ const components = {
   },
 };
 
-export async function renderMdx(source: string) {
+/** `ids: false` is for text that repeats headings already on the page. */
+export async function renderMdx(source: string, { ids = true } = {}) {
   const { content } = await compileMDX({
     source,
-    components,
+    components: ids ? components : { ...components, h2: "h2" },
     // Tables, strikethrough and autolinks (GitHub-flavoured Markdown).
     options: { mdxOptions: { remarkPlugins: [remarkGfm] } },
   });

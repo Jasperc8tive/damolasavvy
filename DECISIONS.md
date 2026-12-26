@@ -8,6 +8,7 @@ Full audit and roadmap: `C:\Jasper\DamolaSavvy\IMPLEMENTATION_PLAN.md` (outside 
 
 | ID | Decision |
 |---|---|
+| D28 | **Project pages show the website page by page.** Damola asked for the layout of fourthcanvas.co/work/foodlama, with screens of real pages such as a product page (26 December 2026). Each project page opens on the client's own colour, name and recording, then role, scope and brief, then nine screens of the live website with the approach among them, the client's words and the next project. "Project details" gathers the facts and the whole story from anywhere on the page. The colours are read from each client's website and live in `styles/ds/tokens.css`; they are used on project pages only, so D17 still sets the look everywhere else. Restination Apartments and Zyonel Academy have no website recorded, so their pages have the same layout without screens. |
 | D27 | **Damola developed the client websites, and "My role" says so.** Website development is now in the role and scope of Interior Specifics, RJ4 MedSpa, Skirttique and Total Blinds Concept; the other four websites already said it. Restination Apartments and Zyonel Academy are unchanged: their recorded work is content, search and marketing. |
 
 ## 2026-12-24

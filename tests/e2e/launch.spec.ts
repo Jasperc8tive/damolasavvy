@@ -194,6 +194,47 @@ test.describe("launch pages", () => {
     for (const role of roles) expect(role).toMatch(/development/i);
   });
 
+  test("a project page shows the client's website page by page (D28)", async ({ page, request }) => {
+    for (const slug of ["rj4", "campusshelf", "rj4-medspa", "interior-specifics", "skirttique", "total-blinds", "offisdesign", "logos-and-heart"]) {
+      await page.goto(`/work/${slug}/`);
+      const screens = page.locator(".ds-case-screens img");
+      await expect(screens, slug).toHaveCount(9);
+      for (const srcset of await screens.evaluateAll((all) => all.map((i) => (i as HTMLImageElement).srcset))) {
+        for (const src of srcset.split(", ")) expect((await request.head(src.split(" ")[0])).status(), src).toBe(200);
+      }
+      const ground = await page.locator(".ds-case-open").evaluate((el) => getComputedStyle(el).backgroundColor);
+      await expect(page.locator(".ds-header"), slug).toHaveCSS("background-color", ground);
+    }
+    await page.goto("/work/skirttique/");
+    await expect(page.getByRole("img", { name: "A product page, from the Skirttique website" })).toHaveCount(1);
+    await page.goto("/work/restination/");
+    await expect(page.locator(".ds-case-screens")).toHaveCount(0);
+  });
+
+  test("project details open from anywhere, close on Escape and add nothing new", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto("/work/skirttique/");
+    const main = page.locator("main");
+    const before = await main.locator("h2").allTextContents();
+    const open = page.getByRole("button", { name: "Project details" });
+    await expect(open).toBeVisible();
+    await page.mouse.wheel(0, 3000);
+    await expect(open).toBeInViewport();
+    await open.click();
+    const details = page.getByRole("dialog", { name: "Skirttique: project details" });
+    await expect(details).toContainText("Website development, brand strategy and e-commerce strategy");
+    for (const heading of before.filter((h) => /^The /.test(h))) await expect(details.getByRole("heading", { name: heading })).toBeVisible();
+    // One column on a phone: the story is under the facts, not beside them.
+    const [facts, story] = await Promise.all([details.locator("dl").boundingBox(), details.locator(".ds-prose").boundingBox()]);
+    expect(story!.y).toBeGreaterThan(facts!.y + facts!.height);
+    const { violations } = await (await axe(page)).withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"]).analyze();
+    expect(violations).toEqual([]);
+    await page.keyboard.press("Escape");
+    await expect(details).toBeHidden();
+    await expect(open).toBeFocused();
+    expect(await main.locator("h2").allTextContents()).toEqual(before);
+  });
+
   test("expertise shows each capability with the projects whose scope records it", async ({ page }) => {
     await page.goto("/expertise/");
     await expect(page.locator(".ds-expertise h2")).toHaveText(["Website Architecture", "Brand & Strategic Thinking", "Search & Digital Growth", "Consumer & Conversion Intelligence"]);
@@ -438,9 +479,9 @@ test.describe("launch pages", () => {
 test.describe("launch pages: accessibility and layout", () => {
   for (const width of [360, 768, 1280]) {
     test(`${width}px: no serious axe issues, no horizontal overflow`, async ({ page }) => {
-      test.setTimeout(120_000); // eight pages, each with a full axe scan
+      test.setTimeout(120_000); // every page, each with a full axe scan
       await page.setViewportSize({ width, height: 900 });
-      for (const p of [...LAUNCH_PAGES, "/work/rj4/", "/work/total-blinds/", "/privacy/", "/no-such-page/"]) {
+      for (const p of [...LAUNCH_PAGES, "/work/rj4/", "/work/total-blinds/", "/work/rj4-medspa/", "/work/zyonel-academy/", "/privacy/", "/no-such-page/"]) {
         await page.goto(p);
         const results = await (await axe(page)).withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"]).analyze();
         const serious = results.violations.filter((v) => v.impact === "serious" || v.impact === "critical");

@@ -10,6 +10,7 @@ test.describe("movement", () => {
   for (const [from, link, to] of [
     ["/", ".ds-elev li:nth-child(8) a", "/work/interior-specifics/"],
     ["/work/", "#work-rj4 h3 a", "/work/rj4/"],
+    ["/work/rj4/", ".ds-case-onward a", "/work/rj4-medspa/"],
   ] as const) {
     test(`a client website on ${from} opens into its case study`, async ({ page }) => {
       const errors: string[] = [];
@@ -18,7 +19,7 @@ test.describe("movement", () => {
       // the movement, and a busy test computer can be that slow. Broken fails every try.
       await expect(async () => {
         await page.goto(from);
-        await expect(page.getByRole("button", { name: /recordings$/ })).toBeVisible(); // Interactive.
+        await expect(page.getByRole("button", { name: /recordings?$/ })).toBeVisible(); // Interactive.
         await page.evaluate(() => {
           const start = document.startViewTransition.bind(document);
           document.startViewTransition = ((update: () => Promise<void>) => {

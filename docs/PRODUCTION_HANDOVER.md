@@ -49,5 +49,5 @@ All of these ran in Chrome on Windows. Safari and Firefox have not been tried.
 
 ## Looking after it
 - Content: `content/README.md`. Design: [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md). Decisions: `DECISIONS.md`.
-- A new client website needs a case study in `content/work/`, a recording, and, for the homepage opening, captures and a height in `lib/ds/elevation.ts`.
+- A new client website needs a case study in `content/work/`, a recording, and, for the homepage opening, captures and a height in `lib/ds/elevation.ts`. For its project page, add screens (`pages` in the MDX) and its colour in `styles/ds/tokens.css`.
 - Run `npm run typecheck`, `npm run lint`, `npm run build`, `npm run build:fixtures` and `npm run test:e2e` before merging.

@@ -16,7 +16,7 @@ Below the elevation the ground is ink, and the first thing in it is what a websi
 - One idea on a screen. Large type at light weight, wide margins, uneven columns.
 - Hairlines separate things. There are no shadows, rounded corners, gradients used as decoration, glass or boxed cards.
 - Ink is used for the ground under the elevation, for a few sections and for the footer. Forest is rare and marks one thing at a time.
-- Client websites bring the colour. Nothing around them competes.
+- Client websites bring the colour. Nothing around them competes. On its own page a project also lends its colour to the ground: the opening, the phones and the way on to the next project (D28).
 
 ## Photography
 Only real material: Damola's own portrait, and recordings and captures of websites that are live. No stock and no computer-generated people. Portraits are never altered. See [ASSET_MANIFEST.md](ASSET_MANIFEST.md).
@@ -31,7 +31,7 @@ Only real material: Damola's own portrait, and recordings and captures of websit
 | Under the homepage | The layers are laid one at a time, then the closing line lands beneath them |
 | Work images | Open like a shutter with the scroll while the picture settles |
 | Line drawings | Draw themselves when they come into view |
-| Case study | The client homepage moves with the visitor's own scroll |
+| Case study | The screens open like a shutter, and the client homepage moves with the visitor's own scroll. The next project's picture opens into its page |
 | Links | The underline draws across |
 | Header | Leaves when scrolling down, returns when scrolling up or on keyboard focus |
 | Page change | A short fade of the content |

@@ -12,6 +12,9 @@
   /* Forest cannot be seen on ink, so the accent is mixed with ivory there. */
   --ds-mark-on-dark:color-mix(in srgb, var(--ds-forest) 40%, var(--ds-ivory));
 
+  /* The ground of a project page (D28). Each client below has their own. */
+  --ds-client:var(--ds-ink);
+
   --ds-bg:var(--ds-ivory); --ds-text:var(--ds-ink); --ds-heading:var(--ds-ink);
   --ds-muted:var(--ds-graphite-deep); --ds-border:var(--ds-graphite); --ds-mark:var(--ds-forest);
   --ds-action:var(--ds-ink); --ds-on-action:var(--ds-ivory); --ds-focus:var(--ds-forest);
@@ -27,3 +30,15 @@
 @media(max-width:1023px){:root{--ds-columns:8;--ds-margin:32px;--ds-gutter:24px;--ds-reading-size:19px}}
 @media(max-width:639px){:root{--ds-columns:4;--ds-margin:20px;--ds-gutter:16px;--ds-reading-size:18px}}
 @media(prefers-reduced-motion:reduce){:root{--ds-motion:0ms}}
+/* Client colours, each read from that client's live website on 26 December
+   2026. The first selector is a block; the second, the whole page, so that the
+   site header above the project can match. Ivory text is at least 6:1 on all. */
+[data-client]{--ds-client:var(--ds-ink)}
+[data-client="skirttique"],:root:has(.ds-case[data-client="skirttique"]){--ds-client:#17320B}
+[data-client="rj4"],:root:has(.ds-case[data-client="rj4"]){--ds-client:#171819}
+[data-client="rj4-medspa"],:root:has(.ds-case[data-client="rj4-medspa"]){--ds-client:#4A533D}
+[data-client="campusshelf"],:root:has(.ds-case[data-client="campusshelf"]){--ds-client:#880603}
+[data-client="interior-specifics"],:root:has(.ds-case[data-client="interior-specifics"]){--ds-client:#121823}
+[data-client="total-blinds"],:root:has(.ds-case[data-client="total-blinds"]){--ds-client:#9E2628}
+[data-client="offisdesign"],:root:has(.ds-case[data-client="offisdesign"]){--ds-client:#410C14}
+[data-client="logos-and-heart"],:root:has(.ds-case[data-client="logos-and-heart"]){--ds-client:#2E2502}
